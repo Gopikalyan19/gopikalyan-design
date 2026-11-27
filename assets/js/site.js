@@ -1,0 +1,210 @@
+// Shared behaviour for every page. Page scripts can push per-frame hooks into `ticks` (called with scrollY).
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(pointer: fine)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = t => t * t * (3 - 2 * t);
+const root = document.documentElement;
+const ticks = [];
+let vel = 0, mx = innerWidth / 2, my = innerHeight / 2;
+
+$$('img').forEach(img => img.addEventListener('error', () => img.remove()));
+
+// ---------- Analytics (Umami: free, cookie-free, privacy-friendly) ----------
+// 1. Create a free account at https://cloud.umami.is  2. "Add website"  3. paste its Website ID below.
+// Until an ID is set nothing is loaded and nothing is sent.
+const UMAMI_ID = '';
+if (UMAMI_ID) {
+  const s = document.createElement('script');
+  s.defer = true; s.src = 'https://cloud.umami.is/script.js';
+  s.dataset.websiteId = UMAMI_ID;
+  s.dataset.doNotTrack = 'true';                                     // respect visitors' "Do Not Track" setting
+  document.head.append(s);
+}
+// Name the clicks worth counting. Umami reads these data-umami-event* attributes on click, no extra code needed.
+function tagClick(sel, name, props) {
+  $$(sel).forEach(el => {
+    el.dataset.umamiEvent = name;
+    Object.entries(props ? props(el) : {}).forEach(([k, v]) => v && el.setAttribute('data-umami-event-' + k, v));
+  });
+}
+const page = document.body.dataset.page;
+tagClick('a[href^="http"]', 'Outbound link', a => ({ site: new URL(a.href).hostname, page }));            // generic first…
+tagClick('a[href^="mailto:"]', 'Email click', () => ({ page }));
+tagClick('.copy-mail', 'Copy email', () => ({ page }));
+tagClick('#contact footer a[href^="http"]', 'Social link', a => ({ network: a.textContent.replace(/[↗\s]/g, ''), page }));
+tagClick('a[href*="works.html#"]', 'Open project', a => ({ project: a.hash.slice(1), from: page }));        // …specific after
+tagClick('article[id] a[href^="http"]', 'Visit live site', a => ({ project: a.closest('article').id }));
+tagClick('#svcCta', 'Send brief');
+
+// Real header height -> CSS var --hdr (the hero fills the first screen below the nav on every device).
+// The nav sits on top of the hero and scrolls away with it, so jumps only need a small breathing gap.
+const hdr = $('#siteHeader');
+const jumpGap = 16;
+if (hdr) { const setHdr = () => root.style.setProperty('--hdr', hdr.offsetHeight + 'px'); setHdr(); new ResizeObserver(setHdr).observe(hdr); }
+history.scrollRestoration = 'manual';
+
+// ---------- Active nav ----------
+$$('#nav a').forEach(a => {
+  if (a.dataset.page !== document.body.dataset.page) return;
+  a.classList.add('underline'); a.setAttribute('aria-current', 'page');
+});
+
+// ---------- Intro curtain (counter only on the first home visit per session) ----------
+function scrollToHash() {
+  const el = location.hash && document.querySelector(location.hash);
+  if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY - jumpGap);
+}
+function start() { document.body.classList.add('go'); root.classList.remove('lock'); scrollToHash(); }
+const loader = $('#loader'), count = $('#count');
+let seen = false;
+try { seen = !!sessionStorage.getItem('introSeen'); } catch (e) {}
+if (!loader || reduce) { loader && loader.remove(); start(); }
+else {
+  root.classList.add('lock'); scrollTo(0, 0);
+  const lift = () => { loader.style.transform = 'translateY(-100%)'; start(); setTimeout(() => loader.remove(), 1100); };
+  if (count && !seen) {
+    const t0 = performance.now();
+    (function countUp(now) {
+      const t = clamp((now - t0) / 1300);
+      count.textContent = Math.round(ease(t) * 100);
+      if (t < 1) return requestAnimationFrame(countUp);
+      try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+      lift();
+    })(t0);
+  } else { if (count) count.remove(); setTimeout(lift, 250); } // repeat visit: plain curtain, no stale "100"
+}
+
+// ---------- Page-leave curtain ----------
+$$('a[href*=".html"]').forEach(a => a.addEventListener('click', e => {
+  if (reduce || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
+  e.preventDefault();
+  const c = document.createElement('div');
+  c.className = 'leave';
+  c.style.cssText = 'position:fixed;inset:0;z-index:200;background:#111;transform:translateY(100%);transition:transform .7s cubic-bezier(.76,0,.24,1)';
+  document.body.append(c);
+  requestAnimationFrame(() => requestAnimationFrame(() => c.style.transform = 'none'));
+  setTimeout(() => location.href = a.href, 700);
+}));
+addEventListener('pageshow', e => e.persisted && $$('.leave').forEach(el => el.remove())); // back button
+
+// ---------- Reveal on view (+ number count-up) ----------
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(el => {
+    const end = +el.dataset.count, dec = String(end).includes('.') ? 1 : 0, t0 = performance.now();
+    (function step(now) {
+      const t = clamp((now - t0) / 1400);
+      el.textContent = (el.dataset.pre || '') + (end * ease(t)).toFixed(dec) + (el.dataset.suf || '');
+      if (t < 1) requestAnimationFrame(step);
+    })(t0);
+  });
+  io.unobserve(e.target);
+}), { threshold: .15 });
+$$('.reveal, .reveal-3d').forEach(el => io.observe(el));
+
+// ---------- Chapter marker ----------
+const chapters = $$('[data-ch]');
+if ($('#chNum')) {
+  $('#chTotal').textContent = String(chapters.length - 1).padStart(2, '0');
+  const chapterIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const [n, name] = e.target.dataset.ch.split('|');
+    $('#chNum').textContent = n; $('#chName').textContent = name;
+    Object.assign($('#chNum').parentElement.style, { transition: 'opacity .4s ease', opacity: ['contact', 'story', 'stack'].includes(e.target.id) ? 0 : 1 });  // keep the footer and pinned step labels clear
+  }), { rootMargin: '-50% 0px -50% 0px' });
+  chapters.forEach(s => chapterIO.observe(s));
+}
+
+// ---------- Smooth (momentum) scrolling: real window scroll, so position:sticky keeps working ----------
+let target = 0, cur = 0, animating = false;
+const maxY = () => root.scrollHeight - innerHeight;
+if (!reduce) addEventListener('wheel', e => {
+  if (e.ctrlKey || root.classList.contains('lock')) return;
+  e.preventDefault();
+  if (!animating) target = cur = scrollY;
+  target = clamp(target + e.deltaY * (e.deltaMode === 1 ? 32 : 1), 0, maxY());
+  animating = true;
+}, { passive: false });
+addEventListener('scroll', () => { if (!animating) target = cur = scrollY; }, { passive: true });
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const href = a.getAttribute('href');
+  if (href.length < 2) return;                       // bare "#" (e.g. back-to-top) is handled elsewhere
+  const el = document.querySelector(href);
+  if (!el) return;
+  e.preventDefault();
+  const y = clamp(el.getBoundingClientRect().top + scrollY - jumpGap, 0, maxY());
+  if (reduce) return scrollTo(0, y);
+  if (!animating) cur = scrollY;
+  target = y; animating = true;
+}));
+
+// ---------- Contact: copy email, back to top ----------
+$$('.copy-mail').forEach(b => b.addEventListener('click', () => {
+  const done = t => { b.textContent = t; setTimeout(() => b.textContent = 'Copy', 1600); };
+  navigator.clipboard ? navigator.clipboard.writeText(b.dataset.email).then(() => done('Copied ✓'), () => location.href = 'mailto:' + b.dataset.email)
+                      : (location.href = 'mailto:' + b.dataset.email);
+}));
+$$('.totop').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  if (reduce) return scrollTo(0, 0);
+  if (!animating) cur = scrollY;
+  target = 0; animating = true;
+}));
+
+// ---------- Cursor + magnetic buttons ----------
+const cursor = $('#cursor'), cLabel = cursor.querySelector('span');
+let cx = mx, cy = my;
+addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+$$('[data-cursor]').forEach(el => {
+  el.addEventListener('mouseenter', () => { cLabel.textContent = el.dataset.cursor; cursor.classList.add('big'); });
+  el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+});
+if (fine && !reduce) $$('.mag').forEach(el => {
+  el.addEventListener('mousemove', e => {
+    const r = el.getBoundingClientRect();
+    el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .35}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`;
+  });
+  el.addEventListener('mouseleave', () => el.style.transform = '');
+});
+
+// ---------- One animation loop ----------
+const pxImgs = $$('.px');
+const pt = $('.pt');
+let ptX = 0, ptY = 0;
+let lastY = scrollY;
+function tick() {
+  if (animating) {
+    cur += (target - cur) * .085;
+    if (Math.abs(target - cur) < .5) { cur = target; animating = false; }
+    scrollTo(0, cur);
+  }
+  const y = scrollY;
+  vel += ((y - lastY) - vel) * .12; lastY = y;
+  cx += (mx - cx) * .18; cy += (my - cy) * .18;
+  cursor.style.left = cx + 'px'; cursor.style.top = cy + 'px';
+
+  if (!reduce) {
+    // images: parallax + slight velocity skew
+    pxImgs.forEach(img => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const o = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      img.style.transform = `translateY(${o * -14}%) scale(1.25) skewY(${clamp(vel * .12, -5, 5)}deg)`;
+    });
+    // contact: the full stop of "the point." drifts toward the cursor
+    if (pt) {
+      const r = pt.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) {
+        const bx = r.left + r.width / 2 - ptX, by = r.top + r.height / 2 - ptY;   // resting centre
+        const dx = mx - bx, dy = my - by, d = Math.hypot(dx, dy) || 1, pull = Math.min(d, 90) / d;
+        ptX += (dx * pull * .5 - ptX) * .08; ptY += (dy * pull * .5 - ptY) * .08;
+        pt.style.transform = `translate(${ptX}px, ${ptY}px)`;
+      }
+    }
+    ticks.forEach(f => f(y));
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
