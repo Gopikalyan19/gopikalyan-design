@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — Gopi Kalyan</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+  <meta name="description" content="Start a project with Gopi Kalyan, UI/UX designer. Send the messy version of your idea; replies within 24 hours." />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,900&f[]=satoshi@400,500,700&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <style>
+    /* Signal: the noisy line that clears up as the form fills in */
+    #wave { display: block; width: 100%; height: 100%; }
+    .tick { transition: background-color .35s ease, transform .5s var(--ease); }
+    .tick.on { background: #111; transform: scaleY(1.6); }
+
+    /* Form */
+    .fld { caret-color: #2f6bff; }
+    .fld::placeholder { color: #b3b3b3; }
+    .fld:focus { border-color: #111; }
+    .row:focus-within .rnum { color: #111; }
+    .row.done .rnum::after { content: ' ✓'; color: #2f6bff; }
+    .chip { transition: background-color .3s ease, color .3s ease, border-color .3s ease, transform .4s var(--ease); }
+    .chip:hover { border-color: #111; }
+    .chip[aria-pressed="true"] { background: #111; color: #f4f4f4; border-color: #111; }
+    .chip:active { transform: scale(.96); }
+    .err { display: none; }
+    .row.bad .err { display: block; }
+    .row.bad .fld { border-color: #e0484d; }
+
+    /* Send button: a fill sweeps in from the left */
+    #sendBtn { isolation: isolate; }
+    #sendBtn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #2f6bff; border-radius: inherit;
+      transform: scaleX(0); transform-origin: right; transition: transform .7s var(--ease); }
+    #sendBtn:hover::before, #sendBtn:focus-visible::before { transform: scaleX(1); transform-origin: left; }
+    #sendBtn .arr { transition: transform .6s var(--ease); }
+    #sendBtn:hover .arr { transform: translateX(.3em); }
+
+    /* Channel rows: ink sweeps up behind the row */
+    .chan { isolation: isolate; }
+    .chan::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #111; transform: scaleY(0); transform-origin: bottom;
+      transition: transform .6s var(--ease); }
+    .chan:hover::before { transform: scaleY(1); }
+    .chan:hover { color: #f4f4f4; }
+    .chan:hover .cmeta { color: rgba(244,244,244,.6); }
+    .chan .carr { transition: transform .6s var(--ease); }
+    .chan:hover .carr { transform: rotate(45deg); }
+
+    /* Sent confirmation */
+    #sent[hidden] { display: none; }
+    #sent { animation: sentIn .9s var(--ease) both; }
+    @keyframes sentIn { from { opacity: 0; transform: translateY(16px); } }
+  </style>
+</head>
+<body data-page="contact" class="bg-paper text-ink font-sans antialiased overflow-x-hidden">
+
+  <div id="loader" class="fixed inset-0 z-[200] bg-ink transition-transform duration-1000 ease-[cubic-bezier(.76,0,.24,1)]"></div>
+
+  <div id="cursor" aria-hidden="true" class="fixed left-0 top-0 z-[150] pointer-events-none rounded-full bg-white mix-blend-difference flex items-center justify-center -translate-x-1/2 -translate-y-1/2">
+    <span class="text-paper text-[11px] tracking-[.15em]">VIEW</span>
+  </div>
+
+  <header id="siteHeader" class="relative z-50 bg-paper px-4 md:px-[2.5vw] py-3 md:py-[1.4vw]">
+    <nav aria-label="Primary">
+      <ul id="nav" class="flex justify-between text-[clamp(12px,1.3vw,18px)]">
+        <li><a href="index.html" data-page="home" class="underline-offset-4 decoration-1 hover:underline">HOME</a></li>
+        <li><a href="about.html" data-page="about" class="underline-offset-4 decoration-1 hover:underline">ABOUT</a></li>
+        <li><a href="works.html" data-page="works" class="underline-offset-4 decoration-1 hover:underline">WORKS</a></li>
+        <li><a href="contact.html" data-page="contact" class="underline-offset-4 decoration-1 hover:underline">CONTACT</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div aria-hidden="true" class="hidden sm:block fixed left-4 md:left-[2.5vw] bottom-[2vw] z-40 text-[11px] tracking-[0.15em] text-ink bg-paper/85 backdrop-blur border border-line rounded-full px-3 py-1.5 shadow-[0_8px_20px_-14px_rgba(0,0,0,.4)]">
+    <span id="chNum">00</span> / <span id="chTotal">04</span> — <span id="chName">HELLO</span>
+  </div>
+
+  <main>
+    <!-- 00 Hello: the headline and the live signal -->
+    <section id="hello" data-ch="00|HELLO" class="px-4 md:px-[2.5vw] pt-[5vw] pb-10 md:pb-[3vw]">
+      <div class="flex flex-wrap justify-between items-center gap-3">
+        <p class="hu label" style="--dl:.3s">(CONTACT) — LET’S TALK</p>
+        <p class="hu label flex items-center gap-2 text-ink" style="--dl:.4s"><span class="live w-1.5 h-1.5 rounded-full bg-[#3ddc84]"></span>AVAILABLE FOR NEW PROJECTS</p>
+      </div>
+
+      <div class="mt-[2vw] grid md:grid-cols-12 gap-8 md:gap-[2vw] items-end">
+        <h1 class="md:col-span-8 font-black tracking-[-0.045em] leading-[0.88] text-[clamp(56px,11.5vw,200px)]">
+          <span class="block overflow-hidden pb-[.06em]"><span class="ltr" style="--i:0">Send me</span></span>
+          <span class="block overflow-hidden pb-[.06em]"><span class="ltr" style="--i:2">the <span class="outline">noise</span>.</span></span>
+        </h1>
+        <dl class="hu md:col-span-4 grid gap-3 md:gap-[1vw] text-[clamp(14px,1.2vw,18px)] border-t border-ink pt-3 md:pt-[1vw]" style="--dl:1s">
+          <div class="flex justify-between gap-4 border-b border-line pb-3 md:pb-[1vw]">
+            <dt class="label">My time</dt>
+            <dd class="text-right"><span id="myTime" class="tabular-nums">--:--</span> <span class="label">IST</span></dd>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-line pb-3 md:pb-[1vw]">
+            <dt class="label">Right now</dt>
+            <dd id="myStatus" class="text-right">Probably designing</dd>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-line pb-3 md:pb-[1vw]">
+            <dt class="label">Reply</dt>
+            <dd class="text-right">Within 24 hours</dd>
+          </div>
+        </dl>
+      </div>
+
+      <p class="hu mt-8 md:mt-[3vw] max-w-[34ch] text-mute text-[clamp(18px,1.9vw,28px)] leading-[1.35]" style="--dl:1.1s">
+        Half-formed ideas welcome. <span class="text-ink">Fill in the form below and watch the noise turn into a point.</span>
+      </p>
+
+      <!-- The signal -->
+      <div class="hu relative mt-8 md:mt-[3vw]" style="--dl:1.25s">
+        <div class="relative h-[90px] md:h-[120px]">
+          <canvas id="wave" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 The signal: the form -->
+    <section id="signal" data-ch="01|TUNE IN" class="px-4 md:px-[2.5vw] py-16 md:py-[7vw] border-t border-ink">
+      <div class="grid md:grid-cols-12 gap-10 md:gap-[3vw] items-start">
+        <aside class="md:col-span-4 md:sticky md:top-[3vw]">
+          <p class="label">01 — TUNE IN</p>
+          <h2 class="mt-[1.5vw] font-black tracking-[-0.04em] leading-[.92] text-[clamp(40px,5.5vw,96px)]">Clear the signal.</h2>
+          <p class="mt-4 max-w-[36ch] text-mute text-[clamp(15px,1.2vw,18px)] leading-[1.55]">Five quick answers. The messy version is perfect; we’ll find the shape of it together.</p>
+
+          <div class="mt-8 md:mt-[3vw]">
+            <div class="flex items-baseline justify-between">
+              <p class="label">SIGNAL CLARITY</p>
+              <p class="font-black tracking-[-0.04em] leading-none text-[clamp(40px,4.5vw,76px)] tabular-nums"><span id="clarity">0</span><span class="text-mute">%</span></p>
+            </div>
+            <div id="ticks" class="mt-3 grid grid-cols-[repeat(20,1fr)] gap-[3px] h-5 items-end" aria-hidden="true"></div>
+            <p id="clarityNote" class="mt-3 label">PURE STATIC. SAY SOMETHING.</p>
+          </div>
+        </aside>
+
+        <form id="form" class="md:col-span-7 md:col-start-6 border-t border-ink" novalidate>
+          <!-- 01 name -->
+          <div class="row border-b border-line py-6 md:py-[2vw]" data-key="name">
+            <label for="fName" class="rnum label">01 — YOUR NAME</label>
+            <input id="fName" name="name" class="fld mt-2 w-full bg-transparent border-b border-transparent py-2 text-[clamp(22px,2.4vw,38px)] font-medium tracking-[-0.01em] outline-none transition-colors duration-300" type="text" autocomplete="name" placeholder="What should I call you?" required />
+            <p class="err mt-2 font-mono text-[11px] text-[#e0484d]">A name helps me say hello properly.</p>
+          </div>
+
+          <!-- 02 email -->
+          <div class="row border-b border-line py-6 md:py-[2vw]" data-key="email">
+            <label for="fEmail" class="rnum label">02 — YOUR EMAIL</label>
+            <input id="fEmail" name="email" class="fld mt-2 w-full bg-transparent border-b border-transparent py-2 text-[clamp(22px,2.4vw,38px)] font-medium tracking-[-0.01em] outline-none transition-colors duration-300" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required />
+            <p class="err mt-2 font-mono text-[11px] text-[#e0484d]">That email doesn’t look quite right.</p>
+          </div>
+
+          <!-- 03 what -->
+          <fieldset class="row border-b border-line py-6 md:py-[2vw]" data-key="what">
+            <legend class="rnum label float-left w-full">03 — WHAT’S THE NOISE? <span class="text-[#9a9a9a]">PICK ANY</span></legend>
+            <div id="whatChips" class="clear-left pt-4 flex flex-wrap gap-2 text-[clamp(14px,1.2vw,18px)]">
+              <button type="button" aria-pressed="false" class="chip rounded-full border border-line px-4 py-2">A new product</button>
+              <button type="button" aria-pressed="false" class="chip rounded-full border border-line px-4 py-2">A redesign</button>
+              <button type="button" aria-pressed="false" class="chip rounded-full border border-line px-4 py-2">A website</button>
+              <button type="button" aria-pressed="false" class="chip rounded-full border border-line px-4 py-2">A design system</button>
+              <button type="button" aria-pressed="false" class="chip rounded-full border border-line px-4 py-2">UX research</button>
+              <button type="button" aria-pressed="false" class="chip rounded-full border border-line px-4 py-2">A full-time role</button>
+              <button type="button" aria-pressed="false" class="chip rounded-full border border-line px-4 py-2">Something else</button>
+            </div>
+          </fieldset>
+
+          <!-- 04 message -->
+          <div class="row border-b border-line py-6 md:py-[2vw]" data-key="msg">
+            <div class="flex justify-between gap-4">
+              <label for="fMsg" class="rnum label">04 — TELL ME MORE</label>
+              <span class="label tabular-nums"><span id="msgCount">0</span> CHARS</span>
+            </div>
+            <textarea id="fMsg" name="message" rows="4" class="fld mt-2 w-full resize-y bg-transparent border-b border-transparent py-2 text-[clamp(18px,1.7vw,26px)] leading-[1.45] outline-none transition-colors duration-300" placeholder="What are you building, who is it for, and what feels stuck?" required></textarea>
+            <p class="err mt-2 font-mono text-[11px] text-[#e0484d]">A sentence or two is plenty.</p>
+          </div>
+
+          <!-- 05 timeline -->
+          <fieldset class="row border-b border-line py-6 md:py-[2vw]" data-key="when">
+            <legend class="rnum label float-left w-full">05 — WHEN? <span class="text-[#9a9a9a]">PICK ONE</span></legend>
+            <div id="whenChips" class="clear-left pt-4 flex flex-wrap gap-2 text-[clamp(14px,1.2vw,18px)]">
+              <button type="button" aria-pressed="false" class="chip rounded-full border border-line px-4 py-2">As soon as possible</button>
+              <button type="button" aria-pressed="false" class="chip rounded-full border border-line px-4 py-2">This month</button>
+              <button type="button" aria-pressed="false" class="chip rounded-full border border-line px-4 py-2">In a few months</button>
+              <button type="button" aria-pressed="false" class="chip rounded-full border border-line px-4 py-2">Just exploring</button>
+            </div>
+          </fieldset>
+
+          <div class="pt-8 md:pt-[3vw] flex flex-wrap items-center gap-x-6 gap-y-4">
+            <button id="sendBtn" type="submit" class="relative overflow-hidden rounded-full bg-ink text-paper px-7 py-4 md:px-[2.2vw] md:py-[1.1vw] text-[clamp(15px,1.3vw,20px)] font-medium">
+              Send the signal <span class="arr inline-block">→</span>
+            </button>
+            <p class="max-w-[40ch] text-[13px] leading-[1.5] text-mute">Opens your email app with everything filled in, ready to send. Nothing is stored here; see the <a href="privacy.html" class="underline underline-offset-4 hover:text-ink">privacy policy</a>.
+              <button id="copyMsg" type="button" class="underline underline-offset-4 hover:text-ink">Copy the message instead</button></p>
+          </div>
+
+          <div id="sent" hidden class="mt-8 rounded-[14px] border border-ink p-5 md:p-[1.8vw]" role="status">
+            <p class="label text-ink">● SIGNAL CLEAR</p>
+            <p class="mt-2 text-[clamp(18px,1.6vw,24px)] leading-[1.4]">Your email app should be open with the message ready. Hit send there and I’ll reply within 24 hours.</p>
+            <p class="mt-2 text-[13px] text-mute">Nothing opened? Email <a href="mailto:gopibussey@gmail.com" class="underline underline-offset-4">gopibussey@gmail.com</a> or use “Copy the message instead”.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 02 Other channels -->
+    <section id="channels" data-ch="02|OTHER CHANNELS" class="reveal px-4 md:px-[2.5vw] py-16 md:py-[7vw] border-t border-line">
+      <div class="flex flex-wrap justify-between items-end gap-4">
+        <div>
+          <p class="label">02 — OTHER CHANNELS</p>
+          <h2 class="mt-[1.5vw] font-black tracking-[-0.04em] leading-[.95] text-[clamp(36px,5vw,84px)]">Rather skip the form?</h2>
+        </div>
+        <p class="max-w-[34ch] text-mute text-[clamp(14px,1.2vw,18px)] leading-[1.5]">Write directly, or look through the code first.</p>
+      </div>
+
+      <ul class="mt-8 md:mt-[3vw] border-t border-ink">
+        <li class="relative border-b border-line">
+          <a href="mailto:gopibussey@gmail.com" data-cursor="WRITE" class="chan relative flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-1 md:px-[1vw] py-6 md:py-[2vw] transition-colors duration-500">
+            <span class="cmeta label w-full md:w-auto md:min-w-[10vw] transition-colors duration-500">(A) EMAIL</span>
+            <span class="flex-1 font-black tracking-[-0.03em] leading-none text-[clamp(24px,4vw,68px)] break-all">gopibussey@gmail.com</span>
+            <span class="carr text-[clamp(22px,2.6vw,40px)]">↗</span>
+          </a>
+          <button type="button" class="copy-mail absolute right-[clamp(52px,6vw,96px)] top-5 md:top-1/2 md:-translate-y-1/2 z-10 font-mono text-[11px] uppercase tracking-[.04em] rounded-full border border-line bg-paper px-3 py-1.5 transition-colors duration-300 hover:bg-ink hover:text-paper" data-email="gopibussey@gmail.com">Copy</button>
+        </li>
+        <li class="border-b border-line">
+          <a href="https://github.com/Gopikalyan19" target="_blank" rel="noopener" data-cursor="VISIT" class="chan relative flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-1 md:px-[1vw] py-6 md:py-[2vw] transition-colors duration-500">
+            <span class="cmeta label w-full md:w-auto md:min-w-[10vw] transition-colors duration-500">(B) GITHUB</span>
+            <span class="flex-1 font-black tracking-[-0.03em] leading-none text-[clamp(24px,4vw,68px)]">Gopikalyan19</span>
+            <span class="carr text-[clamp(22px,2.6vw,40px)]">↗</span>
+          </a>
+        </li>
+        <li class="border-b border-line">
+          <a href="works.html" data-cursor="VIEW" class="chan relative flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-1 md:px-[1vw] py-6 md:py-[2vw] transition-colors duration-500">
+            <span class="cmeta label w-full md:w-auto md:min-w-[10vw] transition-colors duration-500">(C) THE WORK</span>
+            <span class="flex-1 font-black tracking-[-0.03em] leading-none text-[clamp(24px,4vw,68px)]">See the projects first</span>
+            <span class="carr text-[clamp(22px,2.6vw,40px)]">↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 03 What happens next -->
+    <section id="next" data-ch="03|WHAT HAPPENS NEXT" class="reveal px-4 md:px-[2.5vw] py-16 md:py-[7vw] border-t border-line">
+      <p class="label">03 — WHAT HAPPENS NEXT</p>
+      <ol class="mt-8 md:mt-[3vw] grid md:grid-cols-3 gap-10 md:gap-[2.5vw]">
+        <li class="border-t border-ink pt-4 md:pt-[1.2vw]">
+          <p class="font-mono text-[11px] text-mute">01 · TODAY</p>
+          <p class="mt-3 font-black tracking-[-0.03em] leading-[1] text-[clamp(28px,2.8vw,48px)]">You send the noise.</p>
+          <p class="mt-3 text-mute text-[clamp(14px,1.15vw,17px)] leading-[1.55]">Rough notes, a screenshot, a voice note, a list of frustrations. Whatever you have is enough to start.</p>
+        </li>
+        <li class="border-t border-ink pt-4 md:pt-[1.2vw]">
+          <p class="font-mono text-[11px] text-mute">02 · WITHIN 24 HOURS</p>
+          <p class="mt-3 font-black tracking-[-0.03em] leading-[1] text-[clamp(28px,2.8vw,48px)]">I reply with questions.</p>
+          <p class="mt-3 text-mute text-[clamp(14px,1.15vw,17px)] leading-[1.55]">A few sharp questions about users, goals and constraints, so we both know what we’re solving.</p>
+        </li>
+        <li class="border-t border-ink pt-4 md:pt-[1.2vw]">
+          <p class="font-mono text-[11px] text-mute">03 · THAT WEEK</p>
+          <p class="mt-3 font-black tracking-[-0.03em] leading-[1] text-[clamp(28px,2.8vw,48px)]">We find the point.</p>
+          <p class="mt-3 text-mute text-[clamp(14px,1.15vw,17px)] leading-[1.55]">A short call, then a clear plan: scope, steps and the first screen worth designing.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 04 Footer -->
+    <section id="contact" data-ch="04|SEE YOU SOON" class="reveal relative overflow-hidden bg-ink text-paper px-4 md:px-[2.5vw] pt-16 md:pt-[7vw] pb-[2vw] flex flex-col">
+      <div class="flex flex-wrap justify-between gap-4">
+        <p class="font-mono text-[11px] uppercase tracking-[.04em] text-paper/55">Every project starts as noise</p>
+        <p class="font-mono text-[11px] uppercase tracking-[.04em] text-paper/55">Freelance &amp; full-time</p>
+      </div>
+      <h2 class="mt-[4vw] font-black tracking-[-0.03em] leading-[0.95] text-[clamp(44px,8vw,140px)]">
+        <span class="line-in"><span style="--i:0">Talk soon</span></span>
+        <span class="line-in"><span style="--i:1">about the point<span class="pt" aria-hidden="true"></span><span class="sr-only">.</span></span></span>
+      </h2>
+
+      <footer class="mt-12 md:mt-[6vw] pt-[1.4vw] border-t border-paper/15 flex flex-wrap items-center justify-between gap-4 text-[clamp(12px,1.1vw,15px)]">
+        <ul class="flex gap-[3vw]">
+          <li><a class="mag hover:underline underline-offset-4" href="#">Dribbble ↗</a></li>
+          <li><a class="mag hover:underline underline-offset-4" href="#">Behance ↗</a></li>
+          <li><a class="mag hover:underline underline-offset-4" href="#">LinkedIn ↗</a></li>
+          <li><a class="mag hover:underline underline-offset-4" href="https://github.com/Gopikalyan19" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+        <p class="text-paper/50">© 2026 Gopi Kalyan — designed &amp; built by hand · <a href="privacy.html" class="hover:text-paper underline-offset-4 hover:underline">Privacy</a> · <a href="terms.html" class="hover:text-paper underline-offset-4 hover:underline">Terms</a></p>
+        <a href="#" class="totop mag hover:underline underline-offset-4">Back to top ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="assets/js/site.js"></script>
+  <script>
+    (() => {
+    const EMAIL = 'gopibussey@gmail.com';
+    const TZ = 'Asia/Kolkata';                         // the time zone shown as "My time"
+
+    // ---------- Live clock + a guess at what I'm doing ----------
+    const myTime = $('#myTime'), myStatus = $('#myStatus');
+    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    function clock() {
+      const t = fmt.format(new Date());
+      myTime.textContent = t;
+      const h = +t.slice(0, 2);
+      myStatus.textContent = h < 7 ? 'Probably asleep' : h < 10 ? 'Starting the day' : h < 13 ? 'Probably designing'
+        : h < 14 ? 'Lunch break' : h < 19 ? 'Deep in Figma' : h < 23 ? 'Winding down' : 'Probably asleep';
+    }
+    clock(); setInterval(clock, 1000);
+
+    // ---------- Clarity: how complete the message is (0–1) ----------
+    const form = $('#form'), fName = $('#fName'), fEmail = $('#fEmail'), fMsg = $('#fMsg');
+    const whatChips = $$('#whatChips .chip'), whenChips = $$('#whenChips .chip');
+    const okEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+    const picked = list => list.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.textContent.trim());
+    let clarity = 0, shown = 0;
+
+    const ticksEl = $('#ticks');
+    for (let i = 0; i < 20; i++) { const t = document.createElement('span'); t.className = 'tick h-2 rounded-[1px] bg-line origin-bottom'; ticksEl.append(t); }
+    const tickEls = [...ticksEl.children];
+    const notes = [[0, 'PURE STATIC. SAY SOMETHING.'], [.2, 'SOMETHING’S COMING THROUGH…'], [.5, 'GETTING CLEARER.'], [.8, 'ALMOST THERE.'], [1, 'CRYSTAL CLEAR. SEND IT.']];
+
+    function measure() {
+      const msgLen = fMsg.value.trim().length;
+      const parts = {
+        name: fName.value.trim().length > 1 ? 1 : 0,
+        email: okEmail(fEmail.value) ? 1 : 0,
+        what: picked(whatChips).length ? 1 : 0,
+        msg: clamp(msgLen / 80),
+        when: picked(whenChips).length ? 1 : 0,
+      };
+      const w = { name: .15, email: .2, what: .2, msg: .3, when: .15 };
+      clarity = Object.keys(w).reduce((s, k) => s + w[k] * parts[k], 0);
+      $$('#form .row').forEach(r => r.classList.toggle('done', parts[r.dataset.key] >= 1));
+      $('#msgCount').textContent = msgLen;
+      const n = Math.round(clarity * 20);
+      tickEls.forEach((t, i) => t.classList.toggle('on', i < n));
+      $('#clarityNote').textContent = notes.filter(([v]) => clarity >= v - 1e-9).pop()[1];
+      if (reduce) drawOnce();
+    }
+    [fName, fEmail, fMsg].forEach(el => el.addEventListener('input', () => { el.closest('.row').classList.remove('bad'); measure(); }));
+    whatChips.forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); measure(); }));
+    whenChips.forEach(b => b.addEventListener('click', () => {
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      whenChips.forEach(o => o.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', on); measure();
+    }));
+
+    // ---------- The signal: a noisy line that settles into a straight line ending in a dot ----------
+    const cv = $('#wave'), ctx = cv.getContext('2d');
+    let W = 0, H = 0, dpr = 1, t0 = performance.now(), lmx = -1e3, lmy = -1e3, wake = 0;
+    const seeds = Array.from({ length: 4 }, (_, i) => ({ f: .004 + i * .004 + Math.random() * .002, p: Math.random() * 6.28, s: .25 + Math.random() * .5 }));   // smooth, slow waves
+    function size() {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (reduce) drawOnce();
+    }
+    new ResizeObserver(size).observe(cv);
+    cv.parentElement.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); lmx = e.clientX - r.left; lmy = e.clientY - r.top; wake = 1; });
+    cv.parentElement.addEventListener('pointerleave', () => { lmx = lmy = -1e3; });
+
+    function draw(time) {
+      if (!W) return;
+      ctx.clearRect(0, 0, W, H);
+      const mid = H / 2, noise = 1 - shown, end = W - 14, amp = H * .3;
+      const tt = time / 1000;
+      ctx.beginPath();
+      for (let x = 0; x <= end; x += 2) {
+        const taper = Math.min(1, (end - x) / (W * .18));        // the line always lands calmly on the point
+        let y = 0;
+        seeds.forEach(s => { y += Math.sin(x * s.f + tt * s.s * 2 + s.p) / seeds.length * 1.8; });
+        const near = Math.exp(-((x - lmx) ** 2) / 1800) * wake;    // the cursor stirs the line a little
+        y = y * (noise * .95 + .05) + Math.sin(x * .15 + tt * 9) * near * .35;
+        const py = mid + Math.max(-1.8, Math.min(1.8, y)) * amp * taper;
+        x ? ctx.lineTo(x, py) : ctx.moveTo(x, py);
+      }
+      ctx.lineWidth = 1.25; ctx.strokeStyle = '#111'; ctx.lineJoin = 'round'; ctx.stroke();
+      // the point
+      const pr = 4 + shown * 3;
+      ctx.beginPath(); ctx.arc(end + 14 - pr, mid, pr, 0, Math.PI * 2);
+      ctx.fillStyle = shown > .999 ? '#2f6bff' : '#111'; ctx.fill();
+    }
+    function drawOnce() { shown = clarity; setNums(); draw(0); }
+    function setNums() {
+      const pct = Math.round(shown * 100);
+      $('#clarity').textContent = pct;
+    }
+    if (!reduce) ticks.push(() => {
+      shown += (clarity - shown) * .06; if (Math.abs(clarity - shown) < .001) shown = clarity;
+      wake *= .985;
+      setNums();
+      const r = cv.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) draw(performance.now() - t0);
+    });
+
+    // ---------- Compose + send ----------
+    function compose() {
+      const what = picked(whatChips), when = picked(whenChips)[0];
+      const name = fName.value.trim(), email = fEmail.value.trim();
+      const subject = `${what[0] || 'Hello'} — from ${name || 'a visitor'}`;
+      const body = [
+        'Hi Gopi,', '', fMsg.value.trim(), '', '—',
+        what.length ? `What it is: ${what.join(', ')}` : '',
+        when ? `Timeline: ${when}` : '',
+        '', name, email,
+      ].join('\n').replace(/\n{3,}/g, '\n\n').trim();
+      return { subject, body };
+    }
+    function check() {
+      const bad = [];
+      if (fName.value.trim().length < 2) bad.push(fName);
+      if (!okEmail(fEmail.value)) bad.push(fEmail);
+      if (fMsg.value.trim().length < 3) bad.push(fMsg);
+      $$('#form .row').forEach(r => r.classList.remove('bad'));
+      bad.forEach(el => el.closest('.row').classList.add('bad'));
+      if (bad.length) bad[0].focus();
+      return !bad.length;
+    }
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!check()) return;
+      const { subject, body } = compose();
+      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      $('#sent').hidden = false;
+    });
+    $('#copyMsg').addEventListener('click', () => {
+      const { subject, body } = compose(), b = $('#copyMsg'), label = b.textContent;
+      const text = `To: ${EMAIL}\nSubject: ${subject}\n\n${body}`;
+      const done = t => { b.textContent = t; setTimeout(() => b.textContent = label, 1800); };
+      navigator.clipboard ? navigator.clipboard.writeText(text).then(() => done('Copied ✓ Paste it into any email'), () => done('Copy failed, select the text manually'))
+                          : done('Copy not supported here');
+    });
+
+    measure();
+    })();
+  </script>
+</body>
+</html>
