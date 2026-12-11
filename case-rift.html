@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rift case study — Gopi Kalyan</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+  <meta name="description" content="Case study: Rift, a browser-based code editor that works on any screen, designed by Gopi Kalyan." />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,900&f[]=satoshi@400,500,700&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+</head>
+<body data-page="cases" class="bg-paper text-ink font-sans antialiased overflow-x-hidden">
+
+  <div id="loader" class="fixed inset-0 z-[200] bg-ink transition-transform duration-1000 ease-[cubic-bezier(.76,0,.24,1)]"></div>
+
+  <div id="cursor" aria-hidden="true" class="fixed left-0 top-0 z-[150] pointer-events-none rounded-full bg-white mix-blend-difference flex items-center justify-center -translate-x-1/2 -translate-y-1/2">
+    <span class="text-paper text-[11px] tracking-[.15em]">VIEW</span>
+  </div>
+
+  <header id="siteHeader" class="relative z-50 bg-paper px-4 md:px-[2.5vw] py-3 md:py-[1.4vw]">
+    <nav aria-label="Primary" class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 md:gap-[6vw]">
+      <a href="index.html" class="brand group flex items-center gap-2 md:gap-[.7vw] shrink-0" aria-label="Gopi Kalyan, home">
+        <span class="brand-name whitespace-nowrap">Gopi Kalyan<span class="text-sel not-italic">.</span></span>
+      </a>
+      <ul id="nav" class="flex-1 flex justify-between sm:justify-end md:justify-between gap-4 text-[clamp(12px,1.3vw,18px)]">
+        <li><a href="about.html" data-page="about" class="underline-offset-4 decoration-1 hover:underline">ABOUT</a></li>
+        <li><a href="works.html" data-page="works" class="underline-offset-4 decoration-1 hover:underline">WORKS</a></li>
+        <li><a href="case-studies.html" data-page="cases" class="underline-offset-4 decoration-1 hover:underline">CASE STUDIES</a></li>
+        <li><a href="#contact" class="underline-offset-4 decoration-1 hover:underline">CONTACT</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div aria-hidden="true" class="hidden sm:block fixed left-4 md:left-[2.5vw] bottom-[2vw] z-40 text-[11px] tracking-[0.15em] text-ink bg-paper/85 backdrop-blur border border-line rounded-full px-3 py-1.5 shadow-[0_8px_20px_-14px_rgba(0,0,0,.4)]">
+    <span id="chNum">00</span> / <span id="chTotal">05</span> — <span id="chName">OVERVIEW</span>
+  </div>
+
+  <main>
+    <!-- 00 Overview -->
+    <section data-ch="00|OVERVIEW" class="px-4 md:px-[2.5vw] pt-[5vw] pb-12 md:pb-[4vw]">
+      <div class="flex flex-wrap justify-between gap-3">
+        <p class="hu label" style="--dl:.3s">(CASE STUDY 01 / 03) — DEV TOOLS · WEB APP</p>
+        <a href="case-studies.html" class="hu label hover:text-ink underline-offset-4 hover:underline" style="--dl:.4s">← ALL CASE STUDIES</a>
+      </div>
+      <h1 class="mt-[2vw] font-black tracking-[-0.05em] leading-[0.86] text-[clamp(40px,13vw,230px)]">
+        <span class="block overflow-hidden pb-[.06em]"><span class="ltr" style="--i:0">Rift</span></span>
+      </h1>
+      <p class="hu mt-6 md:mt-[2vw] max-w-[30ch] font-black tracking-[-0.03em] leading-[1.05] text-[clamp(24px,2.8vw,46px)]" style="--dl:.6s">A real code editor that lives in a browser tab, and still works on a phone.</p>
+      <div class="hu mt-8 md:mt-[3vw] grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-6 md:gap-[2vw]" style="--dl:.75s"><div class="border-t border-ink pt-3"><p class="label">ROLE</p><p class="mt-1 text-[clamp(14px,1.15vw,17px)] leading-snug">UI/UX design</p></div><div class="border-t border-ink pt-3"><p class="label">TYPE</p><p class="mt-1 text-[clamp(14px,1.15vw,17px)] leading-snug">Browser-based IDE</p></div><div class="border-t border-ink pt-3"><p class="label">PLATFORM</p><p class="mt-1 text-[clamp(14px,1.15vw,17px)] leading-snug">Web, phone, installable app</p></div><div class="border-t border-ink pt-3"><p class="label">STATUS</p><p class="mt-1 text-[clamp(14px,1.15vw,17px)] leading-snug">Live · free and open source</p></div></div>
+      <div class="reveal mt-10 md:mt-[4vw] grid grid-cols-12 gap-3 md:gap-[1.5vw] items-start">
+        <div class="col-span-12 md:col-span-9"><figure><div class="shot overflow-hidden rounded-[10px] md:rounded-[.8vw] border border-line aspect-[16/10]" style="background:#110d0e"><img class="w-full h-full object-cover object-top" src="assets/images/work/rift.webp" alt="Rift: desktop screen" loading="lazy" /></div></figure></div>
+        <div class="hidden md:block md:col-span-3"><div class="shot aspect-[9/19.5] rounded-[1.2vw] overflow-hidden border-[5px] border-ink" style="background:#110d0e"><img class="w-full h-full object-cover object-top" src="assets/images/work/rift-mobile.webp" alt="Rift: mobile screen" loading="lazy" /></div></div>
+      </div>
+    </section>
+
+    <!-- 01 The problem -->
+    <section data-ch="01|THE PROBLEM" class="reveal px-4 md:px-[2.5vw] py-16 md:py-[6vw] border-t border-ink">
+      <p class="label">01 — THE PROBLEM</p>
+      <div class="mt-6 md:mt-[2vw] grid md:grid-cols-12 gap-10 md:gap-[3vw]">
+        <div class="md:col-span-7">
+          <p class="font-black tracking-[-0.035em] leading-[1.02] text-[clamp(28px,3.4vw,58px)]">Before you can write a line of code on a new machine, you install an editor, language tools, a preview server and Git. On a borrowed laptop or a phone, you usually can’t code at all.</p>
+          <div class="mt-8 md:mt-[2.5vw] rounded-[14px] bg-ink text-paper p-5 md:p-[2vw]">
+            <p class="font-mono text-[11px] uppercase tracking-[.04em] text-paper/55">The goal</p>
+            <p class="mt-2 text-[clamp(16px,1.35vw,20px)] leading-[1.6]">Put a real editor, not a toy, in a browser tab that opens in seconds, and make it genuinely usable on a small screen.</p>
+          </div>
+        </div>
+        <div class="md:col-span-4 md:col-start-9">
+          <p class="label">WHO IT’S FOR</p>
+          <ul class="mt-2 text-[clamp(15px,1.2vw,18px)] leading-snug"><li class="flex gap-3 py-2.5 border-b border-line"><span class="font-mono text-[11px] text-mute pt-[5px]">01</span><span>Students and developers who switch between devices</span></li><li class="flex gap-3 py-2.5 border-b border-line"><span class="font-mono text-[11px] text-mute pt-[5px]">02</span><span>Learners on shared or low-spec computers</span></li><li class="flex gap-3 py-2.5 border-b border-line"><span class="font-mono text-[11px] text-mute pt-[5px]">03</span><span>Anyone who needs to make a quick fix away from their desk</span></li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Approach -->
+    <section data-ch="02|APPROACH" class="reveal px-4 md:px-[2.5vw] py-16 md:py-[6vw] border-t border-ink">
+      <p class="label">02 — APPROACH</p>
+      <h2 class="mt-[1.5vw] font-black tracking-[-0.04em] leading-[.95] text-[clamp(34px,4.6vw,80px)]">Three rules I designed by.</h2>
+      <p class="mt-4 max-w-[58ch] text-[clamp(16px,1.35vw,20px)] leading-[1.6] text-mute">Rift had to feel like a desktop editor without the setup, so I set three rules early and checked every screen against them.</p>
+      <ol class="mt-8 md:mt-[3vw] grid md:grid-cols-3 gap-10 md:gap-[2.5vw]">
+        <li class="border-t border-ink pt-4 md:pt-[1.2vw]">
+          <p class="font-mono text-[11px] text-mute">01</p>
+          <p class="mt-3 font-black tracking-[-0.03em] leading-[1] text-[clamp(24px,2.4vw,40px)]">Familiar beats clever.</p>
+          <p class="mt-3 text-mute text-[clamp(14px,1.15vw,17px)] leading-[1.55]">Developers already know how VS Code is laid out. Matching that layout means there is nothing to learn on day one.</p>
+        </li>
+        <li class="border-t border-ink pt-4 md:pt-[1.2vw]">
+          <p class="font-mono text-[11px] text-mute">02</p>
+          <p class="mt-3 font-black tracking-[-0.03em] leading-[1] text-[clamp(24px,2.4vw,40px)]">The AI proposes, you decide.</p>
+          <p class="mt-3 text-mute text-[clamp(14px,1.15vw,17px)] leading-[1.55]">An assistant that changes files silently breaks trust. Every change it makes should be visible, and easy to undo.</p>
+        </li>
+        <li class="border-t border-ink pt-4 md:pt-[1.2vw]">
+          <p class="font-mono text-[11px] text-mute">03</p>
+          <p class="mt-3 font-black tracking-[-0.03em] leading-[1] text-[clamp(24px,2.4vw,40px)]">Phones are a real use, not an edge case.</p>
+          <p class="mt-3 text-mute text-[clamp(14px,1.15vw,17px)] leading-[1.55]">A small screen needs its own layout built for thumbs, not a squeezed copy of the desktop.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 03 Key decisions -->
+    <section data-ch="03|KEY DECISIONS" class="px-4 md:px-[2.5vw] pt-16 md:pt-[6vw] pb-6 border-t border-ink">
+      <p class="label">03 — KEY DECISIONS</p>
+      <h2 class="mt-[1.5vw] font-black tracking-[-0.04em] leading-[.95] text-[clamp(34px,4.6vw,80px)]">What I designed, and why.</h2>
+      <ol class="mt-4 md:mt-[1vw]">
+        <li class="reveal grid md:grid-cols-12 gap-6 md:gap-[3vw] items-center py-10 md:py-[4vw] border-b border-line">
+          <div class="md:col-span-5">
+            <p class="font-mono text-[11px] text-mute">DECISION 01</p>
+            <h3 class="mt-3 font-black tracking-[-0.035em] leading-[1] text-[clamp(26px,2.6vw,44px)]">A workbench that feels like home</h3>
+            <p class="mt-4 text-[clamp(16px,1.35vw,20px)] leading-[1.6] text-[#2a2a2a]">A VS Code–style layout with an explorer, tabs and panels. Language servers give completion and errors, Live Server previews the page, and the terminal and Git sit one click away.</p>
+            <p class="mt-4 pl-4 border-l-2 border-sel text-[clamp(14px,1.15vw,17px)] leading-[1.55] text-mute"><span class="font-mono text-[11px] uppercase tracking-[.04em] text-sel">Why</span><br />The fastest way to remove setup is to remove decisions. Open a folder and everything you need is already where you expect it.</p>
+          </div>
+          <div class="md:col-span-7 "><figure><div class="shot overflow-hidden rounded-[10px] md:rounded-[.8vw] border border-line " style="background:#110d0e"><img class="w-full h-full object-cover object-top" src="assets/images/case/rift-workbench.webp" alt="Rift workbench: file explorer, editor and live preview" loading="lazy" /></div><figcaption class="mt-3 font-mono text-[11px] uppercase tracking-[.04em] text-mute">Workbench: open a folder, edit, preview, commit</figcaption></figure></div>
+        </li>
+        <li class="reveal grid md:grid-cols-12 gap-6 md:gap-[3vw] items-center py-10 md:py-[4vw] border-b border-line">
+          <div class="md:col-span-5">
+            <p class="font-mono text-[11px] text-mute">DECISION 02</p>
+            <h3 class="mt-3 font-black tracking-[-0.035em] leading-[1] text-[clamp(26px,2.6vw,44px)]">An agent you stay in charge of</h3>
+            <p class="mt-4 text-[clamp(16px,1.35vw,20px)] leading-[1.6] text-[#2a2a2a]">The agent panel has three modes, Ask, Plan and Agent, so you choose how much it is allowed to do. You can point it at files with @, and every change arrives as a diff you approve or undo.</p>
+            <p class="mt-4 pl-4 border-l-2 border-sel text-[clamp(14px,1.15vw,17px)] leading-[1.55] text-mute"><span class="font-mono text-[11px] uppercase tracking-[.04em] text-sel">Why</span><br />AI that edits your code is only useful if you trust it. Showing every change and making undo one tap keeps the person in control.</p>
+          </div>
+          <div class="md:col-span-7 md:order-first"><figure><div class="shot overflow-hidden rounded-[10px] md:rounded-[.8vw] border border-line " style="background:#110d0e"><img class="w-full h-full object-cover object-top" src="assets/images/case/rift-agent.webp" alt="Rift agent panel showing changed files with approve and undo controls" loading="lazy" /></div><figcaption class="mt-3 font-mono text-[11px] uppercase tracking-[.04em] text-mute">Agent panel: pick a mode, review the diff, approve or undo</figcaption></figure></div>
+        </li>
+        <li class="reveal grid md:grid-cols-12 gap-6 md:gap-[3vw] items-center py-10 md:py-[4vw] border-b border-line">
+          <div class="md:col-span-5">
+            <p class="font-mono text-[11px] text-mute">DECISION 03</p>
+            <h3 class="mt-3 font-black tracking-[-0.035em] leading-[1] text-[clamp(26px,2.6vw,44px)]">A phone layout, not a shrunken desktop</h3>
+            <p class="mt-4 text-[clamp(16px,1.35vw,20px)] leading-[1.6] text-[#2a2a2a]">On a phone Rift shows one panel at a time with bottom navigation, adds a row of extra keys (Tab, brackets, arrows) above the keyboard, and installs to the home screen as an app. Scanning a code connects your phone to the same workspace.</p>
+            <p class="mt-4 pl-4 border-l-2 border-sel text-[clamp(14px,1.15vw,17px)] leading-[1.55] text-mute"><span class="font-mono text-[11px] uppercase tracking-[.04em] text-sel">Why</span><br />Typing code on glass is hard. One focused panel and the symbols you need above the keyboard make small fixes possible on the go.</p>
+          </div>
+          <div class="md:col-span-7 "><figure><div class="shot overflow-hidden rounded-[10px] md:rounded-[.8vw] border border-line " style="background:#110d0e"><img class="w-full h-full object-cover object-top" src="assets/images/case/rift-phone.webp" alt="Connect your phone: scan a code to open Rift on a phone" loading="lazy" /></div><figcaption class="mt-3 font-mono text-[11px] uppercase tracking-[.04em] text-mute">Code from anywhere: scan a code to continue on your phone</figcaption></figure></div>
+        </li>
+        <li class="reveal grid md:grid-cols-12 gap-6 md:gap-[3vw] items-center py-10 md:py-[4vw] border-b border-line">
+          <div class="md:col-span-5">
+            <p class="font-mono text-[11px] text-mute">DECISION 04</p>
+            <h3 class="mt-3 font-black tracking-[-0.035em] leading-[1] text-[clamp(26px,2.6vw,44px)]">Yours to run, for free</h3>
+            <p class="mt-4 text-[clamp(16px,1.35vw,20px)] leading-[1.6] text-[#2a2a2a]">Rift is free and open source. A short guide runs it on your own server with one command, using Docker Compose with automatic HTTPS.</p>
+            <p class="mt-4 pl-4 border-l-2 border-sel text-[clamp(14px,1.15vw,17px)] leading-[1.55] text-mute"><span class="font-mono text-[11px] uppercase tracking-[.04em] text-sel">Why</span><br />A tool for people who switch devices should not lock them into one provider. Owning your editor is part of the promise.</p>
+          </div>
+          <div class="md:col-span-7 md:order-first"><figure><div class="shot overflow-hidden rounded-[10px] md:rounded-[.8vw] border border-line " style="background:#f2f0ec"><img class="w-full h-full object-cover object-top" src="assets/images/case/rift-server.webp" alt="Guide to running Rift on a server with one command" loading="lazy" /></div><figcaption class="mt-3 font-mono text-[11px] uppercase tracking-[.04em] text-mute">Self-hosting: one command, automatic HTTPS</figcaption></figure></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 04 The result -->
+    <section data-ch="04|THE RESULT" class="reveal bg-ink text-paper px-4 md:px-[2.5vw] py-16 md:py-[6vw]">
+      <p class="font-mono text-[11px] uppercase tracking-[.04em] text-paper/55">04 — The result</p>
+      <div class="mt-4 md:mt-[1.5vw] grid md:grid-cols-12 gap-10 md:gap-[3vw] items-end">
+        <div class="md:col-span-7">
+          <h2 class="font-black tracking-[-0.04em] leading-[.95] text-[clamp(34px,4.6vw,80px)]">An editor that opens in a tab.</h2>
+          <p class="mt-5 max-w-[52ch] text-[clamp(16px,1.35vw,20px)] leading-[1.6] text-paper/75">Rift is live and free to use. Open a folder, edit with language servers, preview, run the terminal and commit with Git, then pick the same work up on a phone.</p>
+          <!-- ADD when you have them: launch numbers, user feedback or a client quote. -->
+          <a href="https://rift-ide.onrender.com/" target="_blank" rel="noopener" data-cursor="VISIT" class="group mt-8 inline-flex items-center gap-3 rounded-full bg-paper text-ink pl-5 pr-1.5 py-1.5 text-[clamp(13px,1.1vw,16px)] transition-transform duration-500 hover:scale-[1.03]">
+            <span>VISIT LIVE SITE</span><span class="grid place-items-center w-9 h-9 rounded-full bg-ink text-paper transition-transform duration-500 group-hover:rotate-[-45deg]">↗</span></a>
+          <p class="mt-2 font-mono text-[11px] text-paper/50">rift-ide.onrender.com</p>
+        </div>
+        <div class="md:col-span-4 md:col-start-9">
+          <p class="font-mono text-[11px] uppercase tracking-[.04em] text-paper/55">What shipped</p>
+          <ul class="mt-2 text-[clamp(15px,1.2vw,18px)] leading-snug"><li class="flex gap-3 py-2.5 border-b border-paper/15"><span class="font-mono text-[11px] text-paper/50 pt-[5px]">01</span><span>VS Code–style workbench with language servers and Live Server</span></li><li class="flex gap-3 py-2.5 border-b border-paper/15"><span class="font-mono text-[11px] text-paper/50 pt-[5px]">02</span><span>Agent panel: review every diff, approve or undo</span></li><li class="flex gap-3 py-2.5 border-b border-paper/15"><span class="font-mono text-[11px] text-paper/50 pt-[5px]">03</span><span>Phone layout, installable as an app</span></li><li class="flex gap-3 py-2.5 border-b border-paper/15"><span class="font-mono text-[11px] text-paper/50 pt-[5px]">04</span><span>Free, open source and self-hostable</span></li></ul>
+        </div>
+      </div>
+      
+    </section>
+
+    <!-- Next case study -->
+    <section class="reveal px-4 md:px-[2.5vw] py-14 md:py-[5vw]">
+      <a href="case-innerwhispers.html" data-cursor="NEXT" class="group block border-t border-ink pt-6 md:pt-[2vw]">
+        <div class="flex justify-between label"><span>NEXT CASE STUDY</span><span>MENTAL HEALTH · WEB</span></div>
+        <div class="mt-4 md:mt-[1.5vw] flex items-end justify-between gap-6">
+          <p class="font-black tracking-[-0.045em] leading-[.88] text-[clamp(38px,9vw,160px)] break-words min-w-0 transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-[1.5vw]">InnerWhispers</p>
+          <span class="text-[clamp(32px,5vw,90px)] leading-none transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:rotate-[-45deg]">→</span>
+        </div>
+      </a>
+    </section>
+
+    <section id="contact" data-ch="05|YOUR CHAPTER" class="bg-ink text-paper px-4 md:px-[2.5vw] pt-12 md:pt-[4vw] pb-[2vw]">
+      <p class="font-black tracking-[-0.03em] leading-[1] text-[clamp(32px,4.5vw,72px)]">Have a messy problem like this? <a href="index.html#book" class="mailbig relative">Let’s talk.</a></p>
+      <footer class="mt-10 md:mt-[4vw] pt-[1.4vw] border-t border-paper/15 flex flex-wrap items-center justify-between gap-4 text-[clamp(12px,1.1vw,15px)]">
+        <ul class="flex gap-[3vw]">
+          <li><a class="mag hover:underline underline-offset-4" href="https://github.com/Gopikalyan19" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a class="mag hover:underline underline-offset-4" href="mailto:gopibussey@gmail.com">Email ↗</a></li>
+        </ul>
+        <p class="text-paper/50">© 2026 Gopi Kalyan — designed &amp; built by hand · <a href="privacy.html" class="hover:text-paper underline-offset-4 hover:underline">Privacy</a> · <a href="terms.html" class="hover:text-paper underline-offset-4 hover:underline">Terms</a></p>
+        <a href="#" class="totop mag hover:underline underline-offset-4">Back to top ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

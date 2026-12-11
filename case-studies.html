@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Case studies — Gopi Kalyan</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+  <meta name="description" content="Case studies by Gopi Kalyan, UI/UX designer: the problem, the process and the decisions behind Rift, InnerWhispers and the Tech Mahindra internship portal." />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,900&f[]=satoshi@400,500,700&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <style>
+    /* Case rows: the image zooms, the title slides, the arrow turns */
+    .cs-img img { transition: transform 1.2s var(--ease); }
+    .cs:hover .cs-img img, .cs:focus-visible .cs-img img { transform: scale(1.04); }
+    .cs-title { transition: transform .8s var(--ease); }
+    .cs:hover .cs-title { transform: translateX(.6vw); }
+    .cs-arr { transition: transform .6s var(--ease), background-color .3s, color .3s; }
+    .cs:hover .cs-arr, .cs:focus-visible .cs-arr { transform: rotate(-45deg); background: #2f6bff; color: #fff; border-color: #2f6bff; }
+    .cs:focus-visible { outline: 2px solid #2f6bff; outline-offset: 6px; border-radius: 12px; }
+    .step-pill { border: 1px solid #d9d9d9; border-radius: 999px; padding: 4px 10px; }
+  </style>
+</head>
+<body data-page="cases" class="bg-paper text-ink font-sans antialiased overflow-x-hidden">
+
+  <div id="loader" class="fixed inset-0 z-[200] bg-ink transition-transform duration-1000 ease-[cubic-bezier(.76,0,.24,1)]"></div>
+
+  <div id="cursor" aria-hidden="true" class="fixed left-0 top-0 z-[150] pointer-events-none rounded-full bg-white mix-blend-difference flex items-center justify-center -translate-x-1/2 -translate-y-1/2">
+    <span class="text-paper text-[11px] tracking-[.15em]">VIEW</span>
+  </div>
+
+  <header id="siteHeader" class="relative z-50 bg-paper px-4 md:px-[2.5vw] py-3 md:py-[1.4vw]">
+    <nav aria-label="Primary" class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 md:gap-[6vw]">
+      <a href="index.html" class="brand group flex items-center gap-2 md:gap-[.7vw] shrink-0" aria-label="Gopi Kalyan, home">
+        <span class="brand-name whitespace-nowrap">Gopi Kalyan<span class="text-sel not-italic">.</span></span>
+      </a>
+      <ul id="nav" class="flex-1 flex justify-between sm:justify-end md:justify-between gap-4 text-[clamp(12px,1.3vw,18px)]">
+        <li><a href="about.html" data-page="about" class="underline-offset-4 decoration-1 hover:underline">ABOUT</a></li>
+        <li><a href="works.html" data-page="works" class="underline-offset-4 decoration-1 hover:underline">WORKS</a></li>
+        <li><a href="case-studies.html" data-page="cases" class="underline-offset-4 decoration-1 hover:underline">CASE STUDIES</a></li>
+        <li><a href="#contact" class="underline-offset-4 decoration-1 hover:underline">CONTACT</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div aria-hidden="true" class="hidden sm:block fixed left-4 md:left-[2.5vw] bottom-[2vw] z-40 text-[11px] tracking-[0.15em] text-ink bg-paper/85 backdrop-blur border border-line rounded-full px-3 py-1.5 shadow-[0_8px_20px_-14px_rgba(0,0,0,.4)]">
+    <span id="chNum">00</span> / <span id="chTotal">04</span> — <span id="chName">CASE STUDIES</span>
+  </div>
+
+  <main>
+    <!-- 00 Intro -->
+    <section data-ch="00|CASE STUDIES" class="px-4 md:px-[2.5vw] pt-[5vw] pb-12 md:pb-[5vw]">
+      <div class="flex flex-wrap justify-between gap-3">
+        <p class="hu label" style="--dl:.3s">(CASE STUDIES) — 03</p>
+        <p class="hu label" style="--dl:.4s">PROBLEM · PROCESS · DECISIONS · RESULT</p>
+      </div>
+      <h1 class="mt-[2vw] font-black tracking-[-0.05em] leading-[0.86] text-[clamp(56px,11.5vw,200px)]">
+        <span class="block overflow-hidden pb-[.06em]"><span class="ltr" style="--i:0">How I got</span></span>
+        <span class="block overflow-hidden pb-[.06em]"><span class="ltr" style="--i:2">there.</span></span>
+      </h1>
+      <div class="mt-8 md:mt-[3vw] grid md:grid-cols-12 gap-6 md:gap-[3vw] items-end">
+        <p class="hu md:col-span-6 text-[clamp(17px,1.5vw,23px)] leading-[1.5]" style="--dl:.6s">The Works page shows what I made. These pages show how: the problem behind each project, what I learned before designing, and why each screen ended up the way it did.</p>
+        <p class="hu md:col-span-4 md:col-start-9 text-mute text-[clamp(14px,1.15vw,17px)] leading-[1.5]" style="--dl:.7s">Each one takes about four minutes to read. <span class="text-ink">Start anywhere.</span></p>
+      </div>
+    </section>
+
+    <!-- Case 01 -->
+    <section data-ch="01|RIFT" class="reveal px-4 md:px-[2.5vw] border-t border-ink">
+      <a href="case-rift.html" data-cursor="READ" class="cs grid md:grid-cols-12 gap-6 md:gap-[3vw] items-center py-10 md:py-[4vw]">
+        <div class="md:col-span-5 order-2 md:order-1">
+          <div class="flex justify-between label"><span>(01) — DEV TOOLS · WEB APP</span><span class="md:hidden">4 MIN</span></div>
+          <h2 class="cs-title mt-3 md:mt-[1.5vw] font-black tracking-[-0.045em] leading-[.9] text-[clamp(48px,7vw,124px)]">Rift</h2>
+          <p class="mt-4 max-w-[40ch] text-[clamp(16px,1.35vw,20px)] leading-[1.5]">How do you fit a real code editor into a browser tab, and still make it usable on a phone?</p>
+          <p class="mt-5 flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[.04em] text-mute"><span class="step-pill">3 design rules</span><span class="step-pill">4 decisions</span><span class="step-pill">Open source</span></p>
+          <p class="mt-6 md:mt-[2.5vw] flex items-center gap-4 text-[clamp(13px,1.1vw,16px)]"><span class="cs-arr grid place-items-center w-12 h-12 rounded-full border border-ink">→</span><span>READ CASE STUDY</span></p>
+        </div>
+        <div class="md:col-span-7 order-1 md:order-2 cs-img shot overflow-hidden rounded-[10px] md:rounded-[.8vw] border border-line aspect-[16/10]" style="background:#110d0e">
+          <img class="w-full h-full object-cover object-top" src="assets/images/work/rift.webp" alt="Rift: a code editor that lives in a browser tab" loading="lazy" />
+        </div>
+      </a>
+    </section>
+
+    <!-- Case 02 -->
+    <section data-ch="02|INNERWHISPERS" class="reveal px-4 md:px-[2.5vw] border-t border-ink">
+      <a href="case-innerwhispers.html" data-cursor="READ" class="cs grid md:grid-cols-12 gap-6 md:gap-[3vw] items-center py-10 md:py-[4vw]">
+        <div class="md:col-span-7 cs-img shot overflow-hidden rounded-[10px] md:rounded-[.8vw] border border-line aspect-[16/10]" style="background:#f2f0ec">
+          <img class="w-full h-full object-cover object-top" src="assets/images/work/innerwhispers.webp" alt="InnerWhispers: mental health counselling and therapy in India" loading="lazy" />
+        </div>
+        <div class="md:col-span-5">
+          <div class="flex justify-between label"><span>(02) — MENTAL HEALTH · WEB</span><span class="md:hidden">5 MIN</span></div>
+          <h2 class="cs-title mt-3 md:mt-[1.5vw] font-black tracking-[-0.045em] leading-[.9] text-[clamp(44px,6vw,108px)]">InnerWhispers</h2>
+          <p class="mt-4 max-w-[40ch] text-[clamp(16px,1.35vw,20px)] leading-[1.5]">How might we make asking for help feel safe, clear and one tap away?</p>
+          <p class="mt-5 flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[.04em] text-mute"><span class="step-pill">16 research notes</span><span class="step-pill">3 themes</span><span class="step-pill">5 decisions</span><span class="step-pill">3 languages</span></p>
+          <p class="mt-6 md:mt-[2.5vw] flex items-center gap-4 text-[clamp(13px,1.1vw,16px)]"><span class="cs-arr grid place-items-center w-12 h-12 rounded-full border border-ink">→</span><span>READ CASE STUDY</span></p>
+        </div>
+      </a>
+    </section>
+
+    <!-- Case 03 -->
+    <section data-ch="03|TECHM" class="reveal px-4 md:px-[2.5vw] border-t border-ink">
+      <a href="case-techm.html" data-cursor="READ" class="cs grid md:grid-cols-12 gap-6 md:gap-[3vw] items-center py-10 md:py-[4vw]">
+        <div class="md:col-span-5 order-2 md:order-1">
+          <div class="flex justify-between label"><span>(03) — ENTERPRISE · WEB</span><span class="md:hidden">4 MIN</span></div>
+          <h2 class="cs-title mt-3 md:mt-[1.5vw] font-black tracking-[-0.045em] leading-[.9] text-[clamp(40px,5.2vw,92px)]">TechM Internship Portal</h2>
+          <p class="mt-4 max-w-[40ch] text-[clamp(16px,1.35vw,20px)] leading-[1.5]">How do you take interns from finding a project to handing over their code, without a trail of emails?</p>
+          <p class="mt-5 flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[.04em] text-mute"><span class="step-pill">4-stage journey</span><span class="step-pill">5 decisions</span><span class="step-pill">Brand system</span></p>
+          <p class="mt-6 md:mt-[2.5vw] flex items-center gap-4 text-[clamp(13px,1.1vw,16px)]"><span class="cs-arr grid place-items-center w-12 h-12 rounded-full border border-ink">→</span><span>READ CASE STUDY</span></p>
+        </div>
+        <div class="md:col-span-7 order-1 md:order-2 cs-img shot overflow-hidden rounded-[10px] md:rounded-[.8vw] border border-line aspect-[16/10]" style="background:#f3efe9">
+          <img class="w-full h-full object-cover object-top" src="assets/images/work/techm.webp" alt="Tech Mahindra internship portal home page" loading="lazy" />
+        </div>
+      </a>
+    </section>
+
+    <!-- More work -->
+    <section class="reveal px-4 md:px-[2.5vw] py-14 md:py-[5vw] border-t border-ink">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p class="label">MORE ON THE WAY</p>
+          <p class="mt-3 max-w-[22ch] font-black tracking-[-0.035em] leading-[1] text-[clamp(28px,3.4vw,58px)]">Six more projects live on the Works page.</p>
+        </div>
+        <a href="works.html" data-cursor="VIEW" class="group inline-flex items-center gap-3 rounded-full bg-ink text-paper pl-5 pr-1.5 py-1.5 text-[clamp(13px,1.1vw,16px)] transition-transform duration-500 hover:scale-[1.03]">
+          <span>SEE ALL WORK</span><span class="grid place-items-center w-9 h-9 rounded-full bg-paper text-ink transition-transform duration-500 group-hover:rotate-[-45deg]">→</span></a>
+      </div>
+    </section>
+
+    <section id="contact" data-ch="04|YOUR CHAPTER" class="bg-ink text-paper px-4 md:px-[2.5vw] pt-12 md:pt-[4vw] pb-[2vw]">
+      <p class="font-black tracking-[-0.03em] leading-[1] text-[clamp(32px,4.5vw,72px)]">Want a story like these? <a href="index.html#book" class="mailbig relative">Let’s talk.</a></p>
+      <footer class="mt-10 md:mt-[4vw] pt-[1.4vw] border-t border-paper/15 flex flex-wrap items-center justify-between gap-4 text-[clamp(12px,1.1vw,15px)]">
+        <ul class="flex gap-[3vw]">
+          <li><a class="mag hover:underline underline-offset-4" href="https://github.com/Gopikalyan19" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a class="mag hover:underline underline-offset-4" href="mailto:gopibussey@gmail.com">Email ↗</a></li>
+        </ul>
+        <p class="text-paper/50">© 2026 Gopi Kalyan — designed &amp; built by hand · <a href="privacy.html" class="hover:text-paper underline-offset-4 hover:underline">Privacy</a> · <a href="terms.html" class="hover:text-paper underline-offset-4 hover:underline">Terms</a></p>
+        <a href="#" class="totop mag hover:underline underline-offset-4">Back to top ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
