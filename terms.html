@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,900&f[]=satoshi@400,500,700&display=swap" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="assets/css/site.css" />
   <link rel="stylesheet" href="assets/css/tailwind.css" />
   <style>
@@ -34,12 +34,15 @@
   </div>
 
   <header id="siteHeader" class="relative z-50 bg-paper px-4 md:px-[2.5vw] py-3 md:py-[1.4vw]">
-    <nav aria-label="Primary">
-      <ul id="nav" class="flex justify-between text-[clamp(12px,1.3vw,18px)]">
+    <nav aria-label="Primary" class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 md:gap-[6vw]">
+      <a href="index.html" class="brand group flex items-center gap-2 md:gap-[.7vw] shrink-0" aria-label="Gopi Kalyan, home">
+        <span class="brand-name whitespace-nowrap">Gopi Kalyan<span class="text-sel not-italic">.</span></span>
+      </a>
+      <ul id="nav" class="flex-1 flex justify-between sm:justify-end md:justify-between gap-4 text-[clamp(12px,1.3vw,18px)]">
         <li><a href="index.html" data-page="home" class="underline-offset-4 decoration-1 hover:underline">HOME</a></li>
         <li><a href="about.html" data-page="about" class="underline-offset-4 decoration-1 hover:underline">ABOUT</a></li>
         <li><a href="works.html" data-page="works" class="underline-offset-4 decoration-1 hover:underline">WORKS</a></li>
-        <li><a href="contact.html" data-page="contact" class="underline-offset-4 decoration-1 hover:underline">CONTACT</a></li>
+        <li><a href="#contact" class="underline-offset-4 decoration-1 hover:underline">CONTACT</a></li>
       </ul>
     </nav>
   </header>
@@ -161,7 +164,7 @@
     </section>
 
     <section id="contact" class="bg-ink text-paper px-4 md:px-[2.5vw] pt-12 md:pt-[4vw] pb-[2vw]">
-      <p class="font-black tracking-[-0.03em] leading-[1] text-[clamp(32px,4.5vw,72px)]">Still here? <a href="contact.html" class="mailbig relative">Let’s talk.</a></p>
+      <p class="font-black tracking-[-0.03em] leading-[1] text-[clamp(32px,4.5vw,72px)]">Still here? <a href="index.html#book" class="mailbig relative">Let’s talk.</a></p>
       <footer class="mt-10 md:mt-[4vw] pt-[1.4vw] border-t border-paper/15 flex flex-wrap items-center justify-between gap-4 text-[clamp(12px,1.1vw,15px)]">
         <ul class="flex gap-[3vw]">
           <li><a class="mag hover:underline underline-offset-4" href="https://github.com/Gopikalyan19" target="_blank" rel="noopener">GitHub ↗</a></li>

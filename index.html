@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,900&f[]=satoshi@400,500,700&display=swap" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="assets/css/site.css" />
   <link rel="stylesheet" href="assets/css/tailwind.css" />
   <style>
@@ -42,16 +42,6 @@
     #scrap .photo.bw { filter: grayscale(1) contrast(1.08); }
     #scrap .scrap-in { opacity: 0; translate: 0 24px; }
     body.go #scrap .scrap-in { opacity: 1; translate: 0 0; transition: opacity .8s ease var(--dl), translate 1s var(--ease) var(--dl), transform .5s var(--ease), box-shadow .4s ease; }
-    /* brief builder */
-    .opt { color: #9a9a9a; border-color: #c9c9c9; line-height: 1.05; margin: .06em 0; }
-    .opt:hover { color: #111; border-color: #111; }
-    .opt[aria-pressed="true"] { color: #f4f4f4; background: #111; border-color: #111; border-style: solid; }
-    .opt[aria-pressed="true"]::after { content: ' ✓'; font-size: .5em; vertical-align: .55em; }
-    .cyc { color: #111; border-bottom: .07em solid #111; line-height: 1.05; }
-    .cyc span { display: inline-block; transition: transform .18s ease, opacity .18s ease; }
-    .cyc span.swap { transform: translateY(-40%); opacity: 0; }
-    .cyc sup { font-size: .35em; margin-left: .15em; color: #9a9a9a; transition: transform .4s var(--ease); display: inline-block; }
-    .cyc:hover sup { transform: rotate(180deg); color: #111; }
     .stage, .cw { transform-style: preserve-3d; }
     .card { transition: transform .6s var(--ease), filter .4s; }
     .cw:hover .card { transform: scale(1.04); }
@@ -72,18 +62,21 @@
   </div>
 
   <header id="siteHeader" class="relative z-50 bg-paper px-4 md:px-[2.5vw] py-3 md:py-[1.4vw]">
-    <nav aria-label="Primary">
-      <ul id="nav" class="flex justify-between text-[clamp(12px,1.3vw,18px)]">
+    <nav aria-label="Primary" class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 md:gap-[6vw]">
+      <a href="index.html" class="brand group flex items-center gap-2 md:gap-[.7vw] shrink-0 hu" style="--dl:.12s" aria-label="Gopi Kalyan, home">
+        <span class="brand-name whitespace-nowrap">Gopi Kalyan<span class="text-sel not-italic">.</span></span>
+      </a>
+      <ul id="nav" class="flex-1 flex justify-between sm:justify-end md:justify-between gap-4 text-[clamp(12px,1.3vw,18px)]">
         <li class="hu" style="--dl:.2s"><a href="index.html" data-page="home" class="underline-offset-4 decoration-1 hover:underline">HOME</a></li>
         <li class="hu" style="--dl:.28s"><a href="about.html" data-page="about" class="underline-offset-4 decoration-1 hover:underline">ABOUT</a></li>
         <li class="hu" style="--dl:.36s"><a href="works.html" data-page="works" class="underline-offset-4 decoration-1 hover:underline">WORKS</a></li>
-        <li class="hu" style="--dl:.44s"><a href="contact.html" data-page="contact" class="underline-offset-4 decoration-1 hover:underline">CONTACT</a></li>
+        <li class="hu" style="--dl:.44s"><a href="#contact" class="underline-offset-4 decoration-1 hover:underline">CONTACT</a></li>
       </ul>
     </nav>
   </header>
 
   <div aria-hidden="true" class="hidden sm:block fixed left-4 md:left-[2.5vw] bottom-[2vw] z-40 text-[11px] tracking-[0.15em] text-ink bg-paper/85 backdrop-blur border border-line rounded-full px-3 py-1.5 shadow-[0_8px_20px_-14px_rgba(0,0,0,.4)]">
-    <span id="chNum">00</span> / <span id="chTotal">03</span> — <span id="chName">PROLOGUE</span>
+    <span id="chNum">00</span> / <span id="chTotal">04</span> — <span id="chName">PROLOGUE</span>
   </div>
 
   <main>
@@ -464,38 +457,46 @@
       </div>
     </section>
 
-    <!-- Brief builder: visitors complete one sentence; the CTA drafts the email for them -->
-    <section id="brief" aria-label="Start a project" class="reveal border-t border-line px-4 md:px-[2.5vw] py-16 md:py-[7vw]">
-      <div class="flex justify-between items-baseline">
-        <p class="label">BRIEF BUILDER — TAP TO FILL IN</p>
-        <p class="label tabular-nums"><span id="briefCount">0</span> SELECTED</p>
+    <!-- 03 Book a call: video card + calendar (logic in assets/js/booking.js) -->
+    <section id="book" data-ch="03|BOOK A CALL" class="reveal border-t border-line px-4 md:px-[2.5vw] py-16 md:py-[7vw]">
+      <div class="flex flex-wrap justify-between items-end gap-4">
+        <div>
+          <p class="label">03 — BOOK A CALL</p>
+          <h2 class="mt-[1.5vw] font-black tracking-[-0.04em] leading-[.95] text-[clamp(36px,5vw,84px)]">Rather just talk?</h2>
+        </div>
+        <p class="max-w-[36ch] text-mute text-[clamp(14px,1.2vw,18px)] leading-[1.5]">Grab 15 or 30 minutes on Google Meet. Pick a day, pick a time, and I’ll send the invite.</p>
       </div>
 
-      <p class="mt-[3vw] max-w-[24ch] md:max-w-none font-black tracking-[-0.035em] leading-[1.32] text-[clamp(28px,4.3vw,76px)] text-[#9a9a9a]">
-        <span class="text-ink">Hi Gopi, I need help with</span>
-        <span id="svc" role="group" aria-label="Services">
-          <button type="button" aria-pressed="false" class="opt rounded-full border-2 border-dashed px-[.4em] transition-all duration-300">UI design</button>
-          <button type="button" aria-pressed="false" class="opt rounded-full border-2 border-dashed px-[.4em] transition-all duration-300">UX research</button>
-          <button type="button" aria-pressed="false" class="opt rounded-full border-2 border-dashed px-[.4em] transition-all duration-300">design systems</button>
-          <button type="button" aria-pressed="false" class="opt rounded-full border-2 border-dashed px-[.4em] transition-all duration-300">prototyping</button>
-          <button type="button" aria-pressed="false" class="opt rounded-full border-2 border-dashed px-[.4em] transition-all duration-300">brand identity</button>
-        </span>
-        <span class="text-ink">for my</span>
-        <button type="button" class="cyc" data-opts="startup|product|brand|side project" aria-label="Project type, tap to change"><span>startup</span><sup>↻</sup></button><span class="text-ink">, and we’d like to start</span>
-        <button type="button" class="cyc" data-opts="ASAP|next month|this quarter|just exploring" aria-label="Timeline, tap to change"><span>ASAP</span><sup>↻</sup></button><span class="text-ink">.</span>
-      </p>
+      <div class="mt-8 md:mt-[3vw] flex flex-col lg:flex-row gap-4 md:gap-[1.4vw]">
+        <!-- Video card. To add your video: put it in assets/video/ and set src="assets/video/your-file.mp4" on the <source> below. -->
+        <div id="vidCard" class="relative shrink-0 overflow-hidden rounded-[18px] bg-ink text-paper w-full max-w-[400px] mx-auto lg:mx-0 lg:max-w-none aspect-[480/848] lg:aspect-auto">
+          <video id="callVideo" class="absolute inset-0 w-full h-full object-cover" playsinline loop muted preload="metadata" hidden>
+            <source src="assets/images/me/gopi.mp4" type="video/mp4" />
+          </video>
+          <div id="vidEmpty" class="absolute inset-0 flex items-center justify-center">
+            <span class="w-[clamp(64px,6vw,88px)] h-[clamp(64px,6vw,88px)] rounded-full border border-paper/25 grid place-items-center">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#f4f4f4"/></svg>
+            </span>
+          </div>
+          <div class="absolute inset-x-0 top-0 p-5 md:p-[1.6vw] flex justify-between bg-gradient-to-b from-ink/60 to-transparent">
+            <p class="font-mono text-[11px] uppercase tracking-[.06em] text-paper/70">(Video) Say hi first</p>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 p-5 md:p-[1.6vw] bg-gradient-to-t from-ink/80 to-transparent">
+            <p class="font-black tracking-[-0.03em] leading-[1] text-[clamp(26px,2.4vw,40px)]">A quick hello<br />before we talk.</p>
+            <div class="mt-4 flex gap-2">
+              <button id="vidToggle" type="button" hidden class="font-mono text-[11px] uppercase tracking-[.06em] rounded-full border border-paper/30 px-3 py-1.5 transition-colors duration-300 hover:bg-paper hover:text-ink">Pause</button>
+              <button id="vidSound" type="button" hidden class="font-mono text-[11px] uppercase tracking-[.06em] rounded-full border border-paper/30 px-3 py-1.5 transition-colors duration-300 hover:bg-paper hover:text-ink">Sound off</button>
+            </div>
+          </div>
+        </div>
 
-      <div class="mt-[4vw] pt-[1.6vw] border-t border-ink flex flex-wrap items-center justify-between gap-6">
-        <p id="briefPreview" class="max-w-[62ch] text-mute text-[clamp(13px,1.1vw,16px)] leading-[1.5]" aria-live="polite">Tap what you need — I’ll draft the email for you.</p>
-        <a id="svcCta" href="#" data-cursor="SEND" class="group inline-flex items-center gap-[1vw] rounded-full bg-ink text-paper pl-5 pr-1.5 py-1.5 md:pl-[2vw] md:pr-[.6vw] md:py-[.6vw] text-[clamp(13px,1.2vw,17px)] transition-transform duration-500 hover:scale-[1.03]">
-          <span id="ctaLabel">SEND BRIEF</span>
-          <span class="grid place-items-center w-[clamp(34px,3vw,48px)] h-[clamp(34px,3vw,48px)] rounded-full bg-paper text-ink transition-transform duration-500 group-hover:rotate-[-45deg]">→</span>
-        </a>
+        <!-- Calendar: rendered by booking.js -->
+        <div id="booker" class="flex-1 min-w-0"></div>
       </div>
     </section>
 
-    <!-- 03 Contact -->
-    <section id="contact" data-ch="03|YOUR CHAPTER" class="reveal relative overflow-hidden bg-ink text-paper px-4 md:px-[2.5vw] pt-16 md:pt-[8vw] pb-[2vw] md:min-h-screen flex flex-col">
+    <!-- 04 Contact -->
+    <section id="contact" data-ch="04|YOUR CHAPTER" class="reveal relative overflow-hidden bg-ink text-paper px-4 md:px-[2.5vw] pt-16 md:pt-[8vw] pb-[2vw] md:min-h-screen flex flex-col">
       <div class="flex flex-wrap justify-between gap-4">
         <p class="font-mono text-[11px] uppercase tracking-[.04em] text-paper/55">The next chapter is yours</p>
         <p class="font-mono text-[11px] uppercase tracking-[.04em] text-paper/55 flex items-center gap-2"><span class="live w-2 h-2 rounded-full bg-[#3ddc84]"></span>Available for new projects</p>
@@ -536,6 +537,7 @@
   </main>
 
   <script src="assets/js/site.js"></script>
+  <script src="assets/js/booking.js"></script>
   <script>
     // Name always fills the full width on one line
     const nameEl = $('#name'), nameWrap = $('#nameWrap');
@@ -545,35 +547,6 @@
     }
     fitName(); addEventListener('load', fitName); new ResizeObserver(fitName).observe(nameWrap);
     document.fonts && document.fonts.ready.then(fitName);
-
-    // Brief builder: toggles + cycling words -> live preview -> pre-written email
-    const EMAIL = 'gopibussey@gmail.com';
-    const svcBtns = $$('#svc .opt'), cycs = $$('#brief .cyc'), svcCta = $('#svcCta');
-    const briefCount = $('#briefCount'), briefPreview = $('#briefPreview'), ctaLabel = $('#ctaLabel');
-    const listJoin = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
-    function updateBrief() {
-      const picked = svcBtns.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.textContent);
-      const [type, when] = cycs.map(c => c.firstElementChild.textContent);
-      const sentence = `Hi Gopi, I need help with ${listJoin(picked) || '…'} for my ${type}, and we’d like to start ${when}.`;
-      briefCount.textContent = picked.length;
-      briefPreview.textContent = picked.length ? `“${sentence}”` : 'Tap what you need — I’ll draft the email for you.';
-      ctaLabel.textContent = picked.length ? `SEND BRIEF (${picked.length})` : 'SEND BRIEF';
-      svcCta.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Project brief' + (picked.length ? ': ' + picked.join(', ') : ''))}` +
-        `&body=${encodeURIComponent(sentence.replace('…', '[your needs]') + '\n\nA bit more about the project:\n')}`;
-    }
-    svcBtns.forEach(b => b.addEventListener('click', () => {
-      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
-      updateBrief();
-    }));
-    cycs.forEach(c => c.addEventListener('click', () => {
-      const opts = c.dataset.opts.split('|'), label = c.firstElementChild;
-      label.classList.add('swap');
-      setTimeout(() => {
-        label.textContent = opts[(opts.indexOf(label.textContent) + 1) % opts.length];
-        label.classList.remove('swap'); updateBrief();
-      }, reduce ? 0 : 180);
-    }));
-    updateBrief();
 
     // How I work: one FigJam/Figma board — research stickies -> themed sections + problem statement -> wireframe -> shipped screen
     // Geometry is computed in px from the live canvas size, so everything stays aligned on every screen.

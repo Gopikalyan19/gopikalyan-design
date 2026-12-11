@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,900&f[]=satoshi@400,500,700&display=swap" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="assets/css/site.css" />
   <link rel="stylesheet" href="assets/css/tailwind.css" />
   <style>
@@ -34,12 +34,15 @@
   </div>
 
   <header id="siteHeader" class="relative z-50 bg-paper px-4 md:px-[2.5vw] py-3 md:py-[1.4vw]">
-    <nav aria-label="Primary">
-      <ul id="nav" class="flex justify-between text-[clamp(12px,1.3vw,18px)]">
+    <nav aria-label="Primary" class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 md:gap-[6vw]">
+      <a href="index.html" class="brand group flex items-center gap-2 md:gap-[.7vw] shrink-0" aria-label="Gopi Kalyan, home">
+        <span class="brand-name whitespace-nowrap">Gopi Kalyan<span class="text-sel not-italic">.</span></span>
+      </a>
+      <ul id="nav" class="flex-1 flex justify-between sm:justify-end md:justify-between gap-4 text-[clamp(12px,1.3vw,18px)]">
         <li><a href="index.html" data-page="home" class="underline-offset-4 decoration-1 hover:underline">HOME</a></li>
         <li><a href="about.html" data-page="about" class="underline-offset-4 decoration-1 hover:underline">ABOUT</a></li>
         <li><a href="works.html" data-page="works" class="underline-offset-4 decoration-1 hover:underline">WORKS</a></li>
-        <li><a href="contact.html" data-page="contact" class="underline-offset-4 decoration-1 hover:underline">CONTACT</a></li>
+        <li><a href="#contact" class="underline-offset-4 decoration-1 hover:underline">CONTACT</a></li>
       </ul>
     </nav>
   </header>
@@ -48,7 +51,7 @@
     <section class="px-4 md:px-[2.5vw] pt-[5vw] pb-10 md:pb-[4vw]">
       <div class="flex flex-wrap justify-between gap-3">
         <p class="hu label" style="--dl:.3s">(LEGAL) — PRIVACY POLICY</p>
-        <p class="hu label" style="--dl:.4s">LAST UPDATED 8 DECEMBER 2026</p>
+        <p class="hu label" style="--dl:.4s">LAST UPDATED 12 DECEMBER 2026</p>
       </div>
       <h1 class="mt-[2vw] font-black tracking-[-0.045em] leading-[0.88] text-[clamp(52px,10vw,170px)]">
         <span class="block overflow-hidden pb-[.06em]"><span class="ltr" style="--i:0">Your privacy,</span></span>
@@ -60,7 +63,7 @@
           <p class="font-mono text-[11px] uppercase tracking-[.04em] text-paper/55">The short version</p>
           <ul class="mt-2 text-[clamp(15px,1.2vw,18px)] leading-[1.45]">
               <li class="flex gap-3 py-2.5 border-b border-paper/15"><span class="font-mono text-[11px] text-paper/50 pt-[4px]">01</span><span>No cookies, no tracking, no accounts.</span></li>
-              <li class="flex gap-3 py-2.5 border-b border-paper/15"><span class="font-mono text-[11px] text-paper/50 pt-[4px]">02</span><span>The contact form doesn’t send anything to a server; it opens your own email app.</span></li>
+              <li class="flex gap-3 py-2.5 border-b border-paper/15"><span class="font-mono text-[11px] text-paper/50 pt-[4px]">02</span><span>If you book a call, your name, email and note are emailed to me (and a confirmation to you) through EmailJS.</span></li>
               <li class="flex gap-3 py-2.5 border-b border-paper/15"><span class="font-mono text-[11px] text-paper/50 pt-[4px]">03</span><span>If you email me, I use your message only to reply. I never sell or share it.</span></li>
               <li class="flex gap-3 py-2.5 border-b border-paper/15"><span class="font-mono text-[11px] text-paper/50 pt-[4px]">04</span><span>Fonts, Spotify and GitHub stats load from other services, which can see your IP address.</span></li>
           </ul>
@@ -101,7 +104,8 @@
           <section id="s3" class="legal-sec border-t border-line pt-6 md:pt-[2vw] pb-10 md:pb-[3vw]">
             <p class="label">03</p>
             <h2 class="mt-2 font-black tracking-[-0.03em] leading-[1.05] text-[clamp(24px,2.4vw,38px)]">When you contact me</h2>
-            <div class="legal mt-4"><p>The form on the <a href="contact.html" class="underline underline-offset-4">contact page</a> does not send your details to any server. When you press “Send the signal”, it opens <strong>your own email app</strong> with a message already written. Nothing reaches me until you press send there. “Copy the message instead” only copies the text to your device’s clipboard.</p>
+            <div class="legal mt-4"><p>When you book a call with the <a href="index.html#book" class="underline underline-offset-4">booking calendar</a> on the home page, you enter your <strong>name, email address</strong> and, if you like, a short note. When you press “Confirm booking”, these details and the time you picked are sent through <strong>EmailJS</strong>, an email-sending service, which delivers one email to me and a confirmation email to you. Nothing is sent before you press that button.</p>
+<p>If the email service is unavailable, the calendar may instead open <strong>your own email app</strong> with the booking already written, and nothing reaches me until you press send there.</p>
 <p>If you email me, I receive what you choose to include: usually your name, email address and message. I use it only to reply and to discuss your project or opportunity. I don’t sell it, share it for marketing or add you to a mailing list.</p>
 <p>My email is provided by Google (Gmail), so messages are stored by Google under its own privacy policy. I keep conversations for as long as they’re useful for our work together, and I’ll delete them if you ask.</p></div>
           </section>
@@ -118,6 +122,7 @@
 <li><strong>Fonts:</strong> typefaces are served by Fontshare (Indian Type Foundry) and Google Fonts.</li>
 <li><strong>Spotify:</strong> the “Listening to…” section on the About page fetches song titles and cover art from Spotify. If you press play, Spotify’s player loads, and Spotify may set its own cookies under its privacy policy.</li>
 <li><strong>GitHub activity:</strong> the “Proof of work” section on the About page loads my public GitHub contributions through a third-party service (github-contributions-api.jogruber.de).</li>
+<li><strong>EmailJS:</strong> delivers booking emails (your name, email, note and chosen time) to me and to you. EmailJS processes this data under its own privacy policy and may keep a short history of sent emails.</li>
 <li><strong>Hosting:</strong> the service that hosts this website may keep standard server logs (such as IP address, browser type, pages requested and time) for security and reliability.</li>
 </ul></div>
           </section>
@@ -155,7 +160,7 @@
     </section>
 
     <section id="contact" class="bg-ink text-paper px-4 md:px-[2.5vw] pt-12 md:pt-[4vw] pb-[2vw]">
-      <p class="font-black tracking-[-0.03em] leading-[1] text-[clamp(32px,4.5vw,72px)]">Still here? <a href="contact.html" class="mailbig relative">Let’s talk.</a></p>
+      <p class="font-black tracking-[-0.03em] leading-[1] text-[clamp(32px,4.5vw,72px)]">Still here? <a href="index.html#book" class="mailbig relative">Let’s talk.</a></p>
       <footer class="mt-10 md:mt-[4vw] pt-[1.4vw] border-t border-paper/15 flex flex-wrap items-center justify-between gap-4 text-[clamp(12px,1.1vw,15px)]">
         <ul class="flex gap-[3vw]">
           <li><a class="mag hover:underline underline-offset-4" href="https://github.com/Gopikalyan19" target="_blank" rel="noopener">GitHub ↗</a></li>

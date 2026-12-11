@@ -50,6 +50,23 @@ $$('#nav a').forEach(a => {
   a.classList.add('underline'); a.setAttribute('aria-current', 'page');
 });
 
+// ---------- Name in the nav: split into letters so they can roll on hover ----------
+$$('.brand-name').forEach(el => {
+  const text = el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.textContent : '';
+  if (!text) return;
+  const wrap = document.createElement('span');
+  wrap.className = 'roll'; wrap.setAttribute('aria-hidden', 'true');
+  [...text].forEach((c, i) => {
+    const ch = document.createElement('span');
+    ch.className = 'ch'; ch.style.setProperty('--i', i);
+    const t = c === ' ' ? '\u00a0' : c;
+    ch.innerHTML = `<span data-t="${t}">${t}</span>`;
+    wrap.append(ch);
+  });
+  el.firstChild.replaceWith(wrap);
+  el.insertAdjacentHTML('afterbegin', `<span class="sr-only">${text}</span>`);
+});
+
 // ---------- Intro curtain (counter only on the first home visit per session) ----------
 function scrollToHash() {
   const el = location.hash && document.querySelector(location.hash);
