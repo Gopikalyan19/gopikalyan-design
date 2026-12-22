@@ -73,37 +73,71 @@ function scrollToHash() {
   if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY - jumpGap);
 }
 function start() { document.body.classList.add('go'); root.classList.remove('lock'); scrollToHash(); }
-const loader = $('#loader'), count = $('#count');
+// The loader looks like a selected text layer in a design tool: a blue box with handles, a layer tag and a size readout.
+// First visit in a session: the name "Gopi Kalyan" with a 0–100 counter. After that: the page's own name, quickly.
+const PAGE_NAMES = { home: 'Index', about: 'About', works: 'Works', logo: 'Logo design', privacy: 'Privacy', terms: 'Terms', 404: 'Lost' };
+const FILE_NAMES = { 'index.html': 'Index', 'about.html': 'About', 'works.html': 'Works', 'case-studies.html': 'Case studies', 'logo-design.html': 'Logo design',
+  'privacy.html': 'Privacy', 'terms.html': 'Terms', 'case-innerwhispers.html': 'InnerWhispers', 'case-rift.html': 'Rift', 'case-techm.html': 'TechM' };
+const pageName = PAGE_NAMES[page] || document.title.split(' — ')[0].replace(/ case study$/i, '');
+function ldMarkup(label, full, dest) {
+  const letters = [...label].map((c, i) => `<span style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+  return `<div class="ld">
+    <div class="ld-row"><span>Gopi Kalyan — Portfolio ’26</span><span>${full ? 'Loading' : 'Opening'} / ${dest || label}</span></div>
+    <div class="ld-mid"><div class="ld-box">
+      <em class="ld-tag">Text · Instrument Serif</em>
+      <span class="ld-name">${letters}<b class="ld-dot"></b></span>
+      <i></i><i></i><i></i><i></i>
+      <em class="ld-dim">W 0 × H 0</em>
+    </div></div>
+    <div class="ld-row ld-foot"><span class="ld-msg">${full ? 'Sharpening pencils' : 'Finding the point'}</span><span class="ld-num">${full ? '0' : ''}</span></div>
+  </div>`;
+}
+const loader = $('#loader');
 let seen = false;
 try { seen = !!sessionStorage.getItem('introSeen'); } catch (e) {}
 if (!loader || reduce) { loader && loader.remove(); start(); }
 else {
   root.classList.add('lock'); scrollTo(0, 0);
-  const lift = () => { loader.style.transform = 'translateY(-100%)'; start(); setTimeout(() => loader.remove(), 1100); };
-  if (count && !seen) {
-    const t0 = performance.now();
-    (function countUp(now) {
-      const t = clamp((now - t0) / 1300);
-      count.textContent = Math.round(ease(t) * 100);
-      if (t < 1) return requestAnimationFrame(countUp);
+  const full = !seen;
+  loader.className = 'ld-wrap'; loader.setAttribute('aria-hidden', 'true');
+  loader.innerHTML = ldMarkup(full ? 'Gopi Kalyan' : pageName, full, pageName);
+  const box = loader.querySelector('.ld-box'), dim = loader.querySelector('.ld-dim'), num = loader.querySelector('.ld-num'), msg = loader.querySelector('.ld-msg');
+  const size = () => { const r = box.getBoundingClientRect(); return [r.width, r.height]; };
+  const lift = () => { loader.classList.add('out'); start(); setTimeout(() => loader.remove(), 1100); };
+  requestAnimationFrame(() => requestAnimationFrame(() => loader.classList.add('on')));
+  if (full) {
+    const msgs = ['Sharpening pencils', 'Setting the grid', 'Kerning the name', 'Finding the point'];
+    const t0 = performance.now(), D = 1800;
+    (function step(now) {
+      const t = clamp((now - t0) / D), e = ease(t), [w, h] = size();
+      num.textContent = Math.round(e * 100);
+      dim.textContent = `W ${Math.round(w * e)} × H ${Math.round(h * e)}`;
+      msg.textContent = msgs[Math.min(msgs.length - 1, Math.floor(t * msgs.length))];
+      if (t < 1) return requestAnimationFrame(step);
       try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
-      lift();
+      loader.classList.add('done');            // deselect, the blue full stop pops in
+      setTimeout(lift, 700);
     })(t0);
-  } else { if (count) count.remove(); setTimeout(lift, 250); } // repeat visit: plain curtain, no stale "100"
+  } else {
+    const [w, h] = size(); dim.textContent = `W ${Math.round(w)} × H ${Math.round(h)}`;
+    setTimeout(() => loader.classList.add('done'), 520);
+    setTimeout(lift, 900);
+  }
 }
 
-// ---------- Page-leave curtain ----------
+// ---------- Page-leave curtain: rises already showing the next page's name, so the two loaders join up ----------
 $$('a[href*=".html"]').forEach(a => a.addEventListener('click', e => {
   if (reduce || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
   e.preventDefault();
+  const file = new URL(a.href).pathname.split('/').pop() || 'index.html';
   const c = document.createElement('div');
-  c.className = 'leave';
-  c.style.cssText = 'position:fixed;inset:0;z-index:200;background:#111;transform:translateY(100%);transition:transform .7s cubic-bezier(.76,0,.24,1)';
+  c.className = 'ld-wrap ld-leave'; c.setAttribute('aria-hidden', 'true');
+  c.innerHTML = ldMarkup(FILE_NAMES[file] || 'Gopi Kalyan', false);
   document.body.append(c);
-  requestAnimationFrame(() => requestAnimationFrame(() => c.style.transform = 'none'));
-  setTimeout(() => location.href = a.href, 700);
+  requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('in', 'on')));
+  setTimeout(() => location.href = a.href, 750);
 }));
-addEventListener('pageshow', e => e.persisted && $$('.leave').forEach(el => el.remove())); // back button
+addEventListener('pageshow', e => e.persisted && $$('.ld-leave').forEach(el => el.remove())); // back button
 
 // ---------- Reveal on view (+ number count-up) ----------
 const io = new IntersectionObserver(es => es.forEach(e => {

@@ -104,7 +104,7 @@
         <p class="bk-r-time"></p>
         <p class="bk-r-local"></p>
         <ul class="bk-r-meta"><li>Google Meet</li><li>Invite by email</li></ul>
-        <button type="button" class="bk-back">← Change date or time</button>
+        <button type="button" class="bk-back ticks">← Change date or time</button>
       </div>
       <div class="bk-fields">
         <label class="bk-field" data-f="name"><span>Your name <i>*</i></span><input name="name" type="text" autocomplete="name" maxlength="80" placeholder="Asha Rao" required /><b class="bk-ferr">Tell me your name.</b></label>
@@ -119,14 +119,14 @@
       <p class="bk-done-when"></p>
       <p class="bk-done-note"></p>
       <div class="bk-done-acts">
-        <a class="bk-chip bk-gcal" target="_blank" rel="noopener">Add to Google Calendar ↗</a>
-        <button type="button" class="bk-chip bk-ics">Download .ics</button>
-        <button type="button" class="bk-chip bk-again">Book another call</button>
+        <a class="bk-chip ticks bk-gcal" target="_blank" rel="noopener">Add to Google Calendar ↗</a>
+        <button type="button" class="bk-chip ticks bk-ics">Download .ics</button>
+        <button type="button" class="bk-chip ticks bk-again">Book another call</button>
       </div>
     </div>
     <div class="bk-foot">
       <div class="bk-sum" aria-live="polite"></div>
-      <button type="button" class="bk-go" disabled data-cursor="BOOK"><span class="bk-go-label">Continue</span><span class="bk-go-arr" aria-hidden="true">→</span></button>
+      <button type="button" class="bk-go ticks" disabled data-cursor="BOOK"><span class="bk-go-label">Continue</span><span class="bk-go-arr" aria-hidden="true">→</span></button>
     </div>`;
 
   const q = s => root.querySelector(s);
