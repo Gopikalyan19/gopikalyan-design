@@ -237,7 +237,7 @@ body.go .lg-dim { opacity: .9; transition: opacity .6s ease 4.6s; }
 /* scroll pin: JS sets the track height and --top only when the board fits the screen */
 .mk-pin.on .mk-sticky { position: sticky; top: var(--top, 16px); }
 .mk-stage { max-height: var(--cap, none); }
-.mk { display: grid; gap: 24px; }
+.mk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 @media (min-width: 1024px) { .mk { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 3vw; align-items: start; } }
 
 /* index */
@@ -265,8 +265,9 @@ body.go .lg-dim { opacity: .9; transition: opacity .6s ease 4.6s; }
 }
 
 /* bar above the stage: frame label + view switch */
-.mk-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-.mk-file { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: #2f6bff; }
+.mk-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.mk-file { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: #2f6bff; }
+.mk-modes { flex-shrink: 0; }
 .mk-modes { display: flex; padding: 3px; border-radius: 999px; background: #fff; border: 1px solid #d9d9d9; }
 .mk-modes button { border-radius: 999px; padding: 6px 12px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: #4a4a4a; transition: background-color .3s, color .3s; }
 .mk-modes button:hover:not([aria-checked="true"]) { color: #111; }
@@ -525,8 +526,8 @@ body.go .lg-dim { opacity: .9; transition: opacity .6s ease 4.6s; }
   .mailbig { font-size: 25px !important; }
 }
 
-/* Logo page, phones: section labels keep only the left half so they don't wrap into a jumble */
-@media (max-width: 479px) { body[data-page="logo"] section > .label > span + span { display: none; } }
+/* Logo + Works pages, phones: section labels keep only the left half so they don't wrap into a jumble */
+@media (max-width: 479px) { body[data-page="logo"] section > .label > span + span, body[data-page="works"] article > .label > span + span { display: none; } }
 .ct-art-word { position: relative; display: inline-flex; align-items: baseline; padding: .06em .14em; white-space: nowrap; line-height: 1;
   font-family: 'Cabinet Grotesk', Satoshi, sans-serif; font-weight: 900; letter-spacing: -.045em; font-size: min(13cqi, calc(150cqi / var(--n, 10)), 88px);
   border: 1px solid #2f6bff; transition: font-size .4s var(--ease), color .3s;
