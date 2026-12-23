@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&text=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94&display=swap" />
   <link rel="stylesheet" href="assets/css/site.css?v=mp7" />
-  <link rel="stylesheet" href="assets/css/components/booking.css?v=st1" />
+  <link rel="stylesheet" href="assets/css/components/booking.css?v=vd2" />
   <link rel="stylesheet" href="assets/css/tailwind.css" />
   <link rel="stylesheet" href="assets/css/pages/home.css?v=ko1" />
 </head>
@@ -445,7 +445,7 @@
       <div class="mt-8 md:mt-[3vw] flex flex-col lg:flex-row gap-4 md:gap-[1.4vw]">
         <!-- Video card. To add your video: put it in assets/video/ and set src="assets/video/your-file.mp4" on the <source> below. -->
         <div id="vidCard" class="relative shrink-0 overflow-hidden rounded-[18px] bg-ink text-paper w-full max-w-[400px] mx-auto lg:mx-0 lg:max-w-none aspect-[480/848] lg:aspect-auto">
-          <video id="callVideo" class="absolute inset-0 w-full h-full object-cover" playsinline loop muted preload="metadata" hidden>
+          <video id="callVideo" class="absolute inset-0 w-full h-full object-cover" playsinline loop muted preload="auto" hidden>
             <source src="assets/video/gopi.mp4" type="video/mp4" />
           </video>
           <div id="vidEmpty" class="absolute inset-0 flex items-center justify-center">
@@ -453,14 +453,30 @@
               <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#f4f4f4"/></svg>
             </span>
           </div>
-          <div class="absolute inset-x-0 top-0 p-5 md:p-[1.6vw] flex justify-between bg-gradient-to-b from-ink/60 to-transparent">
-            <p class="font-mono text-[11px] uppercase tracking-[.06em] text-paper/70">(Video) Say hi first</p>
+          <div class="vid-shade" aria-hidden="true"></div>
+          <div class="absolute inset-x-0 top-0 p-5 md:p-[1.6vw] flex justify-between items-start gap-3">
+            <p class="vid-rec font-mono text-[11px] uppercase tracking-[.06em] text-paper/80"><i></i>(Video) Say hi first</p>
+            <button id="vidHint" type="button" class="vid-hint" hidden>
+              <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>Tap for sound</span>
+            </button>
           </div>
-          <div class="absolute inset-x-0 bottom-0 p-5 md:p-[1.6vw] bg-gradient-to-t from-ink/80 to-transparent">
+          <button id="vidBig" type="button" class="vid-big" hidden aria-label="Play the video with sound">
+            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          </button>
+          <div class="absolute inset-x-0 bottom-0 p-5 md:p-[1.6vw]">
             <p class="font-black tracking-[-0.03em] leading-[1] text-[clamp(26px,2.4vw,40px)]">A quick hello<br />before we talk.</p>
-            <div class="mt-4 flex gap-2">
-              <button id="vidToggle" type="button" hidden class="ticks uppercase px-3 py-1.5 text-[11px] transition-colors duration-300 hover:bg-paper hover:text-ink">Pause</button>
-              <button id="vidSound" type="button" hidden class="ticks uppercase px-3 py-1.5 text-[11px] transition-colors duration-300 hover:bg-paper hover:text-ink">Sound off</button>
+            <div id="vidCtl" class="vid-ctl" hidden>
+              <button id="vidToggle" type="button" class="ticks vid-btn" aria-label="Pause">
+                <svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+                <svg class="i-play" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </button>
+              <div id="vidProg" class="vid-prog" role="slider" tabindex="0" aria-label="Video progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="vidFill"></i></div>
+              <span id="vidTime" class="vid-time">0:00</span>
+              <button id="vidSound" type="button" class="ticks vid-btn" aria-label="Turn sound on">
+                <svg class="i-mute" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span class="i-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              </button>
             </div>
           </div>
         </div>
@@ -541,7 +557,7 @@
   </main>
 
   <script src="assets/js/site.js?v=ld1"></script>
-  <script src="assets/js/components/booking.js?v=st1"></script>
+  <script src="assets/js/components/booking.js?v=vd1"></script>
   <script src="assets/js/pages/home.js?v=st1"></script>
 </body>
 </html>

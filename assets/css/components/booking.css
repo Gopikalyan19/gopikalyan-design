@@ -124,3 +124,49 @@
   -webkit-box-shadow: 0 0 0 1000px #fff inset !important; box-shadow: 0 0 0 1000px #fff inset !important; -webkit-text-fill-color: #111; caret-color: #2f6bff;
   transition: background-color 99999s ease-out 0s; }
 #booker .bk-field input:autofill { background: #fff !important; }
+
+/* ---------- Video card (index.html #vidCard) ---------- */
+#vidCard [hidden] { display: none !important; }
+#vidCard video { transition: transform 1.2s var(--ease), filter .6s ease; }
+#vidCard:not(.playing) video { filter: brightness(.7); }
+@media (hover: hover) { #vidCard:hover video { transform: scale(1.03); } }
+.vid-shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(17,17,17,.55), transparent 22%, transparent 55%, rgba(17,17,17,.88)); }
+/* "recording" dot: red while it plays */
+.vid-rec { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.vid-rec i { width: 7px; height: 7px; border-radius: 50%; background: rgba(244,244,244,.5); transition: background-color .3s; }
+#vidCard.playing .vid-rec i { background: #ff4d4d; animation: blink 1.6s ease-in-out infinite; }
+/* "tap for sound" chip, top right while it plays muted */
+.vid-hint { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 4px; background: rgba(244,244,244,.92); color: #111;
+  font: 500 10px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+  animation: hintIn .5s var(--ease) both; transition: background-color .3s, color .3s; }
+.vid-hint:hover { background: #2f6bff; color: #fff; }
+@keyframes hintIn { from { opacity: 0; transform: translateY(-6px); } }
+/* big play button in the middle when paused */
+.vid-big { position: absolute; left: 50%; top: 46%; width: clamp(64px, 5.6vw, 84px); aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-items: center;
+  border-radius: 50%; color: #111; background: #f4f4f4; cursor: pointer; box-shadow: 0 0 0 0 rgba(244,244,244,.35); animation: bigPulse 2.4s ease-out infinite;
+  transition: transform .4s var(--ease), background-color .3s, color .3s; }
+.vid-big svg { margin-left: 3px; }
+.vid-big:hover, .vid-big:focus-visible { transform: translate(-50%, -50%) scale(1.08); background: #2f6bff; color: #fff; }
+@keyframes bigPulse { to { box-shadow: 0 0 0 22px rgba(244,244,244,0); } }
+/* control bar */
+.vid-ctl { margin-top: 16px; display: flex; align-items: center; gap: 10px; }
+.vid-btn { width: 32px; height: 32px; flex: none; display: grid; place-items: center; color: #f4f4f4; cursor: pointer; transition: background-color .3s, color .3s; }
+.vid-btn:hover, .vid-btn:focus-visible { background-color: #f4f4f4; color: #111; }
+.vid-btn .i-play { margin-left: 2px; }
+#vidCard.playing .i-play, #vidCard:not(.playing) .i-pause { display: none; }
+#vidCard.sound .i-mute, #vidCard:not(.sound) .i-eq { display: none; }
+.i-eq { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
+.i-eq i { width: 2.5px; height: 100%; background: currentColor; transform-origin: bottom; animation: eq .9s ease-in-out infinite alternate; }
+.i-eq i:nth-child(2) { animation-delay: -.3s; } .i-eq i:nth-child(3) { animation-delay: -.6s; }
+#vidCard:not(.playing) .i-eq i { animation-play-state: paused; }
+@keyframes eq { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+.vid-prog { position: relative; flex: 1; height: 16px; cursor: pointer; }
+.vid-prog::before, .vid-prog i { content: ''; position: absolute; left: 0; top: 50%; height: 2px; margin-top: -1px; border-radius: 2px; }
+.vid-prog::before { right: 0; background: rgba(244,244,244,.25); }
+.vid-prog i { width: 0; background: #f4f4f4; transition: height .2s; }
+.vid-prog i::after { content: ''; position: absolute; right: -5px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: #f4f4f4; transform: scale(0); transition: transform .2s; }
+.vid-prog:hover i::after, .vid-prog:focus-visible i::after { transform: scale(1); }
+.vid-prog:focus-visible { outline: none; }
+.vid-time { flex: none; min-width: 7.5ch; text-align: right; font: 500 10px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .04em; color: rgba(244,244,244,.75); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .vid-big, .i-eq i, #vidCard.playing .vid-rec i { animation: none; } }

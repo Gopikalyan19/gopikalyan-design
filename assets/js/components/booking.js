@@ -355,18 +355,46 @@
   const vid = document.getElementById('callVideo');
   const src = vid && vid.querySelector('source');
   if (src && src.getAttribute('src')) {
-    vid.hidden = false;
-    document.getElementById('vidEmpty').hidden = true;
-    const tog = document.getElementById('vidToggle'); tog.hidden = false;
-    const sync = () => { tog.textContent = vid.paused ? 'Play ▶' : 'Pause ❚❚'; };
-    tog.addEventListener('click', () => { vid.paused ? vid.play() : vid.pause(); });
-    vid.addEventListener('play', sync); vid.addEventListener('pause', sync);
-    const sound = document.getElementById('vidSound'); sound.hidden = false;
-    sound.addEventListener('click', () => { vid.muted = !vid.muted; sound.textContent = vid.muted ? 'Sound off' : 'Sound on'; if (vid.paused) vid.play(); });
-    if (!(typeof reduce !== 'undefined' && reduce)) {   // only play while it's on screen
-      new IntersectionObserver(([e]) => { e.isIntersecting ? vid.play().catch(() => {}) : vid.pause(); }, { threshold: .3 }).observe(vid);
+    const byId = id => document.getElementById(id);
+    const cardEl = byId('vidCard'), tog = byId('vidToggle'), sound = byId('vidSound'), big = byId('vidBig'), hint = byId('vidHint');
+    const prog = byId('vidProg'), fill = byId('vidFill'), time = byId('vidTime');
+    vid.hidden = false; byId('vidEmpty').hidden = true; byId('vidCtl').hidden = false;
+    const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    let userPaused = false;
+    const sync = () => {
+      cardEl.classList.toggle('playing', !vid.paused);
+      cardEl.classList.toggle('sound', !vid.muted);
+      tog.setAttribute('aria-label', vid.paused ? 'Play' : 'Pause');
+      sound.setAttribute('aria-label', vid.muted ? 'Turn sound on' : 'Turn sound off');
+      big.hidden = !vid.paused;
+      hint.hidden = vid.paused || !vid.muted;
+    };
+    const tick = () => {
+      const d = vid.duration || 0, t = vid.currentTime || 0, p = d ? t / d * 100 : 0;
+      fill.style.width = p + '%';
+      prog.setAttribute('aria-valuenow', Math.round(p));
+      time.textContent = d ? `${mmss(t)} / ${mmss(d)}` : mmss(t);
+    };
+    const playWithSound = () => { vid.muted = false; userPaused = false; vid.play().catch(() => {}); sync(); };
+    tog.addEventListener('click', () => { if (vid.paused) { userPaused = false; vid.play().catch(() => {}); } else { userPaused = true; vid.pause(); } });
+    sound.addEventListener('click', () => { vid.muted = !vid.muted; if (vid.paused) { userPaused = false; vid.play().catch(() => {}); } sync(); });
+    big.addEventListener('click', playWithSound);
+    hint.addEventListener('click', playWithSound);
+    vid.addEventListener('click', () => { if (vid.muted) playWithSound(); else { userPaused = true; vid.pause(); } });
+    const seek = x => { const r = prog.getBoundingClientRect(); if (vid.duration) vid.currentTime = Math.min(Math.max((x - r.left) / r.width, 0), 1) * vid.duration; tick(); };
+    prog.addEventListener('click', e => seek(e.clientX));
+    prog.addEventListener('keydown', e => {
+      if (!vid.duration) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); vid.currentTime += e.key === 'ArrowRight' ? 2 : -2; tick(); }
+    });
+    ['play', 'pause', 'volumechange'].forEach(ev => vid.addEventListener(ev, sync));
+    ['timeupdate', 'loadedmetadata', 'seeked'].forEach(ev => vid.addEventListener(ev, tick));
+    // show the first frame instead of a black card until it plays
+    vid.addEventListener('loadedmetadata', () => { if (vid.paused && !vid.currentTime) vid.currentTime = .05; }, { once: true });
+    if (!(typeof reduce !== 'undefined' && reduce)) {   // only play while it's on screen, unless the visitor paused it
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!userPaused) vid.play().catch(() => {}); } else vid.pause(); }, { threshold: .3 }).observe(vid);
     }
-    sync();
+    sync(); tick();
   }
 
   // ---------- keep the video card the same shape as the video ----------
