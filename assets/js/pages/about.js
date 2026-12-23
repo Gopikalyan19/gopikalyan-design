@@ -80,16 +80,75 @@
 const EASE = 'cubic-bezier(.16,1,.3,1)';
 const jit = k => ((Math.sin(k * 12.9898) * 43758.5453) % 1 + 1) % 1;   // stable pseudo-random 0..1
 
-// ---------- Hero: live frame size + portrait tilts toward the cursor ----------
+// ---------- Hero: croppable portrait frame + tilt toward the cursor ----------
 const portrait = $('#portrait'), pWrap = $('#portraitWrap'), dims = $('#dims'), hello = $('#hello');
-new ResizeObserver(() => dims.textContent = `${Math.round(portrait.clientWidth)} × ${Math.round(portrait.clientHeight)}`).observe(portrait);
-let tx = 0, ty = 0;
+const cropLabel = $('#cropLabel'), cropReset = $('#cropReset');
+// crop insets as fractions of the photo (top, right, bottom, left); MIN is the smallest crop allowed
+const crop = { t: 0, r: 0, b: 0, l: 0 }, MIN = .25;
+function applyCrop() {
+  const W = portrait.offsetWidth, H = portrait.offsetHeight;
+  for (const k of 'trbl') pWrap.style.setProperty('--c' + k, (crop[k] * (k === 't' || k === 'b' ? H : W)).toFixed(1) + 'px');
+  dims.textContent = `${Math.round(W * (1 - crop.l - crop.r))} × ${Math.round(H * (1 - crop.t - crop.b))}`;
+  const cropped = Object.values(crop).some(v => v > .002);
+  pWrap.classList.toggle('cropped', cropped);
+  cropLabel.textContent = cropped ? 'Crop — gopi.jpg' : 'Frame — gopi.jpg';
+}
+new ResizeObserver(applyCrop).observe(portrait);
 
+let drag = null;   // { mode, x, y, start }
+function startDrag(e, mode) {
+  e.preventDefault(); e.stopPropagation();
+  drag = { mode, x: e.clientX, y: e.clientY, start: { ...crop }, el: e.currentTarget };
+  try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
+  pWrap.classList.remove('crop-anim'); pWrap.classList.add('cropping');
+  if (mode !== 'move') e.currentTarget.classList.add('on');
+}
+function moveDrag(e) {
+  if (!drag) return;
+  const dx = (e.clientX - drag.x) / portrait.offsetWidth, dy = (e.clientY - drag.y) / portrait.offsetHeight, s = drag.start;
+  if (drag.mode === 'move') {
+    // slide the crop window, keeping its size, inside the photo
+    const w = 1 - s.l - s.r, h = 1 - s.t - s.b;
+    crop.l = clamp(s.l + dx, 0, 1 - w); crop.r = 1 - w - crop.l;
+    crop.t = clamp(s.t + dy, 0, 1 - h); crop.b = 1 - h - crop.t;
+  } else {
+    const m = drag.mode;
+    if (m.includes('n')) crop.t = clamp(s.t + dy, 0, 1 - MIN - s.b);
+    if (m.includes('s')) crop.b = clamp(s.b - dy, 0, 1 - MIN - s.t);
+    if (m.includes('w')) crop.l = clamp(s.l + dx, 0, 1 - MIN - s.r);
+    if (m.includes('e')) crop.r = clamp(s.r - dx, 0, 1 - MIN - s.l);
+  }
+  applyCrop();
+}
+function endDrag() {
+  if (!drag) return;
+  drag.el.classList.remove('on'); drag = null;
+  pWrap.classList.remove('cropping');
+}
+$$('.crop-frame .handle').forEach(h => {
+  h.addEventListener('pointerdown', e => startDrag(e, h.dataset.h));
+  h.addEventListener('pointermove', moveDrag);
+  h.addEventListener('pointerup', endDrag); h.addEventListener('pointercancel', endDrag);
+});
+// moving the crop is mouse/pen only, so a finger on the photo still scrolls the page on phones
+portrait.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch' && e.button === 0 && pWrap.classList.contains('cropped')) startDrag(e, 'move'); });
+portrait.addEventListener('pointermove', moveDrag);
+portrait.addEventListener('pointerup', endDrag); portrait.addEventListener('pointercancel', endDrag);
+function resetCrop() {
+  pWrap.classList.add('crop-anim');
+  Object.assign(crop, { t: 0, r: 0, b: 0, l: 0 }); applyCrop();
+  setTimeout(() => pWrap.classList.remove('crop-anim'), 650);
+}
+portrait.addEventListener('dblclick', resetCrop);
+cropReset.addEventListener('click', resetCrop);
+
+let tx = 0, ty = 0;
 ticks.push(() => {
-  // hero tilt
+  // hero tilt: follows the cursor, but settles flat while you're cropping so the handles stay under the pointer
   const hr = hello.getBoundingClientRect();
   if (hr.bottom > 0) {
-    tx += ((mx / innerWidth - .5) - tx) * .07; ty += ((my / innerHeight - .5) - ty) * .07;
+    const still = drag || pWrap.matches(':hover');
+    tx += ((still ? 0 : mx / innerWidth - .5) - tx) * .07; ty += ((still ? 0 : my / innerHeight - .5) - ty) * .07;
     pWrap.style.transform = `rotateY(${tx * 10}deg) rotateX(${ty * -8}deg)`;
   }
 });

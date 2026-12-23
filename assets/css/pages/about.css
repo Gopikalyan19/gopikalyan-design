@@ -3,6 +3,35 @@
 .ghost { color: transparent; -webkit-text-stroke: .022em #111; }
 /* selection handles (design-tool look) */
 .handle { position: absolute; width: 9px; height: 9px; background: #fff; border: 1.5px solid #2f6bff; }
+
+/* Hero portrait crop: the frame follows four insets; handles resize it, dragging inside moves it */
+@property --ct { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --cr { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --cb { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --cl { syntax: '<length>'; inherits: true; initial-value: 0px; }
+#portraitWrap.crop-anim { transition: --ct .6s var(--ease), --cr .6s var(--ease), --cb .6s var(--ease), --cl .6s var(--ease); }
+#portrait .crop-main { clip-path: inset(var(--ct) var(--cr) var(--cb) var(--cl)); }
+#portrait .crop-ghost { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; }
+#portraitWrap.cropped .crop-ghost { opacity: .18; }
+#portraitWrap.cropping .crop-ghost { opacity: .32; }
+.crop-frame { position: absolute; pointer-events: none; border: 1.5px solid #2f6bff;
+  top: calc(var(--ct) - 6px); right: calc(var(--cr) - 6px); bottom: calc(var(--cb) - 6px); left: calc(var(--cl) - 6px); }
+.crop-frame .handle { pointer-events: auto; touch-action: none; transition: background-color .2s, transform .2s; }
+.crop-frame .handle::before { content: ''; position: absolute; inset: -11px; }   /* a bigger target than the 9px square */
+.crop-frame .handle:hover, .crop-frame .handle.on { background: #2f6bff; }
+.handle[data-h="nw"] { left: -5px; top: -5px; cursor: nwse-resize; }
+.handle[data-h="n"]  { left: calc(50% - 5px); top: -5px; cursor: ns-resize; }
+.handle[data-h="ne"] { right: -5px; top: -5px; cursor: nesw-resize; }
+.handle[data-h="e"]  { right: -5px; top: calc(50% - 5px); cursor: ew-resize; }
+.handle[data-h="se"] { right: -5px; bottom: -5px; cursor: nwse-resize; }
+.handle[data-h="s"]  { left: calc(50% - 5px); bottom: -5px; cursor: ns-resize; }
+.handle[data-h="sw"] { left: -5px; bottom: -5px; cursor: nesw-resize; }
+.handle[data-h="w"]  { left: -5px; top: calc(50% - 5px); cursor: ew-resize; }
+.crop-meta { position: absolute; left: 50%; bottom: -30px; transform: translateX(-50%); display: flex; gap: 6px; white-space: nowrap; }
+#cropReset { pointer-events: auto; display: none; box-shadow: inset 0 0 0 1px #2f6bff; cursor: pointer; }
+#cropReset:hover, #cropReset:focus-visible { background: #2f6bff; color: #fff; outline: none; }
+#portraitWrap.cropped #cropReset { display: block; }
+@media (pointer: fine) { #portraitWrap.cropped #portrait { cursor: move; } }
 /* activity chart */
 #isoSvg g { transition: opacity .35s ease; }
 #isoSvg.dim g:not(.on) { opacity: .16; }
@@ -94,3 +123,5 @@ h2:hover > #shiroIcon { animation: wiggle .8s ease-in-out; }
 .phr { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; text-decoration-color: #8f8f8f;
   cursor: default; transition: text-decoration-color .3s ease, color .3s ease; }
 .phr.lit { color: #2f6bff; text-decoration-color: #2f6bff; text-decoration-thickness: 2px; }
+.crop-bubble { transition: opacity .3s ease; }
+#portraitWrap.cropped .crop-bubble { opacity: 0; pointer-events: none; }

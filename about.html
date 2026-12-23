@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="assets/css/site.css?v=st1" />
   <link rel="stylesheet" href="assets/css/tailwind.css" />
-  <link rel="stylesheet" href="assets/css/pages/about.css?v=st1" />
+  <link rel="stylesheet" href="assets/css/pages/about.css?v=st3" />
 </head>
 <body data-page="about" class="bg-paper text-ink font-sans antialiased overflow-x-hidden">
 
@@ -63,17 +63,22 @@
         <div id="portraitWrap" class="relative will-change-transform">
           <figure id="portrait" class="relative aspect-[4/5] rounded-[4px] overflow-hidden bg-[#dedede]">
             <span class="label absolute inset-0 grid place-items-center">ADD portrait.jpg</span>
-            <img class="relative w-full h-full object-cover object-[50%_36%]" src="assets/images/me/portrait.webp" onerror="this.remove()" alt="Gopi Kalyan on a sofa, leafing through a design book" />
+            <!-- the faint copy shows what's been cropped away -->
+            <img class="crop-ghost w-full h-full object-cover object-[50%_36%]" src="assets/images/me/portrait.webp" onerror="this.remove()" alt="" aria-hidden="true" />
+            <img class="crop-main relative w-full h-full object-cover object-[50%_36%]" src="assets/images/me/portrait.webp" onerror="this.remove()" alt="Gopi Kalyan on a sofa, leafing through a design book" draggable="false" />
           </figure>
-          <!-- selection frame -->
-          <div class="pointer-events-none absolute -inset-[6px] border-[1.5px] border-sel" aria-hidden="true">
-            <i class="handle -left-[5px] -top-[5px]"></i><i class="handle -right-[5px] -top-[5px]"></i>
-            <i class="handle -left-[5px] -bottom-[5px]"></i><i class="handle -right-[5px] -bottom-[5px]"></i>
-            <span class="absolute left-0 -top-[26px] text-[11px] text-sel tracking-[.05em]">Frame — gopi.jpg</span>
-            <span id="dims" class="absolute left-1/2 -translate-x-1/2 -bottom-[30px] px-2 py-[2px] rounded-[3px] bg-sel text-white text-[11px] tabular-nums">0 × 0</span>
+          <!-- selection frame: drag a handle to crop, drag inside to move the crop, double-click to reset -->
+          <div class="crop-frame" aria-hidden="true">
+            <i class="handle" data-h="nw"></i><i class="handle" data-h="n"></i><i class="handle" data-h="ne"></i><i class="handle" data-h="e"></i>
+            <i class="handle" data-h="se"></i><i class="handle" data-h="s"></i><i class="handle" data-h="sw"></i><i class="handle" data-h="w"></i>
+            <span id="cropLabel" class="absolute left-0 -top-[26px] text-[11px] text-sel tracking-[.05em] whitespace-nowrap">Frame — gopi.jpg</span>
+            <div class="crop-meta">
+              <span id="dims" class="px-2 py-[2px] rounded-[3px] bg-sel text-white text-[11px] tabular-nums">0 × 0</span>
+              <button id="cropReset" type="button" class="px-2 py-[2px] rounded-[3px] bg-white text-sel text-[11px]">Reset</button>
+            </div>
           </div>
           <!-- comment bubble -->
-          <div class="absolute -left-[4vw] top-[12%] hidden md:flex items-start gap-2" aria-hidden="true">
+          <div class="crop-bubble absolute -left-[4vw] top-[12%] hidden md:flex items-start gap-2" aria-hidden="true">
             <span class="w-7 h-7 rounded-full rounded-bl-none bg-ink text-paper grid place-items-center text-[12px] font-black">G</span>
             <span class="mt-1 px-3 py-2 rounded-[10px] bg-white shadow-[0_12px_30px_-14px_rgba(0,0,0,.35)] text-[13px] whitespace-nowrap">Hi! Scroll to get to know me ↓</span>
           </div>
@@ -423,6 +428,6 @@
   </main>
 
   <script src="assets/js/site.js?v=st1"></script>
-  <script src="assets/js/pages/about.js?v=st1"></script>
+  <script src="assets/js/pages/about.js?v=st3"></script>
 </body>
 </html>
