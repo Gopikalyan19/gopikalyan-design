@@ -171,3 +171,36 @@ body.go .hu { opacity: 1; transform: none; transition: opacity 1s ease var(--dl,
 .ft-xy b { font-weight: 400; color: rgba(244,244,244,.8); }
 @media (pointer: coarse) { .ft-xy { display: none; } }
 @media (max-width: 639px) { .ft-bar { flex-direction: column; align-items: flex-start; } }
+
+/* Contact map, beside the big email: real OpenStreetMap tiles turned dark, one pin (site.js builds it) */
+.cm-grid { display: grid; gap: 40px; }
+@media (min-width: 900px) { .cm-grid { grid-template-columns: minmax(0, 1fr) clamp(280px, 25vw, 440px); align-items: end; gap: 3vw; } }
+.cmap { position: relative; aspect-ratio: 4 / 3; overflow: hidden; isolation: isolate; border: 1px solid rgba(244,244,244,.12); border-radius: 6px; background: #262626; }
+@media (max-width: 899px) { .cmap { aspect-ratio: 16 / 10; } }
+.cm-tiles { position: absolute; inset: 0; z-index: -1; filter: grayscale(1) invert(1) brightness(.78) contrast(1.15); }
+.cm-tiles img { position: absolute; width: 256px; height: 256px; max-width: none; opacity: 0; transition: opacity .5s ease; user-select: none; }
+.cm-tiles img.in { opacity: 1; }
+.cmap::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(17,17,17,.75)); }
+/* pin: portrait in a teardrop, standing on the exact point */
+.cm-pin { position: absolute; left: 50%; top: 50%; z-index: 1; width: 0; height: 0; }
+.cm-head { position: absolute; left: -22px; bottom: 9px; width: 44px; height: 44px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #2f6bff; box-shadow: 0 6px 14px -4px rgba(0,0,0,.7); padding: 3px; }
+.cm-face { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; transform: rotate(45deg); background: #111; }
+.cm-face img { width: 100%; height: 100%; object-fit: cover; object-position: 59% 31%; transform: scale(2.6); transform-origin: 59% 31%; }
+.cm-ring { position: absolute; left: -6px; top: -3px; width: 12px; height: 6px; border-radius: 50%; background: rgba(47,107,255,.9); box-shadow: 0 0 0 0 rgba(47,107,255,.5); animation: cmPulse 2.2s ease-out infinite; }
+@keyframes cmPulse { to { box-shadow: 0 0 0 18px rgba(47,107,255,0); } }
+@media (prefers-reduced-motion: reduce) { .cm-ring { animation: none; } }
+.cmap p, .cm-bot { position: absolute; z-index: 2; margin: 0; font: 10px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .04em; text-transform: uppercase; color: #f4f4f4; }
+.cm-top { left: 12px; right: 12px; top: 12px; display: flex; justify-content: space-between; gap: 10px; white-space: nowrap; }
+.cm-top span { padding: 6px 8px; border-radius: 4px; background: rgba(17,17,17,.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.cm-live { display: inline-flex; align-items: center; gap: 6px; }
+.cm-live i { width: 6px; height: 6px; border-radius: 50%; background: #3ddc84; }
+.cm-bot { left: 12px; right: 12px; bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cm-n { padding: 6px 8px; border-radius: 4px; background: rgba(17,17,17,.82); }
+.cm-zoom { display: flex; border-radius: 4px; overflow: hidden; background: rgba(17,17,17,.85); box-shadow: inset 0 0 0 1px rgba(244,244,244,.18); }
+.cm-zoom button { width: 26px; height: 26px; display: grid; place-items: center; color: #f4f4f4; font: 14px/1 'JetBrains Mono', ui-monospace, monospace; cursor: pointer; transition: background-color .3s, color .3s; }
+.cm-zoom button + button { box-shadow: inset 1px 0 0 rgba(244,244,244,.18); }
+.cm-zoom button:hover, .cm-zoom button:focus-visible { background: #f4f4f4; color: #111; outline: none; }
+.cmap .cm-credit { right: 0; bottom: 0; padding: 3px 6px; border-top-left-radius: 4px; background: rgba(17,17,17,.8); font-size: 8px; letter-spacing: 0; text-transform: none; color: rgba(244,244,244,.6); }
+.cm-credit a { color: inherit; }
+.cm-credit a:hover { color: #f4f4f4; }
+

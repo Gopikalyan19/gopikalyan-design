@@ -291,3 +291,43 @@ if (ft) {
   const here = location.pathname.split('/').pop() || 'index.html';
   ft.querySelectorAll('.ft-col a[href$=".html"]').forEach(a => { if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page'); });
 }
+
+// ---------- Contact map: real OpenStreetMap tiles centred on Gachibowli, darkened in CSS ----------
+$$('.cmap').forEach(box => {
+  const LAT = 17.4401, LNG = 78.3489, TILE = 256, ZOOMS = [13, 14, 15, 16, 17];
+  let zi = 1; // neighbourhood level, not street level
+  box.innerHTML = `
+  <div class="cm-tiles"></div>
+  <div class="cm-pin" aria-hidden="true"><span class="cm-ring"></span><span class="cm-head"><span class="cm-face"><img src="assets/images/me/portrait.webp" alt=""></span></span></div>
+  <p class="cm-top"><span>Gachibowli · Hyderabad</span><span class="cm-live"><i></i>IST</span></p>
+  <div class="cm-bot"><span class="cm-n">17.44° N · 78.35° E</span>
+    <span class="cm-zoom"><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" data-z="-1" aria-label="Zoom out">−</button></span></div>
+  <p class="cm-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>`;
+  box.setAttribute('role', 'group');
+  box.setAttribute('aria-label', 'Map of Gachibowli, Hyderabad');
+  const layer = box.querySelector('.cm-tiles');
+  const draw = () => {
+    const z = ZOOMS[zi], n = 2 ** z, W = box.clientWidth, H = box.clientHeight;
+    if (!W) return;
+    const s = Math.sin(LAT * Math.PI / 180);
+    const X = (LNG + 180) / 360 * n * TILE, Y = (.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n * TILE;
+    const x0 = Math.floor((X - W / 2) / TILE), x1 = Math.floor((X + W / 2) / TILE);
+    const y0 = Math.floor((Y - H / 2) / TILE), y1 = Math.floor((Y + H / 2) / TILE);
+    const tiles = [];
+    for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
+      const img = new Image();
+      img.alt = ''; img.decoding = 'async'; img.draggable = false;
+      img.src = `https://tile.openstreetmap.org/${z}/${tx}/${ty}.png`;
+      img.style.left = `${Math.round(tx * TILE - X + W / 2)}px`; img.style.top = `${Math.round(ty * TILE - Y + H / 2)}px`;
+      img.onload = () => img.classList.add('in');
+      tiles.push(img);
+    }
+    layer.replaceChildren(...tiles);
+  };
+  box.querySelectorAll('.cm-zoom button').forEach(b => b.addEventListener('click', () => {
+    const next = clamp(zi + +b.dataset.z, 0, ZOOMS.length - 1);
+    if (next !== zi) { zi = next; draw(); }
+  }));
+  let lastW = 0;
+  new ResizeObserver(() => { if (box.clientWidth !== lastW) { lastW = box.clientWidth; draw(); } }).observe(box);
+});
