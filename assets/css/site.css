@@ -7,6 +7,7 @@
    Labels   : JetBrains Mono 400/500  — small caps eyebrows, specs, canvas chrome */
 body { font-family: Satoshi, "Helvetica Neue", Arial, sans-serif; font-feature-settings: "ss01"; }
 .font-black { font-family: "Cabinet Grotesk", Satoshi, "Helvetica Neue", Arial, sans-serif; }
+.mailbig { font-family: "Cabinet Grotesk", Satoshi, "Helvetica Neue", Arial, sans-serif; }
 #nav, .ticks { font-weight: 500; letter-spacing: .02em; }
 .label, [class*="tracking-[0.15em]"], [class*="tracking-[.15em]"] {
   font-family: "JetBrains Mono", ui-monospace, monospace; letter-spacing: .04em; text-transform: uppercase;
@@ -128,3 +129,43 @@ body.go .hu { opacity: 1; transform: none; transition: opacity 1s ease var(--dl,
 .ld-wrap.done .ld-box > i { transform: scale(0); transition-delay: 0s; transition-duration: .25s; }
 .ld-wrap.done .ld-dot { transform: none; }
 @media (max-width: 479px) { .ld-tag { display: none; } }
+
+/* ---------- Footer: a canvas status bar (same on every page, sits inside the dark contact section) ---------- */
+.ft { --dim: rgba(244,244,244,.45); margin-top: clamp(48px, 6vw, 110px); font-size: clamp(14px, 1.05vw, 16px); }
+.ft-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+/* ruler: minor ticks every 10px, major every 100px; site.js writes the numbers */
+.ft-ruler { position: relative; height: 18px; border-top: 1px solid rgba(244,244,244,.2);
+  background: repeating-linear-gradient(90deg, rgba(244,244,244,.5) 0 1px, transparent 1px 100px) top left / 100% 10px no-repeat,
+              repeating-linear-gradient(90deg, rgba(244,244,244,.22) 0 1px, transparent 1px 10px) top left / 100% 5px no-repeat; }
+.ft-ruler span { position: absolute; top: 7px; padding-left: 4px; font: 9px/1 'JetBrains Mono', ui-monospace, monospace; color: rgba(244,244,244,.35); }
+
+.ft-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 16px; padding-top: clamp(28px, 3vw, 56px); }
+@media (min-width: 768px) { .ft-cols { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr) auto; } }
+.ft-h { margin-bottom: 16px; color: var(--dim); }
+.ft-col ul { display: grid; gap: 9px; }
+/* links: a small blue square slides in, the label steps right */
+.ft-col a { position: relative; display: inline-flex; align-items: baseline; gap: .35em; color: #f4f4f4; transition: transform .45s var(--ease), color .3s; }
+.ft-col a::before { content: ''; position: absolute; left: -14px; top: 50%; width: 6px; height: 6px; background: #2f6bff; transform: translateY(-50%) scale(0); transition: transform .35s var(--ease); }
+.ft-col a:hover, .ft-col a:focus-visible { transform: translateX(14px); outline: none; }
+.ft-col a:hover::before, .ft-col a:focus-visible::before { transform: translateY(-50%) scale(1); }
+.ft-col a i { font-style: normal; color: var(--dim); transition: transform .35s var(--ease), color .3s; }
+.ft-col a:hover i { transform: translate(2px, -2px); color: #2f6bff; }
+.ft-col a[aria-current="page"] { color: var(--dim); }
+.ft-col a[aria-current="page"]::after { content: '· here'; margin-left: .3em; font: 10px 'JetBrains Mono', ui-monospace, monospace; text-transform: uppercase; color: #2f6bff; }
+.ft-time { font-size: clamp(22px, 2vw, 32px); font-weight: 500; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.ft-time small { margin-left: .4em; font-size: 11px; color: var(--dim); }
+.ft-open { display: flex; align-items: center; gap: 8px; margin-top: 16px; color: rgba(244,244,244,.75); }
+.ft-dot { width: 7px; height: 7px; border-radius: 50%; background: #2f6bff; }
+.ft-end { grid-column: 1 / -1; }
+@media (min-width: 768px) { .ft-end { grid-column: auto; justify-self: end; } }
+.ft-top { display: inline-block; padding: 9px 14px; color: #f4f4f4; transition: background-color .3s, color .3s; }
+.ft-top:hover, .ft-top:focus-visible { background-color: #f4f4f4; color: #111; outline: none; }
+
+/* bottom status line */
+.ft-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-top: clamp(48px, 6vw, 96px); padding: 14px 0 4px; border-top: 1px solid rgba(244,244,244,.12); color: var(--dim); }
+.ft-bar a { color: inherit; transition: color .3s; }
+.ft-bar a:hover, .ft-bar a:focus-visible { color: #f4f4f4; outline: none; }
+.ft-xy { font-variant-numeric: tabular-nums; }
+.ft-xy b { font-weight: 400; color: rgba(244,244,244,.8); }
+@media (pointer: coarse) { .ft-xy { display: none; } }
+@media (max-width: 639px) { .ft-bar { flex-direction: column; align-items: flex-start; } }

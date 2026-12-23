@@ -259,3 +259,32 @@ function tick() {
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
+
+// ---------- Footer: ruler numbers, IST clock, pointer readout ----------
+const ft = $('.ft');
+if (ft) {
+  const ruler = ft.querySelector('.ft-ruler');
+  let lastW = 0;
+  const layout = () => {
+    const w = ft.clientWidth;
+    if (w === lastW) return;
+    lastW = w;
+    const step = w < 900 ? 200 : 100;
+    ruler.replaceChildren(...Array.from({ length: Math.floor((w - 40) / step) + 1 }, (_, i) => {
+      const s = document.createElement('span'); s.textContent = i * step; s.style.left = i * step + 'px'; return s;
+    }));
+  };
+  layout();
+  new ResizeObserver(layout).observe(ft);
+
+  const clock = ft.querySelector('.ft-clock');
+  const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
+  const tickClock = () => { clock.textContent = fmt.format(new Date()); };
+  tickClock(); setInterval(tickClock, 10000);
+
+  const xEl = ft.querySelector('.ft-x'), yEl = ft.querySelector('.ft-y'), pad = n => String(Math.max(0, Math.round(n))).padStart(4, '0');
+  if (fine) addEventListener('mousemove', e => { xEl.textContent = pad(e.clientX); yEl.textContent = pad(e.pageY); }, { passive: true });
+
+  const here = location.pathname.split('/').pop() || 'index.html';
+  ft.querySelectorAll('.ft-col a[href$=".html"]').forEach(a => { if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page'); });
+}
