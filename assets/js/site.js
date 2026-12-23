@@ -278,9 +278,12 @@ if (ft) {
   new ResizeObserver(layout).observe(ft);
 
   const clock = ft.querySelector('.ft-clock');
-  const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
-  const tickClock = () => { clock.textContent = fmt.format(new Date()); };
-  tickClock(); setInterval(tickClock, 10000);
+  const fmt = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' });
+  const tickClock = () => {
+    const p = Object.fromEntries(fmt.formatToParts(new Date()).map(x => [x.type, x.value]));
+    clock.innerHTML = `${p.hour}:${p.minute}:${p.second}<small class="ft-ampm">${p.dayPeriod}</small>`;
+  };
+  tickClock(); setInterval(tickClock, 1000);
 
   const xEl = ft.querySelector('.ft-x'), yEl = ft.querySelector('.ft-y'), pad = n => String(Math.max(0, Math.round(n))).padStart(4, '0');
   if (fine) addEventListener('mousemove', e => { xEl.textContent = pad(e.clientX); yEl.textContent = pad(e.pageY); }, { passive: true });

@@ -33,3 +33,5 @@ body.go #scrap .scrap-in { opacity: 1; translate: 0 0; transition: opacity .8s e
 .stage:hover .cw:not(:hover) .card { filter: grayscale(.6) brightness(.9); }
 .card img { pointer-events: none; transition: transform 1s var(--ease); }
 .cw:hover img { transform: scale(1.08); }
+/* Hero greeting: "hello" in Korean, set in a pen-handwriting font */
+.ko-hi { font-family: 'Nanum Pen Script', cursive; font-size: 26px; line-height: .8; letter-spacing: 0; text-transform: none; color: #111; transform: rotate(-3deg) translateY(-1px); display: inline-block; }

@@ -1,0 +1,22 @@
+/* Works page (works.html): the text block under each project's screens */
+.wk-info { display: grid; gap: 32px; margin-top: 32px; }
+@media (min-width: 768px) {
+  .wk-info { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3vw; margin-top: 3.2vw; }
+  .wk-lead { grid-column: 1 / span 6; }
+  .wk-side { grid-column: 8 / span 5; }
+}
+.wk-lead { margin: 0; max-width: 34ch; font-size: clamp(18px, 1.75vw, 27px); line-height: 1.38; letter-spacing: -.012em; }
+
+.wk-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #111; font-size: clamp(14px, 1.1vw, 16px); }
+.wk-list li { display: flex; gap: 14px; padding: 11px 0; border-bottom: 1px solid #d9d9d9; line-height: 1.4; }
+.wk-list li span { flex: none; padding-top: 3px; font: 11px/1 'JetBrains Mono', ui-monospace, monospace; color: #8f8f8f; }
+
+.wk-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.wk-btn { padding: 10px 16px; font-size: clamp(11px, .95vw, 14px); color: #111; transition: background-color .3s, color .3s; }
+.wk-btn:hover, .wk-btn:focus-visible { background-color: #111; color: #f4f4f4; outline: none; }
+.wk-solid { background-color: #111; color: #f4f4f4; }
+.wk-solid:hover, .wk-solid:focus-visible { background-color: transparent; color: #111; box-shadow: inset 0 0 0 1px #111; }
+
+.wk-url { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; font: 11px/1.3 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .02em; color: #8f8f8f; }
+.wk-dot { width: 6px; height: 6px; border-radius: 50%; background: #c4c4c4; }
+.wk-note { margin: 16px 0 0; max-width: 46ch; font-size: 12px; line-height: 1.5; color: #8f8f8f; }

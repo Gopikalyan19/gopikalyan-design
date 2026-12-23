@@ -66,15 +66,15 @@ body.go .hu { opacity: 1; transform: none; transition: opacity 1s ease var(--dl,
 }
 
 /* Name in the top nav */
-.brand-name { font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; line-height: 1;
-  font-size: clamp(22px, 2vw, 32px); display: inline-flex; align-items: baseline; }
+.brand-name { font-family: 'JetBrains Mono', ui-monospace, monospace; font-style: normal; font-weight: 500; letter-spacing: .02em; text-transform: uppercase; line-height: 1;
+  font-size: clamp(16px, 1.45vw, 22px); display: inline-flex; align-items: baseline; }
 .brand-name .roll { display: inline-flex; }
-.brand-name .ch { display: inline-block; position: relative; overflow: hidden; clip-path: inset(0 -.25em); padding-bottom: .08em; margin-bottom: -.08em; }
-.brand-name .ch > span { display: inline-block; position: relative; transition: transform .55s var(--ease); transition-delay: calc(var(--i) * 28ms); }
+.brand-name .ch { display: inline-block; position: relative; overflow: hidden; clip-path: inset(0 -.25em); padding: .1em 0 .1em; margin: -.1em 0 -.1em; }
+.brand-name .ch > span { display: inline-block; position: relative; transition: transform .9s var(--ease); transition-delay: calc(var(--i) * 55ms); }
 .brand-name .ch > span::after { content: attr(data-t); position: absolute; left: 0; top: 135%; color: #2f6bff; }
 .brand:hover .brand-name .ch > span, .brand:focus-visible .brand-name .ch > span { transform: translateY(-135%); }
 .brand-name > .text-sel { display: inline-block; transition: transform .5s var(--ease); }
-.brand:hover .brand-name > .text-sel { animation: dotHop .7s var(--ease) .3s both; }
+.brand:hover .brand-name > .text-sel { animation: dotHop 1s var(--ease) .5s both; }
 @keyframes dotHop { 0% { transform: none; } 35% { transform: translateY(-.35em); } 65% { transform: translateY(.04em); } 100% { transform: none; } }
 
 /* Contact sections: keep the content above any background art (the Logo page draws an outline mark behind it) */
@@ -154,6 +154,8 @@ body.go .hu { opacity: 1; transform: none; transition: opacity 1s ease var(--dl,
 .ft-col a[aria-current="page"]::after { content: '· here'; margin-left: .3em; font: 10px 'JetBrains Mono', ui-monospace, monospace; text-transform: uppercase; color: #2f6bff; }
 .ft-time { font-size: clamp(22px, 2vw, 32px); font-weight: 500; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
 .ft-time small { margin-left: .4em; font-size: 11px; color: var(--dim); }
+.ft-time .ft-ampm { margin-left: .35em; font-family: "JetBrains Mono", ui-monospace, monospace; letter-spacing: .04em; color: rgba(244,244,244,.85); }
+@media (max-width: 639px) { .ft-time > small.ft-mono { display: block; margin: 8px 0 0; } }
 .ft-open { display: flex; align-items: center; gap: 8px; margin-top: 16px; color: rgba(244,244,244,.75); }
 .ft-dot { width: 7px; height: 7px; border-radius: 50%; background: #2f6bff; }
 .ft-end { grid-column: 1 / -1; }
