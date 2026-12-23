@@ -74,7 +74,7 @@ function scrollToHash() {
 }
 function start() { document.body.classList.add('go'); root.classList.remove('lock'); scrollToHash(); }
 // The loader looks like a selected text layer in a design tool: a blue box with handles, a layer tag and a size readout.
-// First visit in a session: the name "Gopi Kalyan" with a 0–100 counter. After that: the page's own name, quickly.
+// First visit in a session: the name "Gopuluu" with a 0–100 counter. After that: the page's own name, quickly.
 const PAGE_NAMES = { home: 'Index', about: 'About', works: 'Works', logo: 'Logo design', privacy: 'Privacy', terms: 'Terms', 404: 'Lost' };
 const FILE_NAMES = { 'index.html': 'Index', 'about.html': 'About', 'works.html': 'Works', 'case-studies.html': 'Case studies', 'logo-design.html': 'Logo design',
   'privacy.html': 'Privacy', 'terms.html': 'Terms', 'case-innerwhispers.html': 'InnerWhispers', 'case-rift.html': 'Rift', 'case-techm.html': 'TechM' };
@@ -100,7 +100,7 @@ else {
   root.classList.add('lock'); scrollTo(0, 0);
   const full = !seen;
   loader.className = 'ld-wrap'; loader.setAttribute('aria-hidden', 'true');
-  loader.innerHTML = ldMarkup(full ? 'Gopi Kalyan' : pageName, full, pageName);
+  loader.innerHTML = ldMarkup(full ? 'Gopuluu' : pageName, full, pageName);
   const box = loader.querySelector('.ld-box'), dim = loader.querySelector('.ld-dim'), num = loader.querySelector('.ld-num'), msg = loader.querySelector('.ld-msg');
   const size = () => { const r = box.getBoundingClientRect(); return [r.width, r.height]; };
   const lift = () => { loader.classList.add('out'); start(); setTimeout(() => loader.remove(), 1100); };
@@ -132,7 +132,7 @@ $$('a[href*=".html"]').forEach(a => a.addEventListener('click', e => {
   const file = new URL(a.href).pathname.split('/').pop() || 'index.html';
   const c = document.createElement('div');
   c.className = 'ld-wrap ld-leave'; c.setAttribute('aria-hidden', 'true');
-  c.innerHTML = ldMarkup(FILE_NAMES[file] || 'Gopi Kalyan', false);
+  c.innerHTML = ldMarkup(FILE_NAMES[file] || 'Gopuluu', false);
   document.body.append(c);
   requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('in', 'on')));
   setTimeout(() => location.href = a.href, 750);
