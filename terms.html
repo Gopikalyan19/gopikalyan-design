@@ -4,26 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Terms & conditions — Gopi Kalyan</title>
-  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="assets/images/icons/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/images/icons/apple-touch-icon.png" />
   <meta name="description" content="Terms and conditions for using the Gopi Kalyan portfolio website." />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,900&f[]=satoshi@400,500,700&display=swap" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="assets/css/site.css?v=sp1" />
+  <link rel="stylesheet" href="assets/css/site.css?v=st1" />
   <link rel="stylesheet" href="assets/css/tailwind.css" />
-  <style>
-    .legal { font-size: clamp(15px, 1.15vw, 18px); line-height: 1.65; color: #2a2a2a; max-width: 68ch; }
-    .legal p + p, .legal p + ul, .legal ul + p { margin-top: .9em; }
-    .legal ul { display: grid; gap: .55em; }
-    .legal li { position: relative; padding-left: 1.3em; }
-    .legal li::before { content: ''; position: absolute; left: 0; top: .72em; width: .45em; height: .45em; border-radius: 50%; background: #111; }
-    .legal strong { font-weight: 700; color: #111; }
-    .legal code { font-family: "JetBrains Mono", monospace; font-size: .85em; background: #e9e9e9; padding: .1em .35em; border-radius: 4px; }
-    #toc a.on { color: #111; padding-left: .5rem; }
-    #toc a.on span:first-child { color: #2f6bff; }
-  </style>
+  <link rel="stylesheet" href="assets/css/pages/legal.css?v=st1" />
 </head>
 <body data-page="terms" class="bg-paper text-ink font-sans antialiased overflow-x-hidden">
 
@@ -176,15 +166,7 @@
     </section>
   </main>
 
-  <script src="assets/js/site.js?v=ld1"></script>
-  <script>
-    // highlight the section you're reading in the contents list
-    const tocLinks = $$('#toc a');
-    const secIO = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return;
-      tocLinks.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
-    }), { rootMargin: '-35% 0px -60% 0px' });
-    $$('.legal-sec').forEach(s => secIO.observe(s));
-  </script>
+  <script src="assets/js/site.js?v=st1"></script>
+  <script src="assets/js/pages/legal.js?v=st1"></script>
 </body>
 </html>
