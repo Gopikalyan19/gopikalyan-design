@@ -191,7 +191,7 @@ const stage = $('#stage'), cws = $$('.cw'), intro = $('#intro'), hero = $('#home
 // ---------- Reel: cards sit on a real 3D cylinder (concave, viewed from inside) ----------
 // Even arc spacing = even visual spacing; edge cards come closer, so they look bigger, like the original design.
 const persp = $('#persp'), reelNum = $('#reelNum'), reelTitle = $('#reelTitle'), reelMeta = $('#reelMeta');
-const REEL = [['Rift', 'DEV TOOLS · WEB APP'], ['InnerWhispers', 'MENTAL HEALTH · WEB'], ['Tend', 'MENTAL HEALTH · WEB APP'], ['Fern.ai', 'AI · PRODUCT'], ['Feeds the Good', 'BRAND · E-COMMERCE'], ['The Draksharamam Cafe', 'FOOD · WEB'], ['Indus Defence Tutor', 'AI · PRODUCT DESIGN'], ['TechM Internship Portal', 'ENTERPRISE · WEB'], ['Kulfi Club', 'E-COMMERCE · WEB']];
+const REEL = [['Rift', 'DEV TOOLS · WEB APP'], ['InnerWhispers', 'MENTAL HEALTH · WEB'], ['Tend', 'MENTAL HEALTH · WEB APP'], ['Fern.ai', 'AI · PRODUCT'], ['Feeds the Good', 'BRAND · E-COMMERCE'], ['Margin', 'WRITING · WEB APP'], ['Indus Defence Tutor', 'AI · PRODUCT DESIGN'], ['TechM Internship Portal', 'ENTERPRISE · WEB'], ['Kulfi Club', 'E-COMMERCE · WEB']];
 let gOff = 0, gVel = 0, gTarget = null, dragging = false, dragX = 0, moved = 0, hovering = false, activeNow = -1, sp = 300;
 stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
 stage.addEventListener('pointerleave', () => hovering = false);

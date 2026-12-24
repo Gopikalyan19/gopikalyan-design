@@ -39,7 +39,7 @@
   if (!f) return;
   const mid = f.parentElement, shot = f.querySelector('.shot-in'), tag = $('#frameTag'), dim = $('#frameDim'), open = $('#frameOpen');
   const WORK = [['rift', 'Rift'], ['innerwhispers', 'InnerWhispers'], ['tend', 'Tend'], ['fern', 'Fern.ai'], ['feeds', 'Feeds the Good'],
-    ['draksharamam', 'The Draksharamam Cafe'], ['indus', 'Indus Defence Tutor'], ['techm', 'TechM Internship Portal'], ['kulfi', 'Kulfi Club']];
+    ['margin', 'Margin'], ['indus', 'Indus Defence Tutor'], ['techm', 'TechM Internship Portal'], ['kulfi', 'Kulfi Club']];
   let i = Math.floor(Math.random() * WORK.length);
   f.addEventListener('click', () => {
     const [id, name] = WORK[i++ % WORK.length];
