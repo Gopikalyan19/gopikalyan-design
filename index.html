@@ -92,123 +92,11 @@
       </a>
     </section>
 
-    <!-- Curved 3D reel: endless, drifts on its own, follows page scroll, drag to fling -->
-    <section id="gallery" aria-label="Selected work preview" class="reveal relative pt-[4vw] pb-[3vw] overflow-hidden border-t border-line select-none">
-      <div class="pointer-events-none absolute inset-y-0 left-0 z-20 w-[7vw] bg-gradient-to-r from-paper to-transparent"></div>
-      <div class="pointer-events-none absolute inset-y-0 right-0 z-20 w-[7vw] bg-gradient-to-l from-paper to-transparent"></div>
-      <div id="persp" class="persp">
-        <div id="stage" class="stage relative cursor-grab touch-pan-y">
-          <div class="cw absolute left-1/2 top-1/2"><a href="case-rift.html" draggable="false" data-cursor="VIEW" class="card block w-full h-full rounded-[0.6vw] overflow-hidden bg-[#e9e9e9]"><img draggable="false" class="w-full h-full object-cover object-top" src="assets/images/work/rift-mobile.webp" alt="Rift" /></a></div>
-          <div class="cw absolute left-1/2 top-1/2"><a href="case-innerwhispers.html" draggable="false" data-cursor="VIEW" class="card block w-full h-full rounded-[0.6vw] overflow-hidden bg-[#e9e9e9]"><img draggable="false" class="w-full h-full object-cover object-top" src="assets/images/work/innerwhispers-mobile.webp" alt="InnerWhispers" /></a></div>
-          <div class="cw absolute left-1/2 top-1/2"><a href="works.html#tend" draggable="false" data-cursor="VIEW" class="card block w-full h-full rounded-[0.6vw] overflow-hidden bg-[#e9e9e9]"><img draggable="false" class="w-full h-full object-cover object-top" src="assets/images/work/tend-mobile.webp" alt="Tend" /></a></div>
-          <div class="cw absolute left-1/2 top-1/2"><a href="works.html#fern" draggable="false" data-cursor="VIEW" class="card block w-full h-full rounded-[0.6vw] overflow-hidden bg-[#e9e9e9]"><img draggable="false" class="w-full h-full object-cover object-top" src="assets/images/work/fern-mobile.webp" alt="Fern.ai" /></a></div>
-          <div class="cw absolute left-1/2 top-1/2"><a href="works.html#feeds" draggable="false" data-cursor="VIEW" class="card block w-full h-full rounded-[0.6vw] overflow-hidden bg-[#e9e9e9]"><img draggable="false" class="w-full h-full object-cover object-top" src="assets/images/work/feeds-mobile.webp" alt="Feeds the Good" /></a></div>
-          <div class="cw absolute left-1/2 top-1/2"><a href="works.html#margin" draggable="false" data-cursor="VIEW" class="card block w-full h-full rounded-[0.6vw] overflow-hidden bg-[#e9e9e9]"><img draggable="false" class="w-full h-full object-cover object-top" src="assets/images/work/margin-mobile.webp" alt="Margin" /></a></div>
-          <div class="cw absolute left-1/2 top-1/2"><a href="works.html#indus" draggable="false" data-cursor="VIEW" class="card block w-full h-full rounded-[0.6vw] overflow-hidden bg-[#e9e9e9]"><img draggable="false" class="w-full h-full object-cover object-top" src="assets/images/work/indus-mobile.webp" alt="Indus Defence Tutor" /></a></div>
-          <div class="cw absolute left-1/2 top-1/2"><a href="case-techm.html" draggable="false" data-cursor="VIEW" class="card block w-full h-full rounded-[0.6vw] overflow-hidden bg-[#e9e9e9]"><img draggable="false" class="w-full h-full object-cover object-top" src="assets/images/work/techm-mobile.webp" alt="TechM Internship Portal" /></a></div>
-          <div class="cw absolute left-1/2 top-1/2"><a href="works.html#kulfi" draggable="false" data-cursor="VIEW" class="card block w-full h-full rounded-[0.6vw] overflow-hidden bg-[#e9e9e9]"><img draggable="false" class="w-full h-full object-cover object-top" src="assets/images/work/kulfi-mobile.webp" alt="Kulfi Club" /></a></div>
-          <div class="cw absolute left-1/2 top-1/2"><a aria-hidden="true" tabindex="-1" href="case-rift.html" draggable="false" data-cursor="VIEW" class="card block w-full h-full rounded-[0.6vw] overflow-hidden bg-[#e9e9e9]"><img draggable="false" class="w-full h-full object-cover object-top" src="assets/images/work/rift-mobile.webp" alt="" /></a></div>
-          <div class="cw absolute left-1/2 top-1/2"><a aria-hidden="true" tabindex="-1" href="case-innerwhispers.html" draggable="false" data-cursor="VIEW" class="card block w-full h-full rounded-[0.6vw] overflow-hidden bg-[#e9e9e9]"><img draggable="false" class="w-full h-full object-cover object-top" src="assets/images/work/innerwhispers-mobile.webp" alt="" /></a></div>
-          <div class="cw absolute left-1/2 top-1/2"><a aria-hidden="true" tabindex="-1" href="works.html#tend" draggable="false" data-cursor="VIEW" class="card block w-full h-full rounded-[0.6vw] overflow-hidden bg-[#e9e9e9]"><img draggable="false" class="w-full h-full object-cover object-top" src="assets/images/work/tend-mobile.webp" alt="" /></a></div>
-          <div class="cw absolute left-1/2 top-1/2"><a aria-hidden="true" tabindex="-1" href="works.html#fern" draggable="false" data-cursor="VIEW" class="card block w-full h-full rounded-[0.6vw] overflow-hidden bg-[#e9e9e9]"><img draggable="false" class="w-full h-full object-cover object-top" src="assets/images/work/fern-mobile.webp" alt="" /></a></div>
-          <div class="cw absolute left-1/2 top-1/2"><a aria-hidden="true" tabindex="-1" href="works.html#feeds" draggable="false" data-cursor="VIEW" class="card block w-full h-full rounded-[0.6vw] overflow-hidden bg-[#e9e9e9]"><img draggable="false" class="w-full h-full object-cover object-top" src="assets/images/work/feeds-mobile.webp" alt="" /></a></div>
-          <div class="cw absolute left-1/2 top-1/2"><a aria-hidden="true" tabindex="-1" href="works.html#margin" draggable="false" data-cursor="VIEW" class="card block w-full h-full rounded-[0.6vw] overflow-hidden bg-[#e9e9e9]"><img draggable="false" class="w-full h-full object-cover object-top" src="assets/images/work/margin-mobile.webp" alt="" /></a></div>
-          <div class="cw absolute left-1/2 top-1/2"><a aria-hidden="true" tabindex="-1" href="works.html#indus" draggable="false" data-cursor="VIEW" class="card block w-full h-full rounded-[0.6vw] overflow-hidden bg-[#e9e9e9]"><img draggable="false" class="w-full h-full object-cover object-top" src="assets/images/work/indus-mobile.webp" alt="" /></a></div>
-          <div class="cw absolute left-1/2 top-1/2"><a aria-hidden="true" tabindex="-1" href="case-techm.html" draggable="false" data-cursor="VIEW" class="card block w-full h-full rounded-[0.6vw] overflow-hidden bg-[#e9e9e9]"><img draggable="false" class="w-full h-full object-cover object-top" src="assets/images/work/techm-mobile.webp" alt="" /></a></div>
-          <div class="cw absolute left-1/2 top-1/2"><a aria-hidden="true" tabindex="-1" href="works.html#kulfi" draggable="false" data-cursor="VIEW" class="card block w-full h-full rounded-[0.6vw] overflow-hidden bg-[#e9e9e9]"><img draggable="false" class="w-full h-full object-cover object-top" src="assets/images/work/kulfi-mobile.webp" alt="" /></a></div>
-        </div>
-      </div>
-      <div class="mt-[2.5vw] px-4 md:px-[2.5vw] grid grid-cols-2 sm:grid-cols-3 items-baseline">
-        <p class="label tabular-nums"><span id="reelNum">01</span> / 09</p>
-        <p class="text-right sm:text-center" aria-live="polite"><span id="reelTitle" class="font-black tracking-[-0.03em] text-[clamp(20px,2vw,32px)]">Rift</span>
-          <span id="reelMeta" class="block label mt-1">DEV TOOLS · WEB APP</span></p>
-        <p class="label text-right hidden sm:block">DRAG · SWIPE · SCROLL</p>
-      </div>
-    </section>
-
-    <!-- 01 How I work -->
-    <section id="story" data-ch="01|HOW I WORK" class="relative h-[420vh] border-t border-line">
-      <div class="sticky top-0 h-svh flex flex-col gap-[1.2vw] px-4 md:px-[2.5vw] pt-6 md:pt-[2.5vw] pb-[1.6vw]">
-        <div class="flex justify-between items-start">
-          <p class="label">01 — HOW NOISE BECOMES A PRODUCT</p>
-          <a href="about.html" class="mag ticks px-4 py-2 md:px-[1.6vw] md:py-[0.8vw] text-[clamp(11px,1.2vw,16px)] transition-colors duration-300 hover:bg-ink hover:text-paper">MORE ABOUT ME →</a>
-        </div>
-
-        <!-- full-width canvas -->
-        <div class="relative flex-1 min-h-0">
-
-          <!-- morphing visual: the same blocks travel through every step -->
-          <div id="morph" aria-hidden="true" class="canvas absolute inset-0 rounded-[1vw] border border-line overflow-hidden">
-            <!-- canvas chrome: file / current frame · collaborators · zoom -->
-            <div class="absolute left-0 right-0 top-0 z-30 flex justify-between items-center gap-3 px-3 py-2 border-b border-line bg-white/85 backdrop-blur">
-              <span class="flex items-center gap-2 min-w-0 text-[12px]">
-                <i class="grid place-items-center w-5 h-5 shrink-0 rounded-[5px] bg-ink text-paper text-[10px] font-black not-italic">IW</i>
-                <span class="hidden sm:inline text-mute whitespace-nowrap">InnerWhispers — Website</span>
-                <span class="hidden sm:inline text-[#c4c4c4]">/</span>
-                <span id="frameLbl" class="label text-ink truncate"></span>
-              </span>
-              <span class="flex items-center gap-3 shrink-0">
-                <span class="flex -space-x-1.5">
-                  <i class="w-6 h-6 rounded-full grid place-items-center bg-sel text-white text-[10px] not-italic font-medium ring-2 ring-white">G</i>
-                </span>
-                <span class="hidden sm:inline font-mono text-[11px] text-mute">100%</span>
-              </span>
-            </div>
-
-            <!-- step 02: FigJam sections (common region) + arrows to the problem statement -->
-            <div class="sect absolute z-0 rounded-[14px] border border-[#d9d9d9] bg-white/70"><span class="absolute left-3 -top-[11px] rounded-[6px] bg-ink text-paper px-2 py-[3px] font-mono text-[10px] uppercase tracking-[.04em]">Trust · 5</span></div>
-            <div class="sect absolute z-0 rounded-[14px] border border-[#d9d9d9] bg-white/70"><span class="absolute left-3 -top-[11px] rounded-[6px] bg-ink text-paper px-2 py-[3px] font-mono text-[10px] uppercase tracking-[.04em]">Clarity · 5</span></div>
-            <div class="sect absolute z-0 rounded-[14px] border border-[#d9d9d9] bg-white/70"><span class="absolute left-3 -top-[11px] rounded-[6px] bg-ink text-paper px-2 py-[3px] font-mono text-[10px] uppercase tracking-[.04em]">Access · 5</span></div>
-            <svg id="links" class="absolute inset-0 w-full h-full pointer-events-none z-[1]">
-              <defs><marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#111" /></marker></defs>
-              <line marker-end="url(#arrowHead)" /><line marker-end="url(#arrowHead)" /><line marker-end="url(#arrowHead)" />
-            </svg>
-
-            <!-- step 03: frame name, layout grid, selected CTA, spec annotations -->
-            <span id="frameName" class="absolute z-10 font-mono text-[11px] text-sel whitespace-nowrap">Mobile — Home / v3</span>
-            <div id="lgrid" class="absolute z-0 pointer-events-none grid"><i></i><i></i><i></i><i></i></div>
-            <div id="selbox" class="absolute z-20 pointer-events-none border-[1.5px] border-sel">
-              <i class="absolute -left-[4px] -top-[4px] w-[7px] h-[7px] bg-white border border-sel"></i><i class="absolute -right-[4px] -top-[4px] w-[7px] h-[7px] bg-white border border-sel"></i>
-              <i class="absolute -left-[4px] -bottom-[4px] w-[7px] h-[7px] bg-white border border-sel"></i><i class="absolute -right-[4px] -bottom-[4px] w-[7px] h-[7px] bg-white border border-sel"></i>
-              <span id="selDim" class="absolute left-1/2 -translate-x-1/2 -bottom-[24px] px-1.5 py-[1px] rounded-[3px] bg-sel text-white font-mono text-[10px] whitespace-nowrap"></span>
-            </div>
-            <span class="tag label absolute z-10 flex items-center gap-2 text-ink whitespace-nowrap"><i class="block w-6 h-px bg-ink"></i>HERO · PLAIN-WORDS PROMISE</span>
-            <span class="tag label absolute z-10 flex items-center gap-2 text-ink whitespace-nowrap"><i class="block w-6 h-px bg-ink"></i>CARE AREAS · 2-UP</span>
-            <span class="tag label absolute z-10 flex items-center gap-2 text-ink whitespace-nowrap"><i class="block w-6 h-px bg-ink"></i>BOOK A SESSION · ALWAYS IN REACH</span>
-
-            <!-- step 04: result card -->
-            <div id="metric" class="absolute z-20 w-[196px] p-3 rounded-[12px] bg-white shadow-[0_1px_2px_rgba(0,0,0,.06),0_24px_48px_-18px_rgba(0,0,0,.3)]">
-              <p class="label flex items-center gap-1.5"><i class="w-1.5 h-1.5 rounded-full bg-[#0fa958]"></i>LIVE</p>
-              <p class="mt-1 font-black text-[20px] leading-none tracking-[-0.03em]">innerwhispers.in</p>
-              <p class="mt-2.5 flex gap-1 text-[11px]"><span class="px-1.5 py-[1px] rounded-full border border-line">EN</span><span class="px-1.5 py-[1px] rounded-full border border-line">తెలుగు</span><span class="px-1.5 py-[1px] rounded-full border border-line">हिन्दी</span></p>
-              <p class="mt-2 text-[11px] text-mute leading-snug">Book, WhatsApp or call from every page.</p>
-            </div>
-
-            <!-- collaborator cursor -->
-            <div id="mcur" class="absolute z-40 left-0 top-0 pointer-events-none">
-              <svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 1 L16 8 L9.5 9.8 L6.5 16.5 Z" fill="#2f6bff" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" /></svg>
-              <span class="absolute left-[14px] top-[14px] px-2 py-[2px] rounded-[5px] rounded-tl-none bg-sel text-white text-[11px] whitespace-nowrap">Gopi</span>
-            </div>
-            <div id="phone" class="absolute"></div>
-          </div>
-        </div>
-
-        <ol id="steps" class="relative grid grid-cols-4 gap-[2vw] pt-[1.2vw] text-[clamp(12px,1.05vw,15px)]">
-          <span class="absolute left-0 top-0 h-px w-full bg-line"></span>
-          <span id="stepBar" class="absolute left-0 top-0 h-px w-full bg-ink origin-left scale-x-0"></span>
-          <li><button type="button" class="step text-left transition-opacity duration-500"><span class="label">01</span> <span class="font-black">Listen</span><span class="hidden sm:block text-mute">Users, data, stakeholders.</span></button></li>
-          <li><button type="button" class="step text-left transition-opacity duration-500"><span class="label">02</span> <span class="font-black">Define</span><span class="hidden sm:block text-mute">One problem worth solving.</span></button></li>
-          <li><button type="button" class="step text-left transition-opacity duration-500"><span class="label">03</span> <span class="font-black">Design</span><span class="hidden sm:block text-mute">Flows first, then pixels.</span></button></li>
-          <li><button type="button" class="step text-left transition-opacity duration-500"><span class="label">04</span> <span class="font-black">Ship</span><span class="hidden sm:block text-mute">Test, refine, launch.</span></button></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 02 Selected work (teaser) -->
-    <section id="works" data-ch="02|THE WORK" class="px-4 md:px-[2.5vw] py-16 md:py-[8vw] border-t border-line">
+    <!-- 01 Selected work (teaser) -->
+    <section id="works" data-ch="01|THE WORK" class="px-4 md:px-[2.5vw] py-16 md:py-[8vw] border-t border-line">
       <div class="flex flex-wrap justify-between items-end gap-6">
         <div>
-          <p class="label">02 — SELECTED WORK</p>
+          <p class="label">01 — SELECTED WORK</p>
           <h2 class="mt-[1.5vw] font-black tracking-[-0.045em] leading-[.9] text-[clamp(44px,7vw,120px)]">Selected work<sup class="font-mono font-normal text-[clamp(12px,1.1vw,16px)] tracking-normal align-top ml-2 text-mute hidden sm:inline">(09)</sup></h2>
         </div>
         <a href="works.html" class="mag ticks px-4 py-2 md:px-[1.6vw] md:py-[0.8vw] text-[clamp(11px,1.2vw,16px)] transition-colors duration-300 hover:bg-ink hover:text-paper">ALL WORKS →</a>
@@ -443,6 +331,84 @@
       </div>
     </section>
 
+    <!-- 02 How I work -->
+    <section id="story" data-ch="02|HOW I WORK" class="relative h-[420vh] border-t border-line">
+      <div class="sticky top-0 h-svh flex flex-col gap-[1.2vw] px-4 md:px-[2.5vw] pt-6 md:pt-[2.5vw] pb-[1.6vw]">
+        <div class="flex justify-between items-start">
+          <p class="label">02 — HOW NOISE BECOMES A PRODUCT</p>
+          <a href="about.html" class="mag ticks px-4 py-2 md:px-[1.6vw] md:py-[0.8vw] text-[clamp(11px,1.2vw,16px)] transition-colors duration-300 hover:bg-ink hover:text-paper">MORE ABOUT ME →</a>
+        </div>
+
+        <!-- full-width canvas -->
+        <div class="relative flex-1 min-h-0">
+
+          <!-- morphing visual: the same blocks travel through every step -->
+          <div id="morph" aria-hidden="true" class="canvas absolute inset-0 rounded-[1vw] border border-line overflow-hidden">
+            <!-- canvas chrome: file / current frame · collaborators · zoom -->
+            <div class="absolute left-0 right-0 top-0 z-30 flex justify-between items-center gap-3 px-3 py-2 border-b border-line bg-white/85 backdrop-blur">
+              <span class="flex items-center gap-2 min-w-0 text-[12px]">
+                <i class="grid place-items-center w-5 h-5 shrink-0 rounded-[5px] bg-ink text-paper text-[10px] font-black not-italic">IW</i>
+                <span class="hidden sm:inline text-mute whitespace-nowrap">InnerWhispers — Website</span>
+                <span class="hidden sm:inline text-[#c4c4c4]">/</span>
+                <span id="frameLbl" class="label text-ink truncate"></span>
+              </span>
+              <span class="flex items-center gap-3 shrink-0">
+                <span class="flex -space-x-1.5">
+                  <i class="w-6 h-6 rounded-full grid place-items-center bg-sel text-white text-[10px] not-italic font-medium ring-2 ring-white">G</i>
+                </span>
+                <span class="hidden sm:inline font-mono text-[11px] text-mute">100%</span>
+              </span>
+            </div>
+
+            <!-- step 02: FigJam sections (common region) + arrows to the problem statement -->
+            <div class="sect absolute z-0 rounded-[14px] border border-[#d9d9d9] bg-white/70"><span class="absolute left-3 -top-[11px] rounded-[6px] bg-ink text-paper px-2 py-[3px] font-mono text-[10px] uppercase tracking-[.04em]">Trust · 5</span></div>
+            <div class="sect absolute z-0 rounded-[14px] border border-[#d9d9d9] bg-white/70"><span class="absolute left-3 -top-[11px] rounded-[6px] bg-ink text-paper px-2 py-[3px] font-mono text-[10px] uppercase tracking-[.04em]">Clarity · 5</span></div>
+            <div class="sect absolute z-0 rounded-[14px] border border-[#d9d9d9] bg-white/70"><span class="absolute left-3 -top-[11px] rounded-[6px] bg-ink text-paper px-2 py-[3px] font-mono text-[10px] uppercase tracking-[.04em]">Access · 5</span></div>
+            <svg id="links" class="absolute inset-0 w-full h-full pointer-events-none z-[1]">
+              <defs><marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#111" /></marker></defs>
+              <line marker-end="url(#arrowHead)" /><line marker-end="url(#arrowHead)" /><line marker-end="url(#arrowHead)" />
+            </svg>
+
+            <!-- step 03: frame name, layout grid, selected CTA, spec annotations -->
+            <span id="frameName" class="absolute z-10 font-mono text-[11px] text-sel whitespace-nowrap">Mobile — Home / v3</span>
+            <div id="lgrid" class="absolute z-0 pointer-events-none grid"><i></i><i></i><i></i><i></i></div>
+            <div id="selbox" class="absolute z-20 pointer-events-none border-[1.5px] border-sel">
+              <i class="absolute -left-[4px] -top-[4px] w-[7px] h-[7px] bg-white border border-sel"></i><i class="absolute -right-[4px] -top-[4px] w-[7px] h-[7px] bg-white border border-sel"></i>
+              <i class="absolute -left-[4px] -bottom-[4px] w-[7px] h-[7px] bg-white border border-sel"></i><i class="absolute -right-[4px] -bottom-[4px] w-[7px] h-[7px] bg-white border border-sel"></i>
+              <span id="selDim" class="absolute left-1/2 -translate-x-1/2 -bottom-[24px] px-1.5 py-[1px] rounded-[3px] bg-sel text-white font-mono text-[10px] whitespace-nowrap"></span>
+            </div>
+            <span class="tag label absolute z-10 flex items-center gap-2 text-ink whitespace-nowrap"><i class="block w-6 h-px bg-ink"></i>HERO · PLAIN-WORDS PROMISE</span>
+            <span class="tag label absolute z-10 flex items-center gap-2 text-ink whitespace-nowrap"><i class="block w-6 h-px bg-ink"></i>CARE AREAS · 2-UP</span>
+            <span class="tag label absolute z-10 flex items-center gap-2 text-ink whitespace-nowrap"><i class="block w-6 h-px bg-ink"></i>BOOK A SESSION · ALWAYS IN REACH</span>
+
+            <!-- step 04: result card -->
+            <div id="metric" class="absolute z-20 w-[196px] p-3 rounded-[12px] bg-white shadow-[0_1px_2px_rgba(0,0,0,.06),0_24px_48px_-18px_rgba(0,0,0,.3)]">
+              <p class="label flex items-center gap-1.5"><i class="w-1.5 h-1.5 rounded-full bg-[#0fa958]"></i>LIVE</p>
+              <p class="mt-1 font-black text-[20px] leading-none tracking-[-0.03em]">innerwhispers.in</p>
+              <p class="mt-2.5 flex gap-1 text-[11px]"><span class="px-1.5 py-[1px] rounded-full border border-line">EN</span><span class="px-1.5 py-[1px] rounded-full border border-line">తెలుగు</span><span class="px-1.5 py-[1px] rounded-full border border-line">हिन्दी</span></p>
+              <p class="mt-2 text-[11px] text-mute leading-snug">Book, WhatsApp or call from every page.</p>
+            </div>
+
+            <!-- collaborator cursor -->
+            <div id="mcur" class="absolute z-40 left-0 top-0 pointer-events-none">
+              <svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 1 L16 8 L9.5 9.8 L6.5 16.5 Z" fill="#2f6bff" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" /></svg>
+              <span class="absolute left-[14px] top-[14px] px-2 py-[2px] rounded-[5px] rounded-tl-none bg-sel text-white text-[11px] whitespace-nowrap">Gopi</span>
+            </div>
+            <div id="phone" class="absolute"></div>
+          </div>
+        </div>
+
+        <ol id="steps" class="relative grid grid-cols-4 gap-[2vw] pt-[1.2vw] text-[clamp(12px,1.05vw,15px)]">
+          <span class="absolute left-0 top-0 h-px w-full bg-line"></span>
+          <span id="stepBar" class="absolute left-0 top-0 h-px w-full bg-ink origin-left scale-x-0"></span>
+          <li><button type="button" class="step text-left transition-opacity duration-500"><span class="label">01</span> <span class="font-black">Listen</span><span class="hidden sm:block text-mute">Users, data, stakeholders.</span></button></li>
+          <li><button type="button" class="step text-left transition-opacity duration-500"><span class="label">02</span> <span class="font-black">Define</span><span class="hidden sm:block text-mute">One problem worth solving.</span></button></li>
+          <li><button type="button" class="step text-left transition-opacity duration-500"><span class="label">03</span> <span class="font-black">Design</span><span class="hidden sm:block text-mute">Flows first, then pixels.</span></button></li>
+          <li><button type="button" class="step text-left transition-opacity duration-500"><span class="label">04</span> <span class="font-black">Ship</span><span class="hidden sm:block text-mute">Test, refine, launch.</span></button></li>
+        </ol>
+      </div>
+    </section>
+
     <!-- 03 Book a call: video card + calendar (logic in assets/js/components/booking.js) -->
     <section id="book" data-ch="03|BOOK A CALL" class="reveal border-t border-line px-4 md:px-[2.5vw] py-16 md:py-[7vw]">
       <div class="flex flex-wrap justify-between items-end gap-4">
@@ -569,6 +535,6 @@
 
   <script src="assets/js/site.js?v=ld1"></script>
   <script src="assets/js/components/booking.js?v=vd1"></script>
-  <script src="assets/js/pages/home.js?v=mg1"></script>
+  <script src="assets/js/pages/home.js?v=ng1"></script>
 </body>
 </html>

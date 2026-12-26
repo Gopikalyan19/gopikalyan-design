@@ -187,63 +187,7 @@ steps.forEach((b, i) => b.addEventListener('click', () => {
 new ResizeObserver(() => stepNow >= 0 && setStep(stepNow, true)).observe(morph);
 paintStory(reduce ? .99 : 0);
 
-const stage = $('#stage'), cws = $$('.cw'), intro = $('#intro'), hero = $('#home'), gallery = $('#gallery');
-// ---------- Reel: cards sit on a real 3D cylinder (concave, viewed from inside) ----------
-// Even arc spacing = even visual spacing; edge cards come closer, so they look bigger, like the original design.
-const persp = $('#persp'), reelNum = $('#reelNum'), reelTitle = $('#reelTitle'), reelMeta = $('#reelMeta');
-const REEL = [['Rift', 'DEV TOOLS · WEB APP'], ['InnerWhispers', 'MENTAL HEALTH · WEB'], ['Tend', 'MENTAL HEALTH · WEB APP'], ['Fern.ai', 'AI · PRODUCT'], ['Feeds the Good', 'BRAND · E-COMMERCE'], ['Margin', 'WRITING · WEB APP'], ['Indus Defence Tutor', 'AI · PRODUCT DESIGN'], ['TechM Internship Portal', 'ENTERPRISE · WEB'], ['Kulfi Club', 'E-COMMERCE · WEB']];
-let gOff = 0, gVel = 0, gTarget = null, dragging = false, dragX = 0, moved = 0, hovering = false, activeNow = -1, sp = 300;
-stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
-stage.addEventListener('pointerleave', () => hovering = false);
-stage.addEventListener('pointerdown', e => {
-  if (e.button) return;
-  dragging = true; dragX = e.clientX; moved = 0; gVel = 0; gTarget = null; stage.style.cursor = 'grabbing';
-});
-addEventListener('pointermove', e => {
-  if (!dragging) return;
-  const dx = e.clientX - dragX; dragX = e.clientX; moved += Math.abs(dx); gOff += dx; gVel = dx;
-});
-const endDrag = () => { dragging = false; stage.style.cursor = ''; };
-addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
-stage.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);  // a drag is not a click
-// trackpad: horizontal swipes move the reel (vertical still scrolls the page)
-stage.addEventListener('wheel', e => {
-  if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-  e.preventDefault(); e.stopPropagation(); gTarget = null; gOff -= e.deltaX;
-}, { passive: false });
-// keyboard: tabbing onto a card glides it to the centre
-cws.forEach(c => c.addEventListener('focusin', () => { gTarget = gOff - cardX(c); }));
-
-function geo() {
-  const W = innerWidth, cw = clamp(W / 5.2, 150, 420), ch = cw * 1.25;
-  return { W, cw, ch, P: W * .7, R: Math.max(W * .8, 520) };
-}
-function cardX(c) {                       // current arc position of a card, centred on 0
-  const total = cws.length * sp, i = cws.indexOf(c);
-  return ((i * sp + gOff) % total + total) % total - total / 2;
-}
-function renderReel() {
-  const { cw, ch, P, R } = geo();
-  sp = cw * 1.07;
-  persp.style.perspective = P + 'px';
-  stage.style.height = ch * 1.45 + 'px';
-  let best = 0, bestD = 1e9;
-  cws.forEach((c, i) => {
-    const s = cardX(c), phi = -s / R;                         // angle on the cylinder
-    const vis = Math.abs(phi) < .85;                          // hide the back of the ring (never reaches the camera)
-    c.style.width = cw + 'px'; c.style.height = ch + 'px';
-    c.style.visibility = vis ? 'visible' : 'hidden';
-    c.style.transform = `translate(-50%, -50%) translateZ(${R}px) rotateY(${phi}rad) translateZ(${-R}px)`;
-    if (Math.abs(s) < bestD) { bestD = Math.abs(s); best = i % REEL.length; }
-  });
-  if (best !== activeNow) {
-    activeNow = best;
-    reelNum.textContent = String(best + 1).padStart(2, '0');
-    reelTitle.textContent = REEL[best][0]; reelMeta.textContent = REEL[best][1];
-  }
-}
-renderReel();                                   // lay the reel out now, not only once scrolled into view
-if (reduce) addEventListener('resize', renderReel);
+const intro = $('#intro'), hero = $('#home');
 const drifts = $$('.drift');
 // collage: 3D tilt + light sheen that follows the cursor
 if (fine && !reduce) $$('.tilt').forEach(t => {
@@ -257,7 +201,6 @@ if (fine && !reduce) $$('.tilt').forEach(t => {
 });
 const bignums = $$('.bignum');
 
-let tx = 0, ty = 0;
 const scrapPieces = $$('#scrap .pz').map(el => ({ el, d: +el.dataset.depth }));
 let sx = 0, sy = 0;
 ticks.push(y => {
@@ -269,16 +212,6 @@ ticks.push(y => {
   const p = clamp(y / hero.offsetHeight);
   nameEl.style.transform = `translateY(${-p * 12}%)`; nameEl.style.opacity = 1 - p * .9;
   intro.style.transform = `translateY(${-p * 20}vh)`; intro.style.opacity = 1 - p * 1.6;
-
-  // reel: drift, page-scroll push, drag fling, glide-to-card, pause on mouse hover
-  const gr = gallery.getBoundingClientRect();
-  if (gr.bottom > 0 && gr.top < innerHeight) {
-    if (gTarget !== null) { gOff += (gTarget - gOff) * .1; if (Math.abs(gTarget - gOff) < .5) gTarget = null; }
-    else if (!dragging) { gVel *= .94; gOff += gVel + (hovering ? 0 : -.5) - vel * .8; }
-    tx += ((mx / innerWidth - .5) - tx) * .06; ty += ((my / innerHeight - .5) - ty) * .06;
-    stage.style.transform = `rotateX(${ty * -4}deg) rotateY(${tx * 4}deg)`;
-    renderReel();
-  }
 
   // collage: each piece drifts at its own speed (desktop only, stacked layout on mobile stays still)
   if (innerWidth >= 768) drifts.forEach(d => {
