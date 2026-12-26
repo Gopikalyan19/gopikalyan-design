@@ -127,3 +127,57 @@ h2:hover > #shiroIcon { animation: wiggle .8s ease-in-out; }
 .phr.lit { color: #2f6bff; text-decoration-color: #2f6bff; text-decoration-thickness: 2px; }
 .crop-bubble { transition: opacity .3s ease; }
 #portraitWrap.cropped .crop-bubble { opacity: 0; pointer-events: none; }
+
+/* hobbies & interests: pinned cards, each doodle has its own hover */
+.hb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (min-width: 768px) { .hb-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6vw; } }
+.hb-card { display: flex; flex-direction: column; background: #fff; border: 1px solid #e4e4e4; border-radius: 14px; padding: clamp(10px, 1vw, 16px);
+  transform: rotate(var(--r, 0deg)); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 18px 36px -30px rgba(0,0,0,.35);
+  transition: transform .7s var(--ease), box-shadow .7s var(--ease), border-color .4s ease; }
+.hb-card:hover { transform: rotate(0deg) translateY(-6px); border-color: #111; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 40px 60px -36px rgba(0,0,0,.45); }
+.hb-top { display: flex; justify-content: space-between; gap: 8px; white-space: nowrap; padding: 2px 4px 10px; }
+.hb-pane { position: relative; aspect-ratio: 5 / 4; border-radius: 9px; display: grid; place-items: center;
+  background-color: var(--tint, #f2f2f2); background-image: radial-gradient(rgba(0,0,0,.09) 1px, transparent 1.2px); background-size: 14px 14px; }
+.hb-tape { position: absolute; top: -9px; left: 50%; width: 34%; height: 20px; translate: -50% 0; rotate: -3deg; z-index: 2;
+  background: rgba(236,230,214,.78); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.hb-art { display: block; width: 70%; max-width: 200px; height: auto; overflow: visible; transition: transform .7s var(--ease); }
+.hb-card:hover .hb-art { transform: scale(1.06); }
+.hb-art path:not(.nodraw) { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease) var(--d); }
+.hb-art path.nodraw { opacity: 0; transition: opacity 1s ease var(--d); }
+.reveal.in .hb-art path:not(.nodraw) { stroke-dashoffset: 0; }
+.reveal.in .hb-art path.nodraw { opacity: 1; }
+.hb-art g g, .hb-art .hb-steam { transform-box: view-box; }
+/* travel: the plane flies and the trail keeps moving */
+.hb-plane { transform-origin: 50px 40px; }
+.hb-travel:hover .hb-plane { animation: hbFly 1.4s ease-in-out infinite alternate; }
+.hb-travel:hover .hb-dash, .hb-craft:hover .hb-dash { animation: hbDash .8s linear infinite; }
+@keyframes hbFly { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(5px, -5px) rotate(-4deg); } }
+@keyframes hbDash { to { stroke-dashoffset: -14; } }
+/* photography: flash, sparkle, lens turns */
+.reveal.in .hb-art path.hb-spark { opacity: 0; transition: opacity .3s ease; }
+.hb-photo:hover .hb-spark { opacity: 1 !important; }
+.hb-lens { transform-origin: 50px 48px; transition: transform .9s var(--ease); }
+.hb-photo:hover .hb-lens { transform: rotate(140deg); }
+.hb-flash { position: absolute; inset: 0; z-index: 1; border-radius: inherit; background: #fff; opacity: 0; pointer-events: none; }
+.hb-photo:hover .hb-flash { animation: hbFlash .7s ease-out .15s; }
+@keyframes hbFlash { 0% { opacity: 0; } 15% { opacity: .9; } 100% { opacity: 0; } }
+/* cooking: steam rises, pot simmers */
+.hb-pot { transform-origin: 50px 72px; }
+.hb-cook:hover .hb-pot { animation: hbSimmer .35s ease-in-out infinite alternate; }
+.hb-cook:hover .hb-steam { animation: hbSteam 1.3s ease-in-out var(--s) infinite; }
+@keyframes hbSimmer { to { transform: rotate(1.5deg); } }
+@keyframes hbSteam { 0% { transform: translateY(0); opacity: 1; } 70% { opacity: .15; } 100% { transform: translateY(-9px); opacity: 0; } }
+/* craft: scissors snip along the line */
+.hb-bl1, .hb-bl2 { transform-origin: 56px 40px; }
+.hb-craft:hover .hb-bl1 { animation: hbSnip1 .45s ease-in-out infinite alternate; }
+.hb-craft:hover .hb-bl2 { animation: hbSnip2 .45s ease-in-out infinite alternate; }
+@keyframes hbSnip1 { to { transform: rotate(9deg); } }
+@keyframes hbSnip2 { to { transform: rotate(-9deg); } }
+.hb-name { margin-top: clamp(14px, 1.4vw, 22px); padding: 0 4px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; font-size: clamp(22px, 2.3vw, 38px); }
+.hb-line { margin-top: .55em; padding: 0 4px 4px; color: #4a4a4a; font-size: clamp(13px, 1.05vw, 16px); line-height: 1.45; min-height: 4.35em; }
+@media (max-width: 767px) { .hb-line { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .hb-art path { transition: none !important; }
+  .hb-card, .hb-card:hover { transform: none; }
+  .hb-card:hover * { animation: none !important; }
+}
