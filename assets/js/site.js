@@ -10,6 +10,7 @@ let vel = 0, mx = innerWidth / 2, my = innerHeight / 2;
 
 $$('img').forEach(img => img.addEventListener('error', () => img.remove()));
 
+let themeSet = null;                               // set(theme, save) from the theme block below, used by the first-visit chooser
 // ---------- Light / dark theme ----------
 // The <head> script already set data-theme before paint (saved choice, else the system setting).
 // This adds the toggle to the nav and keeps following the system until the visitor picks a theme.
@@ -35,6 +36,7 @@ $$('img').forEach(img => img.addEventListener('error', () => img.remove()));
     if (save) try { localStorage.setItem('theme', t); } catch (e) {}
     dispatchEvent(new CustomEvent('themechange', { detail: t }));
   };
+  themeSet = set;
   btn.addEventListener('click', () => set(get() === 'dark' ? 'light' : 'dark', true));
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
     let saved = null; try { saved = localStorage.getItem('theme'); } catch (err) {}
@@ -105,7 +107,48 @@ function scrollToHash() {
   const el = location.hash && document.querySelector(location.hash);
   if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY - jumpGap);
 }
-function start() { document.body.classList.add('go'); root.classList.remove('lock'); scrollToHash(); }
+// ---------- First visit: ask "light or dark?" once, after the intro ----------
+// Shown only when nothing is saved yet. Picking, Esc or clicking outside all save a choice, so it never asks again.
+function askThemeOnce() {
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) { return; }
+  if (/[?&]theme=ask\b/.test(location.search)) saved = null;           // preview: add ?theme=ask to any page URL
+  if (saved || !themeSet || $('.tp-wrap')) return;
+  const sys = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const w = document.createElement('div');
+  w.className = 'tp-wrap';
+  w.innerHTML = `<div class="tp-card" role="dialog" aria-modal="true" aria-labelledby="tpTitle" aria-describedby="tpText">
+    <div class="tp-top label"><span>(First visit)</span><button type="button" class="tp-x">Skip ×</button></div>
+    <h2 id="tpTitle" class="tp-title font-black">Light or dark?</h2>
+    <p id="tpText" class="tp-text">Pick how you’d like to see this portfolio. You can switch any time from the top bar.</p>
+    <div class="tp-opts">${['light', 'dark'].map(t => `<button type="button" class="tp-opt" data-t="${t}">
+      <span class="tp-prev tp-${t}" aria-hidden="true"><i class="tp-l2"></i><i class="tp-img"></i><i class="tp-bar"></i><i class="tp-l1"></i></span>
+      <span class="tp-name">${t === 'light' ? 'Light' : 'Dark'}${t === sys ? '<em>Your device</em>' : ''}</span></button>`).join('')}</div>
+  </div>`;
+  document.body.append(w);
+  const card = w.firstElementChild, back = document.activeElement;
+  const items = () => [...card.querySelectorAll('button')];
+  const close = t => {
+    themeSet(t, true);
+    w.classList.remove('on'); removeEventListener('keydown', onKey, true);
+    setTimeout(() => w.remove(), 600);
+    if (back && back.focus) back.focus({ preventScroll: true });
+  };
+  const onKey = e => {
+    if (e.key === 'Escape') { e.preventDefault(); close(root.dataset.theme === 'dark' ? 'dark' : 'light'); }
+    else if (e.key === 'Tab') {                       // keep focus inside the card
+      const b = items(), i = b.indexOf(document.activeElement);
+      e.preventDefault(); b[(i + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus();
+    }
+  };
+  addEventListener('keydown', onKey, true);
+  w.addEventListener('click', e => { if (e.target === w) close(root.dataset.theme === 'dark' ? 'dark' : 'light'); });
+  card.querySelector('.tp-x').addEventListener('click', () => close(root.dataset.theme === 'dark' ? 'dark' : 'light'));
+  card.querySelectorAll('.tp-opt').forEach(b => b.addEventListener('click', () => close(b.dataset.t)));
+  requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add('on')));
+  card.querySelector(`.tp-opt[data-t="${sys}"]`).focus({ preventScroll: true });
+}
+function start() { document.body.classList.add('go'); root.classList.remove('lock'); scrollToHash(); setTimeout(askThemeOnce, reduce ? 300 : 1500); }
 // The loader looks like a selected text layer in a design tool: a blue box with handles, a layer tag and a size readout.
 // First visit in a session: the name "Gopuluu" with a 0–100 counter. After that: the page's own name, quickly.
 const PAGE_NAMES = { home: 'Index', about: 'About', works: 'Works', logo: 'Logo design', privacy: 'Privacy', terms: 'Terms', 404: 'Lost' };
