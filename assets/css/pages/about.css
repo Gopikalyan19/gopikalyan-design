@@ -117,14 +117,17 @@ h2:hover > #shiroIcon { animation: wiggle .8s ease-in-out; }
 .reveal.in .doodle svg path:not(.nodraw) { stroke-dashoffset: 0; }
 .reveal.in .doodle svg path.nodraw { opacity: 1; }
 .doodle svg { transform-origin: 50% 80%; transition: transform .4s var(--ease); }
-.doodle.lit svg { animation: wiggle .5s ease-in-out infinite alternate; }
+.doodle svg { transition: transform .4s var(--ease); }
+.doodle.lit svg { transform: translateY(-3px); }
 @keyframes wiggle { from { transform: rotate(-4deg) translateY(-2px); } to { transform: rotate(4deg) translateY(-2px); } }
 .doodle.lit .dl { color: #2f6bff; }
 .doodle .skills { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .4s var(--ease), opacity .3s ease, margin .3s ease; }
 .doodle.lit .skills, .doodle.open .skills { max-height: 64px; opacity: 1; margin-top: 4px; }
-.phr { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; text-decoration-color: rgb(var(--c-soft));
-  cursor: default; transition: text-decoration-color .3s ease, color .3s ease; }
-.phr.lit { color: #2f6bff; text-decoration-color: #2f6bff; text-decoration-thickness: 2px; }
+.phr { cursor: default; text-decoration: none; background-image: linear-gradient(rgb(var(--c-soft)), rgb(var(--c-soft))); background-repeat: no-repeat;
+  background-position: 0 94%; background-size: 0% 1px; transition: background-size 1.2s var(--ease) var(--pd, 0s), color .3s ease; }
+.phr:nth-of-type(2) { --pd: .25s; } .phr:nth-of-type(3) { --pd: .5s; } .phr:nth-of-type(4) { --pd: .75s; }
+.reveal.in .phr { background-size: 100% 1px; }
+.phr.lit { color: #2f6bff; background-image: linear-gradient(#2f6bff, #2f6bff); background-size: 100% 2px; transition-delay: 0s; }
 .crop-bubble { transition: opacity .3s ease; }
 #portraitWrap.cropped .crop-bubble { opacity: 0; pointer-events: none; }
 
@@ -184,3 +187,46 @@ h2:hover > #shiroIcon { animation: wiggle .8s ease-in-out; }
   .hb-card, .hb-card:hover { transform: none; }
   .hb-card:hover * { animation: none !important; }
 }
+/* what I do: connectors + a small animation per doodle */
+.wd-links { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.wd-links path { fill: none; stroke: #2f6bff; stroke-width: 1.2; stroke-dasharray: 3 5; opacity: 0; animation: wdIn .45s ease forwards, wdMarch 1s linear infinite; }
+.wd-links circle { fill: rgb(var(--c-paper)); stroke: #2f6bff; stroke-width: 1.2; transform-box: fill-box; transform-origin: center; transform: scale(0); animation: wdDot .45s var(--ease) forwards; }
+@keyframes wdIn { to { opacity: .75; } }
+@keyframes wdMarch { to { stroke-dashoffset: -16; } }
+@keyframes wdDot { to { transform: scale(1); } }
+.doodle svg g path { transform-box: fill-box; transform-origin: center; }
+/* research: the lens scans */
+.doodle[data-k="research"].lit svg g { animation: wdScan 1.8s ease-in-out infinite; }
+@keyframes wdScan { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(3px, -2px); } 50% { transform: translate(0, -4px); } 75% { transform: translate(-3px, -2px); } }
+/* interviews: someone is typing */
+.doodle[data-k="interviews"].lit g path:nth-child(n+3) { animation: wdType .9s ease-in-out infinite; }
+.doodle[data-k="interviews"].lit g path:nth-child(4) { animation-delay: .15s; }
+.doodle[data-k="interviews"].lit g path:nth-child(5) { animation-delay: .3s; }
+@keyframes wdType { 0%, 60%, 100% { transform: translateY(0); opacity: 1; } 30% { transform: translateY(-2.5px); opacity: .35; } }
+/* journeys: the route moves, the pin bounces */
+.doodle[data-k="journeys"].lit g path:nth-child(1) { animation: wdMarch .9s linear infinite; }
+.doodle[data-k="journeys"].lit g path:nth-child(2), .doodle[data-k="journeys"].lit g path:nth-child(3) { animation: wdHop .5s ease-in-out infinite alternate; }
+@keyframes wdHop { to { transform: translateY(-4px); } }
+/* interfaces: the screen scrolls */
+.doodle[data-k="interfaces"].lit g path:nth-child(n+3):nth-child(-n+5) { animation: wdScroll 1.4s var(--ease) infinite; }
+@keyframes wdScroll { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+/* systems: a block lifts, the plus turns */
+.doodle[data-k="systems"] g path:nth-child(5), .doodle[data-k="systems"] g path:nth-child(6) { transform-box: view-box; transform-origin: 80px 32px; transition: transform .6s var(--ease); }
+.doodle[data-k="systems"].lit g path:nth-child(5), .doodle[data-k="systems"].lit g path:nth-child(6) { transform: rotate(90deg); }
+.doodle[data-k="systems"] g path:nth-child(1), .doodle[data-k="systems"] g path:nth-child(4) { transition: transform .5s var(--ease); }
+.doodle[data-k="systems"].lit g path:nth-child(1), .doodle[data-k="systems"].lit g path:nth-child(4) { transform: translateY(-4px); }
+/* identity: the nib tilts, the spark twinkles */
+.doodle[data-k="identity"] g path:nth-child(-n+3) { transform-box: view-box; transform-origin: 48px 72px; transition: transform .6s var(--ease); }
+.doodle[data-k="identity"].lit g path:nth-child(-n+3) { transform: rotate(-7deg); }
+.doodle[data-k="identity"].lit g path:nth-child(4) { animation: wdSpark .8s ease-in-out infinite alternate; }
+@keyframes wdSpark { to { transform: rotate(45deg) scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .doodle.lit svg g, .doodle.lit g path, .wd-links path { animation: none !important; } .wd-links path { opacity: .75; } .wd-links circle { animation: none; transform: none; } }
+@media (min-width: 768px) { .doodle { position: relative; } .doodle .skills { position: absolute; top: 100%; left: 50%; translate: -50% 0; width: 17ch; } }
+/* phones: the skills line keeps its space (3 short lines), so lighting a doodle never pushes the rows below */
+@media (max-width: 767.98px) { .doodle .skills, .doodle.lit .skills, .doodle.open .skills { max-height: none; height: 4.5em; margin-top: 4px; } }
+@media (max-width: 379.98px) { .doodle .skills, .doodle.lit .skills, .doodle.open .skills { height: 6em; } }
+/* dark mode: the doodles draw in the page ink, not the fixed light-mode grey */
+html[data-theme="dark"] .doodle svg g[stroke] { stroke: rgb(var(--c-ink) / .88); }
+/* the sketchy filter goes on each stroke (not the group), so parts that move carry their texture with them instead of shimmering */
+.doodle svg g[filter], .hb-art g[filter] { filter: none; }
+.doodle svg g path, .hb-art g path { filter: url(#sketchy); }

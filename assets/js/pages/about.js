@@ -154,23 +154,113 @@ ticks.push(() => {
 });
 
 // ---------- What I do: doodles <-> underlined phrases light each other up ----------
-const doodles = $$('.doodle'), phrases = $$('.phr');
-function lightUp(keys) {
-  doodles.forEach(d => d.classList.toggle('lit', keys.includes(d.dataset.k)));
-  phrases.forEach(p => p.classList.toggle('lit', p.dataset.k.split(',').some(k => keys.includes(k))));
+// Hover a phrase and dashed connectors run to its doodles (like prototype links in a design tool).
+// The lines are re-placed every frame while lit, so they stay attached as the doodles move.
+const doodles = $$('.doodle'), phrases = $$('.phr'), wdSec = $('#whatido');
+const wdWrap = $('#whatido .reveal'), WD_NS = 'http://www.w3.org/2000/svg';
+const wdSvg = document.createElementNS(WD_NS, 'svg');
+wdSvg.setAttribute('class', 'wd-links'); wdSvg.setAttribute('aria-hidden', 'true');
+wdWrap.classList.add('relative', 'isolate'); wdWrap.prepend(wdSvg);
+const wide = () => innerWidth >= 768;
+const keysOf = p => p.dataset.k.split(',');
+let wdSig = '', wdLinks = [];
+
+// which phrase -> doodle pairs a state draws; the same pairs never redraw (no restarted animations)
+const pairsFor = (keys, from) => !keys.length || !wide() ? [] :
+  (from ? [from] : phrases.filter(p => keysOf(p).some(k => keys.includes(k))))
+    .flatMap(p => doodles.filter(d => keys.includes(d.dataset.k) && keysOf(p).includes(d.dataset.k)).map(d => [p, d]));
+let wdPairSig = '';
+function buildLinks(keys, from) {
+  const pairs = pairsFor(keys, from), sig = pairs.map(([p, d]) => phrases.indexOf(p) + d.dataset.k).join();
+  if (sig === wdPairSig) return;
+  wdPairSig = sig; wdSvg.replaceChildren(); wdLinks = [];
+  pairs.forEach(([p, d], n) => {
+    const path = document.createElementNS(WD_NS, 'path'), c1 = document.createElementNS(WD_NS, 'circle'), c2 = document.createElementNS(WD_NS, 'circle');
+    path.style.animationDelay = n * 70 + 'ms'; [c1, c2].forEach(c => { c.setAttribute('r', 3); c.style.animationDelay = n * 70 + 120 + 'ms'; });
+    wdSvg.append(path, c1, c2);
+    wdLinks.push({ p, icon: d.querySelector('svg'), path, c1, c2 });
+  });
+  placeLinks();
 }
+const wdStmt = $('#whatStatement'), wdRange = document.createRange();
+function placeLinks() {
+  if (!wdLinks.length) return;
+  const W = wdWrap.getBoundingClientRect();
+  wdRange.selectNodeContents(wdStmt);
+  const boxes = [...wdRange.getClientRects()].filter(r => r.width > 1);
+  wdLinks.forEach(({ p, icon, path, c1, c2 }) => {
+    const ic = icon.getBoundingClientRect(), left = ic.left + ic.width / 2 < W.left + W.width / 2, cy = ic.top + ic.height / 2;
+    const rects = [...p.getClientRects()].filter(r => r.width > 2);
+    if (!rects.length) return;
+    const edge = r => left ? -r.left : r.right;                       // the line fragment nearest the doodle's side
+    const pr = rects.reduce((a, r) => (edge(r) > edge(a) + 4 || (Math.abs(edge(r) - edge(a)) <= 4 && Math.abs(r.top - cy) < Math.abs(a.top - cy))) ? r : a);
+    // start past the end of that text line, so the connector never runs through other words
+    const mid = pr.top + pr.height / 2, row = boxes.filter(b => mid > b.top && mid < b.bottom);
+    const lx = left ? Math.min(pr.left, ...row.map(b => b.left)) : Math.max(pr.right, ...row.map(b => b.right));
+    const x1 = (left ? lx - 10 : lx + 10) - W.left, y1 = pr.top + pr.height * .62 - W.top;
+    const x2 = (left ? ic.right + 8 : ic.left - 8) - W.left, y2 = cy - W.top, mx = (x1 + x2) / 2;
+    path.setAttribute('d', `M${x1.toFixed(1)} ${y1.toFixed(1)} C${mx.toFixed(1)} ${y1.toFixed(1)} ${mx.toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+    c1.setAttribute('cx', x1.toFixed(1)); c1.setAttribute('cy', y1.toFixed(1));
+    c2.setAttribute('cx', x2.toFixed(1)); c2.setAttribute('cy', y2.toFixed(1));
+  });
+}
+function lightUp(keys, from) {
+  const sig = keys.join() + '|' + (from ? phrases.indexOf(from) : '');
+  if (sig === wdSig) return;                                          // same state: don't restart anything
+  wdSig = sig;
+  doodles.forEach(d => d.classList.toggle('lit', keys.includes(d.dataset.k)));
+  phrases.forEach(p => p.classList.toggle('lit', keysOf(p).some(k => keys.includes(k))));
+  buildLinks(keys, from);
+}
+// a short grace period on leave, so crossing a line break inside a phrase (or doodle -> phrase) doesn't flicker
+let wdOff = 0, wdTouched = false, wdTour = [];
+const enter = (keys, from) => { clearTimeout(wdOff); if (!wdTouched) { wdTouched = true; wdTour.forEach(clearTimeout); } lightUp(keys, from); };
+const leave = () => { clearTimeout(wdOff); wdOff = setTimeout(() => lightUp([]), 320); };
 doodles.forEach(d => {
-  d.addEventListener('pointerenter', () => lightUp([d.dataset.k]));
-  d.addEventListener('pointerleave', () => lightUp([]));
-  d.addEventListener('focus', () => lightUp([d.dataset.k]));
-  d.addEventListener('blur', () => lightUp([]));
+  d.addEventListener('pointerenter', () => enter([d.dataset.k]));
+  d.addEventListener('pointerleave', leave);
+  d.addEventListener('focus', () => enter([d.dataset.k]));
+  d.addEventListener('blur', leave);
   d.addEventListener('click', () => { const open = !d.classList.contains('open'); doodles.forEach(x => x.classList.remove('open')); d.classList.toggle('open', open); });
 });
 phrases.forEach(p => {
-  p.addEventListener('pointerenter', () => lightUp(p.dataset.k.split(',')));
-  p.addEventListener('pointerleave', () => lightUp([]));
+  p.addEventListener('pointerenter', () => enter(keysOf(p), p));
+  p.addEventListener('pointerleave', leave);
+});
+addEventListener('resize', () => { const s = wdSig; wdSig = ''; if (s && s[0] !== '|') { const [k, i] = s.split('|'); lightUp(k ? k.split(',') : [], i ? phrases[+i] : null); } });
+
+// doodles lean a few px toward the cursor, eased every frame (uses `translate`, so the layout offsets stay)
+const wdIcons = doodles.map(d => ({ s: d.querySelector('svg'), x: 0, y: 0, tx: 0, ty: 0 }));
+if (fine && !reduce) {
+  wdSec.addEventListener('pointermove', e => wdIcons.forEach(o => {
+    const r = o.s.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2 - o.x), dy = e.clientY - (r.top + r.height / 2 - o.y);
+    const k = Math.min(1, 240 / (Math.hypot(dx, dy) + 1)) * .04;
+    o.tx = clamp(dx * k, -5, 5); o.ty = clamp(dy * k, -5, 5);
+  }));
+  wdSec.addEventListener('pointerleave', () => wdIcons.forEach(o => { o.tx = 0; o.ty = 0; }));
+}
+ticks.push(() => {
+  const r = wdSec.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;
+  wdIcons.forEach(o => {
+    const nx = o.x + (o.tx - o.x) * .12, ny = o.y + (o.ty - o.y) * .12;
+    if (Math.abs(nx - o.x) + Math.abs(ny - o.y) > .01) { o.x = nx; o.y = ny; o.s.style.translate = `${nx.toFixed(2)}px ${ny.toFixed(2)}px`; }
+  });
+  placeLinks();
 });
 
+// one short tour the first time the section is on screen; any hover or focus stops it for good
+if (!reduce && 'IntersectionObserver' in window) {
+  const order = ['research', 'interviews', 'journeys', 'interfaces', 'systems', 'identity'];
+  const io = new IntersectionObserver(([en]) => {
+    if (!en.isIntersecting) return;
+    io.disconnect();
+    if (wdTouched) return;
+    wdTour = order.map((k, i) => setTimeout(() => lightUp([k]), 1400 + i * 1000));
+    wdTour.push(setTimeout(() => lightUp([]), 1400 + order.length * 1000));
+  }, { threshold: .6 });
+  io.observe(wdWrap);
+}
 // ---------- Proof of work: live GitHub contributions, isometric + interactive ----------
 const GITHUB_USER = 'Gopikalyan19'; // GitHub username
 const FIRST_YEAR = 2024;            // oldest year tab
