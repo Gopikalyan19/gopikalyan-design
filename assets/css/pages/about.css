@@ -161,8 +161,11 @@ h2:hover > #shiroIcon { animation: wiggle .8s ease-in-out; }
 .hb-flash { position: absolute; inset: 0; z-index: 1; border-radius: inherit; background: #fff; opacity: 0; pointer-events: none; }
 .hb-photo:hover .hb-flash { animation: hbFlash .7s ease-out .15s; }
 @keyframes hbFlash { 0% { opacity: 0; } 15% { opacity: .9; } 100% { opacity: 0; } }
-/* cooking: steam rises, pot simmers */
-.hb-pot { transform-origin: 50px 72px; }
+/* baking: cupcake wobbles, cherry bobs, sparkles rise */
+.hb-pot { transform-origin: 50px 73px; }
+.hb-cherry { transform-origin: 50px 31px; }
+.hb-cook:hover .hb-cherry { animation: hbBob .5s ease-in-out infinite alternate; }
+@keyframes hbBob { to { transform: translateY(-4px) rotate(-8deg); } }
 .hb-cook:hover .hb-pot { animation: hbSimmer .35s ease-in-out infinite alternate; }
 .hb-cook:hover .hb-steam { animation: hbSteam 1.3s ease-in-out var(--s) infinite; }
 @keyframes hbSimmer { to { transform: rotate(1.5deg); } }
