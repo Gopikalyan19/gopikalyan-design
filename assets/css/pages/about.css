@@ -1,4 +1,7 @@
 /* About page (about.html) */
+/* instructions: mouse wording on desktop, touch wording on phones and tablets */
+@media (hover: hover) { .on-touch { display: none; } }
+@media (hover: none) { .on-hover { display: none; } }
     /* "noise" in hollow outline vs. solid "clarity." — the contrast is carried by the type alone */
 .ghost { color: transparent; -webkit-text-stroke: .022em rgb(var(--c-ink)); }
 /* selection handles (design-tool look) */

@@ -367,7 +367,7 @@ function fitView() {                                                 // viewBox 
 }
 
 let cubes = [], days = [], st = null, isoSeen = false, growT0 = 0;
-let hoverI = -1, pinI = -1, focusSet = null, curYear = THIS_YEAR;
+let hoverI = -1, pinI = -1, focusSet = null, statOn = null, curYear = THIS_YEAR;
 const lit = i => i === hoverI || i === pinI || (focusSet && focusSet.has(i));
 function drawCube(c) {
   const on = lit(c.i), col = on ? HL : c.d.future ? FUT : COL[c.d.lv], h = c.h + (on ? 6 : 0);
@@ -388,7 +388,7 @@ function sortCubes() {                                               // painter'
 }
 
 function renderIso(newDays, max) {
-  days = newDays; hoverI = -1; pinI = -1; focusSet = null; closePin(true); isoTip.style.opacity = 0;
+  days = newDays; hoverI = -1; pinI = -1; focusSet = null; statOn = null; closePin(true); isoTip.style.opacity = 0;
   isoSvg.replaceChildren(); isoSvg.classList.remove('dim');
   GW = days[days.length - 1].w + 1;
   cubes = days.map((d, i) => {
@@ -440,18 +440,22 @@ isoSvg.addEventListener('click', e => { const g = e.target.closest('g'); if (g) 
 isoSvg.addEventListener('pointerover', e => { const g = e.target.closest('g'); if (g) hover(+g.dataset.i); });
 isoSvg.addEventListener('pointerleave', () => hover(-1));
 
-// hover a stat -> its days light up, everything else steps back
+// hover a stat (tap on touch screens) -> its days light up, everything else steps back
+function statFocus(el) {
+  if (!st) return;
+  const r = { busy: st.busiest && st.busiest.count ? { a: st.bi, b: st.bi } : null, long: st.longest.n ? st.longest : null,
+              cur: st.cur && st.cur.n ? st.cur : null }[el.dataset.hl];
+  focusSet = new Set();
+  if (el.dataset.hl === 'total') days.forEach((d, i) => d.count && focusSet.add(i));
+  else if (r) for (let i = r.a; i <= r.b; i++) focusSet.add(i);
+  statOn = el; isoSvg.classList.add('dim'); cubes.forEach(drawCube);
+}
+function statClear() { statOn = null; focusSet = null; isoSvg.classList.remove('dim'); cubes.forEach(drawCube); }
 $$('#iso .stat').forEach(el => {
-  el.addEventListener('pointerenter', () => {
-    if (!st) return;
-    const r = { busy: st.busiest && st.busiest.count ? { a: st.bi, b: st.bi } : null, long: st.longest.n ? st.longest : null,
-                cur: st.cur && st.cur.n ? st.cur : null }[el.dataset.hl];
-    focusSet = new Set();
-    if (el.dataset.hl === 'total') days.forEach((d, i) => d.count && focusSet.add(i));
-    else if (r) for (let i = r.a; i <= r.b; i++) focusSet.add(i);
-    isoSvg.classList.add('dim'); cubes.forEach(drawCube);
-  });
-  el.addEventListener('pointerleave', () => { focusSet = null; isoSvg.classList.remove('dim'); cubes.forEach(drawCube); });
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') statFocus(el); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') statClear(); });
+  // a tap toggles it and it stays lit (a finger "leaves" the moment it lifts)
+  el.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') statOn === el ? statClear() : statFocus(el); });
 });
 
 // click a day -> pinned card (arrow keys move it, Esc closes)
@@ -551,7 +555,7 @@ async function loadSongs() {
         return { ...base, title: j.title, cover: j.thumbnail_url };
       } catch (e) { return { ...base, title: 'Spotify track' }; }
     }));
-    $('#songHint').textContent = `${songs.length} TRACKS · CLICK A COVER TO PLAY`;
+    $('#songHint').textContent = `${songs.length} TRACKS · ${matchMedia('(hover: none)').matches ? 'TAP' : 'CLICK'} A COVER TO PLAY`;
   }
   build();
 }
