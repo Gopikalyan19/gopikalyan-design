@@ -12,7 +12,7 @@
 .frame .dim { position: absolute; left: 50%; bottom: -1.9em; transform: translateX(-50%); font: 500 10px/1 'JetBrains Mono', monospace; letter-spacing: .02em;
   color: #fff; background: #2f6bff; padding: 4px 6px; border-radius: 3px; white-space: nowrap; }
 .frame .empty { position: absolute; inset: 0; display: grid; place-items: center; font: 400 italic clamp(14px, 1.6vw, 22px)/1.2 'Instrument Serif', Georgia, serif;
-  letter-spacing: 0; color: #9a9a9a; text-align: center; padding: 0 .5em; }
+  letter-spacing: 0; color: rgb(var(--c-soft)); text-align: center; padding: 0 .5em; }
 /* the frame is a button: clicking fills it with a project's phone screen */
 button.frame { padding: 0; background: transparent; cursor: pointer; font: inherit; color: inherit; }
 button.frame:focus-visible { outline: 2px solid #2f6bff; outline-offset: 6px; }
@@ -26,25 +26,25 @@ button.frame:focus-visible { outline: 2px solid #2f6bff; outline-offset: 6px; }
 .frame .empty em { display: block; margin-top: .5em; font: 500 10px/1 'JetBrains Mono', monospace; font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: #2f6bff; }
 .nf-mid { position: relative; }
 .nf-open { position: absolute; left: 50%; bottom: -3.4em; transform: translateX(-50%); font: 500 11px/1 'JetBrains Mono', monospace; letter-spacing: .04em; text-transform: uppercase;
-  white-space: nowrap; color: #111; text-decoration: underline; text-underline-offset: 3px; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
+  white-space: nowrap; color: rgb(var(--c-ink)); text-decoration: underline; text-underline-offset: 3px; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
 .nf-mid.filled .nf-open { opacity: 1; visibility: visible; transition-delay: 0s; }
 .nf-open:hover, .nf-open:focus-visible { color: #2f6bff; outline: none; }
-.nf-get span { color: #111; }
-.nf-dym { margin-top: 18px; font: 500 12px/1.4 'JetBrains Mono', monospace; letter-spacing: .03em; text-transform: uppercase; color: #4a4a4a; }
+.nf-get span { color: rgb(var(--c-ink)); }
+.nf-dym { margin-top: 18px; font: 500 12px/1.4 'JetBrains Mono', monospace; letter-spacing: .03em; text-transform: uppercase; color: rgb(var(--c-mute)); }
 .nf-dym a { color: #2f6bff; text-decoration: underline; text-underline-offset: 3px; }
 /* buttons: corner ticks, like the rest of the site */
-.nf-btn { padding: 12px 18px; font-size: clamp(12px, 1vw, 15px); color: #111; transition: background-color .3s, color .3s; }
-.nf-btn:hover, .nf-btn:focus-visible { background-color: #111; color: #f4f4f4; outline: none; }
-.nf-solid { background-color: #111; color: #f4f4f4; }
-.nf-solid:hover, .nf-solid:focus-visible { background-color: transparent; color: #111; box-shadow: inset 0 0 0 1px #111; }
+.nf-btn { padding: 12px 18px; font-size: clamp(12px, 1vw, 15px); color: rgb(var(--c-ink)); transition: background-color .3s, color .3s; }
+.nf-btn:hover, .nf-btn:focus-visible { background-color: rgb(var(--c-ink)); color: rgb(var(--c-paper)); outline: none; }
+.nf-solid { background-color: rgb(var(--c-ink)); color: rgb(var(--c-paper)); }
+.nf-solid:hover, .nf-solid:focus-visible { background-color: transparent; color: rgb(var(--c-ink)); box-shadow: inset 0 0 0 1px rgb(var(--c-ink)); }
 .blink { animation: caret 1.1s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
 
 /* Suggested pages: ink sweeps up behind the row (same as the old contact rows) */
 .sug { isolation: isolate; }
-.sug::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #111; transform: scaleY(0); transform-origin: bottom; transition: transform .6s var(--ease); }
+.sug::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(var(--c-ink)); transform: scaleY(0); transform-origin: bottom; transition: transform .6s var(--ease); }
 .sug:hover::before, .sug:focus-visible::before { transform: scaleY(1); }
-.sug:hover, .sug:focus-visible { color: #f4f4f4; }
-.sug:hover .smeta, .sug:focus-visible .smeta { color: rgba(244,244,244,.6); }
+.sug:hover, .sug:focus-visible { color: rgb(var(--c-paper)); }
+.sug:hover .smeta, .sug:focus-visible .smeta { color: rgb(var(--c-paper)/.6); }
 .sug .sarr { transition: transform .6s var(--ease); }
 .sug:hover .sarr { transform: rotate(45deg); }

@@ -1,10 +1,10 @@
 /* Legal pages (privacy.html, terms.html) */
-.legal { font-size: clamp(15px, 1.15vw, 18px); line-height: 1.65; color: #2a2a2a; max-width: 68ch; }
+.legal { font-size: clamp(15px, 1.15vw, 18px); line-height: 1.65; color: rgb(var(--c-2a)); max-width: 68ch; }
 .legal p + p, .legal p + ul, .legal ul + p { margin-top: .9em; }
 .legal ul { display: grid; gap: .55em; }
 .legal li { position: relative; padding-left: 1.3em; }
-.legal li::before { content: ''; position: absolute; left: 0; top: .72em; width: .45em; height: .45em; border-radius: 50%; background: #111; }
-.legal strong { font-weight: 700; color: #111; }
-.legal code { font-family: "JetBrains Mono", monospace; font-size: .85em; background: #e9e9e9; padding: .1em .35em; border-radius: 4px; }
-#toc a.on { color: #111; padding-left: .5rem; }
+.legal li::before { content: ''; position: absolute; left: 0; top: .72em; width: .45em; height: .45em; border-radius: 50%; background: rgb(var(--c-ink)); }
+.legal strong { font-weight: 700; color: rgb(var(--c-ink)); }
+.legal code { font-family: "JetBrains Mono", monospace; font-size: .85em; background: rgb(var(--c-line)); padding: .1em .35em; border-radius: 4px; }
+#toc a.on { color: rgb(var(--c-ink)); padding-left: .5rem; }
 #toc a.on span:first-child { color: #2f6bff; }

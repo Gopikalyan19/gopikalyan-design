@@ -185,9 +185,17 @@ const THIS_YEAR = today.getFullYear();
 // palette: the page's accent blue as a 5-step scale (GitHub's levels); faces shaded for depth; focus = ink
 const LV = ['#e3e6ee', '#bccdff', '#7fa2ff', '#2f6bff', '#1638b8'];
 const shade = (hex, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
-const COL = LV.map(c => [c, shade(c, .86), shade(c, .72)]);
-const FUT = ['#eef0f4', '#e5e8ee', '#dde1e8'];                     // days that haven't happened yet
-const HL = ['#3a3a3a', '#1f1f1f', '#111111'];
+let COL, FUT, HL;
+// light and dark palettes: empty days and future days follow the page, the focus colour is always the opposite of the page
+function setPalette() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  const lv = dark ? ['#262a33', ...LV.slice(1)] : LV;
+  COL = lv.map(c => [c, shade(c, .86), shade(c, .72)]);
+  FUT = dark ? ['#1b1d22', '#17191d', '#141619'] : ['#eef0f4', '#e5e8ee', '#dde1e8'];   // days that haven't happened yet
+  HL = dark ? ['#f2f2f2', '#cfcfcf', '#b0b0b0'] : ['#3a3a3a', '#1f1f1f', '#111111'];
+}
+setPalette();
+addEventListener('themechange', () => { setPalette(); if (typeof cubes !== 'undefined') cubes.forEach(drawCube); });
 
 // one calendar year as a Sunday-aligned grid; counts + levels straight from GitHub
 function buildDays(year, json) {

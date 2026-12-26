@@ -10,6 +10,39 @@ let vel = 0, mx = innerWidth / 2, my = innerHeight / 2;
 
 $$('img').forEach(img => img.addEventListener('error', () => img.remove()));
 
+// ---------- Light / dark theme ----------
+// The <head> script already set data-theme before paint (saved choice, else the system setting).
+// This adds the toggle to the nav and keeps following the system until the visitor picks a theme.
+(() => {
+  const nav = $('#nav'); if (!nav) return;
+  const get = () => root.dataset.theme === 'dark' ? 'dark' : 'light';
+  const li = document.createElement('li');
+  li.className = 'th-li hu'; li.style.setProperty('--dl', '.56s');
+  li.innerHTML = '<button type="button" class="th-btn"><span class="th-dial" aria-hidden="true"></span><span class="th-word"></span></button>';
+  nav.append(li);
+  const btn = li.firstElementChild, word = btn.querySelector('.th-word');
+  const meta = document.querySelector('meta[name="theme-color"]') || document.head.appendChild(Object.assign(document.createElement('meta'), { name: 'theme-color' }));
+  const paint = () => {
+    const t = get();
+    word.textContent = t === 'dark' ? 'Light' : 'Dark';
+    btn.setAttribute('aria-label', `Switch to ${t === 'dark' ? 'light' : 'dark'} mode`);
+    btn.setAttribute('aria-pressed', String(t === 'dark'));
+    meta.content = t === 'dark' ? '#0e0e0e' : '#f4f4f4';
+  };
+  const set = (t, save) => {
+    if (!reduce) { root.classList.add('theme-anim'); clearTimeout(set.tm); set.tm = setTimeout(() => root.classList.remove('theme-anim'), 500); }
+    root.dataset.theme = t; paint();
+    if (save) try { localStorage.setItem('theme', t); } catch (e) {}
+    dispatchEvent(new CustomEvent('themechange', { detail: t }));
+  };
+  btn.addEventListener('click', () => set(get() === 'dark' ? 'light' : 'dark', true));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+    let saved = null; try { saved = localStorage.getItem('theme'); } catch (err) {}
+    if (!saved) set(e.matches ? 'dark' : 'light', false);
+  });
+  paint();
+})();
+
 // ---------- Analytics (Umami: free, cookie-free, privacy-friendly) ----------
 // 1. Create a free account at https://cloud.umami.is  2. "Add website"  3. paste its Website ID below.
 // Until an ID is set nothing is loaded and nothing is sent.

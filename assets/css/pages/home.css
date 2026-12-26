@@ -1,11 +1,11 @@
 /* Home page (index.html) */
 /* Home only: curved 3D gallery + how-I-work scene */
 .persp { perspective: 1100px; }
-#links line { stroke: #111; stroke-width: 1; stroke-dasharray: 4 4; }
-@keyframes ring { from { box-shadow: 0 0 0 0 rgba(17,17,17,.35); } to { box-shadow: 0 0 0 22px rgba(17,17,17,0); } }
+#links line { stroke: rgb(var(--c-ink)); stroke-width: 1; stroke-dasharray: 4 4; }
+@keyframes ring { from { box-shadow: 0 0 0 0 rgb(var(--c-ink)/.35); } to { box-shadow: 0 0 0 22px rgb(var(--c-ink)/0); } }
 .pulse { animation: ring 1.6s ease-out infinite; }
 /* selected work */
-.bignum { color: transparent; -webkit-text-stroke: 1.5px #c4c4c4; }
+.bignum { color: transparent; -webkit-text-stroke: 1.5px rgb(var(--c-soft)); }
 .citem.reveal { transition: opacity .6s ease, transform 1.2s var(--ease), filter .6s ease; }
 #collage:hover .citem:not(:hover) { opacity: .35; filter: grayscale(1); }
 .tilt-in { transition: transform .6s var(--ease), clip-path 1.6s var(--ease) .1s; transform-style: preserve-3d; }
@@ -13,7 +13,7 @@
 /* hero photos (minimal) */
 #scrap .pol { transform: rotate(var(--r)); box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 18px 36px -20px rgba(0,0,0,.35);
   transition: transform .5s var(--ease), box-shadow .4s ease; }
-#scrap .ph { background: #e9e9e9; }
+#scrap .ph { background: rgb(var(--c-line)); }
 #scrap { aspect-ratio: 4 / 5; width: min(80vw, 380px); }
 /* desktop/tablet: grow with the width, but never taller than the space above the big name */
 @media (min-width: 768px) {
@@ -34,21 +34,21 @@ body.go #scrap .scrap-in { opacity: 1; translate: 0 0; transition: opacity .8s e
 .card img { pointer-events: none; transition: transform 1s var(--ease); }
 .cw:hover img { transform: scale(1.08); }
 /* Hero greeting: "hello" in Korean, set in a pen-handwriting font */
-.ko-hi { font-family: 'Nanum Pen Script', cursive; font-size: 26px; line-height: .8; letter-spacing: 0; text-transform: none; color: #111; transform: rotate(-3deg) translateY(-1px); display: inline-block; }
+.ko-hi { font-family: 'Nanum Pen Script', cursive; font-size: 26px; line-height: .8; letter-spacing: 0; text-transform: none; color: rgb(var(--c-ink)); transform: rotate(-3deg) translateY(-1px); display: inline-block; }
 
 /* "Now" band between the hero and the reel: current role, links to the About timeline */
-.now-band { display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; align-items: center; padding: 22px 0; color: #111; }
+.now-band { display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; align-items: center; padding: 22px 0; color: rgb(var(--c-ink)); }
 .now-tag { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .now-role { font-size: clamp(18px, 1.75vw, 28px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
 .now-cell { display: flex; flex-direction: column; gap: 4px; font-size: clamp(14px, 1.1vw, 17px); }
 .now-cell:nth-of-type(3) { grid-column: 1; }
 .now-go { grid-column: 1 / -1; justify-self: start; white-space: nowrap; border-bottom: 1px solid transparent; transition: border-color .3s ease; }
 .now-arr { display: inline-block; transition: transform .5s var(--ease); }
-.now-band:hover .now-go { border-color: #111; }
+.now-band:hover .now-go { border-color: rgb(var(--c-ink)); }
 .now-band:hover .now-arr { transform: translateX(5px); }
 @media (min-width: 768px) {
   .now-band { grid-template-columns: 1.3fr 6.7fr 2fr 2fr auto; column-gap: 2vw; padding: 2vw 0; }
   .now-cell:nth-of-type(3) { grid-column: auto; }
-  .now-cell { padding-left: 1.2vw; border-left: 1px solid #e0e0e0; }
+  .now-cell { padding-left: 1.2vw; border-left: 1px solid rgb(var(--c-line)); }
   .now-go { grid-column: auto; justify-self: end; }
 }.now-role .text-mute { white-space: nowrap; }

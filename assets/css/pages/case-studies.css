@@ -7,4 +7,4 @@
 .cs-arr { transition: transform .6s var(--ease), background-color .3s, color .3s; }
 .cs:hover .cs-arr, .cs:focus-visible .cs-arr { transform: rotate(-45deg); background: #2f6bff; color: #fff; border-color: #2f6bff; }
 .cs:focus-visible { outline: 2px solid #2f6bff; outline-offset: 6px; border-radius: 12px; }
-.step-pill { border: 1px solid #d9d9d9; border-radius: 999px; padding: 4px 10px; }
+.step-pill { border: 1px solid rgb(var(--c-line)); border-radius: 999px; padding: 4px 10px; }
