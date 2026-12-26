@@ -985,23 +985,34 @@ let pxX = 0, pxY = 0, pkOn = false, pkVis = 0, pkRot = 0, pkRow = null;
 if (fine) $$('.xp').forEach(row => {
   row.addEventListener('pointerenter', () => {
     pkRow = row;
-    const img = row.dataset.img;
+    const img = row.dataset.img || row.dataset.logo;
+    xpPeek.classList.toggle('logo', !row.dataset.img && !!row.dataset.logo);   // a logo sits whole on a white card
     if (img) { xpImg.src = img; xpImg.style.display = ''; xpType.style.display = 'none'; }
     else { xpImg.style.display = 'none'; xpType.style.display = ''; $('#xpPeekMono').textContent = row.dataset.mono; $('#xpPeekOrg').textContent = row.dataset.org; }
     pkOn = true;
   });
   row.addEventListener('pointerleave', () => pkOn = false);
 });
+// The card parks in the empty space between the role list and the arrow, so it never covers any text.
+// It drifts a little with the cursor's height and shrinks to fit when that space is narrow.
+const xpRange = document.createRange();
+function xpSpot(row) {
+  const R = row.getBoundingClientRect();
+  let textR = 0;
+  row.querySelectorAll('.xp-roles p').forEach(p => { xpRange.selectNodeContents(p); textR = Math.max(textR, xpRange.getBoundingClientRect().right); });
+  const go = row.querySelector('.xp-go'), end = go ? go.getBoundingClientRect().left : R.right;
+  const gap = end - textR, s = clamp((gap - 28) / 210, .5, 1);
+  const half = 78 * s, cy = R.top + R.height / 2;                    // card half-height incl. tilt, kept inside the row
+  return { x: (textR + end) / 2, y: clamp(cy + (my - cy) * .35, R.top + half, Math.max(R.top + half, R.bottom - half)), s };
+}
+let pkS = 1;
 ticks.push(() => {
-  if (!fine) return;
-  // parked in the gutter between the two columns; only slides vertically with the cursor, so no text is covered
-  // sits just beside the cursor (flips to the left near the right edge) and stays on screen
-  const side = mx > innerWidth - 300 ? -1 : 1;
-  let tx = clamp(mx + side * 140, 120, innerWidth - 120), ty = clamp(my - 20, 80, innerHeight - 80);
-  if (!pkVis) { pxX = tx; pxY = ty; }
-  pxX += (tx - pxX) * .16; pxY += (ty - pxY) * .14;
+  if (!fine || (!pkOn && !pkVis) || !pkRow) return;
+  const { x: tx, y: ty, s } = xpSpot(pkRow);
+  if (!pkVis) { pxX = tx; pxY = ty; pkS = s; }
+  pxX += (tx - pxX) * .16; pxY += (ty - pxY) * .14; pkS += (s - pkS) * .2;
   pkVis += ((pkOn ? 1 : 0) - pkVis) * .18; if (pkVis < .002) pkVis = 0;
   pkRot += (((ty - pxY) * .05) - pkRot) * .1;
   xpPeek.style.opacity = pkVis.toFixed(3);
-  xpPeek.style.transform = `translate(${pxX - 105}px, ${pxY - 66}px) scale(${.85 + pkVis * .15}) rotate(${(-5 + pkRot).toFixed(2)}deg)`;
+  xpPeek.style.transform = `translate(${pxX - 105}px, ${pxY - 66}px) scale(${(pkS * (.85 + pkVis * .15)).toFixed(3)}) rotate(${(-5 + pkRot).toFixed(2)}deg)`;
 });

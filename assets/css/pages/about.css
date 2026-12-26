@@ -38,15 +38,15 @@
 #iso .stat { transition: opacity .3s ease; }
 #iso:has(.stat:hover) .stat:not(:hover) { opacity: .35; }
 /* experience: quiet editorial list */
-.xp { transition: background-color .4s ease, padding .5s var(--ease); border-radius: 0; }
 .xp-org { transition: transform .5s var(--ease); }
 .xp-go { transition: background-color .3s ease, color .3s ease, border-color .3s ease, transform .5s var(--ease); }
 @media (hover: hover) and (min-width: 768px) {
-  .xp:hover { background: rgba(255,255,255,.55); padding-left: 1vw; padding-right: 1vw; }
   .xp:hover .xp-go { background: rgb(var(--c-ink)); color: rgb(var(--c-paper)); border-color: rgb(var(--c-ink)); transform: rotate(-45deg); }
 }
 .xp-go:focus-visible { outline: 2px solid #2f6bff; outline-offset: 3px; }
 #xpPeek { opacity: 0; }
+#xpPeek.logo { background: #fff; border: 1px solid rgba(0,0,0,.06); }
+#xpPeek.logo #xpPeekImg { object-fit: contain; object-position: center; padding: 14% 12%; }
 .xp-roles { position: relative; }
 .xp-role:not(:last-child)::before { content: ''; position: absolute; left: 3.5px; top: 14px; bottom: 2px; width: 1px; background: rgb(var(--c-line)); }
 .xp-dot { position: absolute; left: 0; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: rgb(var(--c-paper)); border: 1.5px solid rgb(var(--c-soft)); }

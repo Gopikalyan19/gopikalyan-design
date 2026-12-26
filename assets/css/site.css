@@ -16,14 +16,13 @@ html[data-theme="dark"] img.bw, html[data-theme="dark"] .shot img { filter: brig
 html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
   transition: background-color .45s ease, color .45s ease, border-color .45s ease, fill .45s ease, stroke .45s ease !important; }
 /* toggle in the nav: a half-moon dial that turns */
-.th-li { display: flex; align-items: center; }
-.th-btn { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; color: rgb(var(--c-ink)); font: 500 11px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; }
+/* theme toggle: lives in the footer, under "Back to top" (the footer sits in the dark contact block in both themes) */
+.th-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; color: rgb(var(--c-paper)); }
 .th-dial { position: relative; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid currentColor; overflow: hidden; transition: transform .7s var(--ease); }
 .th-dial::after { content: ''; position: absolute; inset: 0 0 0 50%; background: currentColor; }
 html[data-theme="dark"] .th-dial { transform: rotate(180deg); }
 .th-btn:hover .th-word, .th-btn:focus-visible .th-word { text-decoration: underline; text-underline-offset: 4px; }
 .th-btn:focus-visible { outline: none; }
-@media (max-width: 639px) { .th-word { display: none; } }
 
 /* ---------- Type system ----------
    Display  : Cabinet Grotesk 800/900 — every heavy headline, numbers, the name
@@ -185,8 +184,8 @@ html[data-theme="dark"] .canvas { background-color: #141414; background-image: r
 @media (max-width: 639px) { .ft-time > small.ft-mono { display: block; margin: 8px 0 0; } }
 .ft-open { display: flex; align-items: center; gap: 8px; margin-top: 16px; color: rgb(var(--c-paper)/.75); }
 .ft-dot { width: 7px; height: 7px; border-radius: 50%; background: #2f6bff; }
-.ft-end { grid-column: 1 / -1; }
-@media (min-width: 768px) { .ft-end { grid-column: auto; justify-self: end; } }
+.ft-end { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+@media (min-width: 768px) { .ft-end { grid-column: auto; justify-self: end; align-items: flex-end; } }
 .ft-top { display: inline-block; padding: 9px 14px; color: rgb(var(--c-paper)); transition: background-color .3s, color .3s; }
 .ft-top:hover, .ft-top:focus-visible { background-color: rgb(var(--c-paper)); color: rgb(var(--c-ink)); outline: none; }
 

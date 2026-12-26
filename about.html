@@ -23,9 +23,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,800,900&f[]=satoshi@400,500,700&display=swap" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="assets/css/site.css?v=dk2" />
+  <link rel="stylesheet" href="assets/css/site.css?v=dk3" />
   <link rel="stylesheet" href="assets/css/tailwind.css?v=dk1" />
-  <link rel="stylesheet" href="assets/css/pages/about.css?v=wd6" />
+  <link rel="stylesheet" href="assets/css/pages/about.css?v=wd9" />
 </head>
 <body data-page="about" class="bg-paper text-ink font-sans antialiased overflow-x-hidden">
 
@@ -162,52 +162,14 @@
       </div>
     </section>
 
-    <!-- 02 Shiro: my little sidekick -->
-    <section id="shiro" data-ch="02|SHIRO" class="px-4 md:px-[2.5vw] py-16 md:py-[8vw] border-t border-line">
-      <div class="grid md:grid-cols-12 gap-8 md:gap-[3vw] items-end">
-        <div class="md:col-span-7">
-          <p class="label">02 — THE SIDEKICK</p>
-          <h2 class="mt-[1.5vw] font-black tracking-[-0.04em] leading-[.95] text-[clamp(36px,5vw,84px)]">Meet Shiro <img id="shiroIcon" src="assets/images/shiro/shiro-icon.webp" alt="" aria-hidden="true" width="193" height="240" class="inline-block" style="height:1.1em; width:auto; vertical-align:-0.18em; margin-left:.08em" /></h2>
-          <p class="mt-3 md:mt-[1vw] max-w-[40ch] text-[clamp(18px,1.7vw,26px)] leading-[1.35]">Tiny, fluffy, and fully in charge of my mood.</p>
-          <p class="mt-3 md:mt-[1vw] max-w-[46ch] text-mute text-[clamp(14px,1.2vw,18px)] leading-[1.55]">My company on late design nights, and the best reason to step away from the screen.</p>
-        </div>
-        <div class="md:col-span-4 md:col-start-9">
-          <p class="label">SPEC SHEET</p>
-          <dl class="mt-2 border-t border-ink text-[clamp(15px,1.2vw,18px)]">
-            <div class="flex items-baseline justify-between gap-4 py-2 border-b border-line"><dt class="font-mono text-[11px] uppercase text-mute">Role</dt><dd class="text-right">Chief mood officer</dd></div>
-            <div class="flex items-baseline justify-between gap-4 py-2 border-b border-line"><dt class="font-mono text-[11px] uppercase text-mute">Fuel</dt><dd class="text-right">Carrots, always</dd></div>
-            <div class="flex items-baseline justify-between gap-4 py-2 border-b border-line"><dt class="font-mono text-[11px] uppercase text-mute">Skills</dt><dd class="text-right">Napping, exploring</dd></div>
-            <div class="flex items-baseline justify-between gap-4 py-2 border-b border-line"><dt class="font-mono text-[11px] uppercase text-mute">Known for</dt><dd class="text-right">Stealing hearts</dd></div>
-          </dl>
-        </div>
-      </div>
-
-      <div class="reveal mt-10 md:mt-[4vw]">
-        <div class="flex justify-between gap-4 label"><span>(PHOTOS) — SHIRO &amp; ME</span><span class="sh-hint">DRAG THEM AROUND</span></div>
-        <!-- Scattered photo board. To add a photo, copy one <figure> line and change src, width, height and alt:
-             it takes the next free spot and gets the next number automatically. The first photo is the big one. -->
-        <div id="shScatter" class="sh-scatter mt-6 md:mt-[2vw] select-none" aria-label="Photos of Shiro">
-          <figure class="sh-ph" data-cursor="DRAG"><img src="assets/images/shiro/shiro-01.jpg" width="740" height="987" alt="Gopi in profile, nose to nose with Shiro, who is perched on his hand" /><figcaption><time datetime="2026-12-17">17 Dec 2026</time></figcaption></figure>
-          <figure class="sh-ph" data-cursor="DRAG"><img src="assets/images/shiro/shiro-02.webp" width="900" height="900" alt="Shiro sitting on a blanket, looking at the camera" /><figcaption><time datetime="2026-09-02">02 Sep 2026</time></figcaption></figure>
-          <figure class="sh-ph" data-cursor="DRAG"><img src="assets/images/shiro/shiro-03.webp" width="1000" height="562" alt="Shiro standing on a stone floor" /><figcaption><time datetime="2026-10-20">20 Oct 2026</time></figcaption></figure>
-          <figure class="sh-ph" data-cursor="DRAG"><img src="assets/images/shiro/shiro-04.jpg" width="809" height="1280" alt="Shiro standing on a desk in front of an office cubicle wall, mouth open mid-squeak" /><figcaption><time datetime="2026-10-01">01 Oct 2026</time></figcaption></figure>
-          <figure class="sh-ph" data-cursor="DRAG"><img src="assets/images/shiro/shiro-05.jpg" width="1280" height="720" alt="Shiro peeking out between two knees, looking straight at the camera" /><figcaption><time datetime="2026-10-28">28 Oct 2026</time></figcaption></figure>
-          <figure class="sh-ph" data-cursor="DRAG"><img src="assets/images/shiro/shiro-06.jpg" width="960" height="1280" alt="Gopi looking into the camera with Shiro held up against his cheek" /><figcaption><time datetime="2026-12-17">17 Dec 2026</time></figcaption></figure>
-          <figure class="sh-ph" data-cursor="DRAG"><img src="assets/images/shiro/shiro-07.jpg" width="720" height="1280" alt="Shiro tucked into the folds of a striped blanket against a wall" /><figcaption><time datetime="2026-12-12">12 Dec 2026</time></figcaption></figure>
-        </div>
-      </div>
-
-      <p class="reveal mt-12 md:mt-[5vw] text-center font-black tracking-[-0.03em] leading-[1.05] text-[clamp(26px,3.4vw,56px)]">Small paws. <span class="text-mute">Big personality.</span></p>
-    </section>
-
-    <!-- 03 Experience -->
-    <section id="experience" data-ch="03|EXPERIENCE" class="relative px-4 md:px-[2.5vw] py-16 md:py-[8vw] border-t border-line">
+    <!-- 02 Experience -->
+    <section id="experience" data-ch="02|EXPERIENCE" class="relative px-4 md:px-[2.5vw] py-16 md:py-[8vw] border-t border-line">
       <div class="flex flex-wrap justify-between items-end gap-6">
         <div>
-          <p class="label">03 — EXPERIENCE</p>
+          <p class="label">02 — EXPERIENCE</p>
           <h2 class="mt-[1.5vw] font-black tracking-[-0.04em] leading-[.95] text-[clamp(36px,5vw,84px)]">Where I’ve <span class="text-mute">been building.</span></h2>
         </div>
-        <p class="label">05 ROLES · SINCE 2022</p>
+        <p class="label">06 ROLES · SINCE 2022</p>
       </div>
       <ol id="xpList" class="mt-[3vw]">
         <li class="xp reveal grid grid-cols-[1fr_auto] md:grid-cols-12 items-start gap-x-[2vw] gap-y-4 py-8 md:py-[2.6vw] border-t border-line" data-img="assets/images/work/techm.webp" data-mono="TM" data-org="Tech Mahindra">
@@ -254,6 +216,25 @@
           </ol>
           <div class="md:col-span-1 justify-self-end self-start"><a href="works.html#innerwhispers" class="xp-go grid place-items-center w-11 h-11 rounded-full border border-line text-[16px]" aria-label="See InnerWhispers work">→</a></div>
         </li>
+        <li class="xp reveal grid grid-cols-[1fr_auto] md:grid-cols-12 items-start gap-x-[2vw] gap-y-4 py-8 md:py-[2.6vw] border-t border-line" data-img="" data-logo="assets/images/logos/sweets.png" data-mono="S&amp;S" data-org="Starters and Sweets">
+          <div class="col-span-2 md:col-span-2 font-mono text-[11px] uppercase tracking-[.04em] text-mute md:pt-[.5em] flex md:block flex-wrap items-center gap-x-3 gap-y-1">
+            <p class="text-ink">Jul 2024 — Nov 2024</p>
+            <p class="md:mt-1">5 mos</p>
+          </div>
+          <div class="col-span-2 md:col-span-4">
+            <h3 class="xp-org font-black tracking-[-0.025em] leading-[1.1] text-[clamp(22px,2vw,32px)]">Starters and Sweets</h3>
+            <p class="mt-1 font-mono text-[10.5px] uppercase tracking-[.04em] text-mute">Part-time · Startup · Tenali, Andhra Pradesh</p>
+            <p class="mt-3 text-mute text-[clamp(14px,1.05vw,16px)] leading-[1.6] max-w-[46ch]">Led product design for an early-stage food startup, from research and flows to final UI.</p>
+          </div>
+          <ol class="xp-roles col-span-1 md:col-span-4 md:col-start-8" aria-label="Roles at Starters and Sweets">
+              <li class="xp-role relative pl-5 pb-4 last:pb-0">
+                <span class="xp-dot" aria-hidden="true"></span>
+                <p class="text-[clamp(14px,1.1vw,17px)] text-ink leading-tight">Product Designer</p>
+                <p class="mt-1 font-mono text-[10.5px] uppercase tracking-[.04em] text-mute">Jul 2024 — Nov 2024 · 5 mos</p>
+              </li>
+          </ol>
+          <div class="md:col-span-1 justify-self-end self-start"><span class="hidden md:block w-11 h-11" aria-hidden="true"></span></div>
+        </li>
         <li class="xp reveal grid grid-cols-[1fr_auto] md:grid-cols-12 items-start gap-x-[2vw] gap-y-4 py-8 md:py-[2.6vw] border-t border-line" data-img="" data-mono="IIC" data-org="Institution’s Innovation Council">
           <div class="col-span-2 md:col-span-2 font-mono text-[11px] uppercase tracking-[.04em] text-mute md:pt-[.5em] flex md:block flex-wrap items-center gap-x-3 gap-y-1">
             <p class="text-ink">Nov 2022 — Nov 2024</p>
@@ -288,11 +269,11 @@
       </div>
     </section>
 
-    <!-- 04 Tools, tech & tongues: node map + index panel -->
-    <section id="stack" data-ch="04|TOOLS & TECH" class="px-4 md:px-[2.5vw] pt-16 md:pt-[8vw] pb-16 md:pb-[10vw] border-t border-line">
+    <!-- 03 Tools, tech & tongues: node map + index panel -->
+    <section id="stack" data-ch="03|TOOLS & TECH" class="px-4 md:px-[2.5vw] pt-16 md:pt-[8vw] pb-16 md:pb-[10vw] border-t border-line">
       <div class="flex flex-wrap justify-between items-end gap-6">
         <div>
-          <p class="label">04 — WHAT I WORK WITH</p>
+          <p class="label">03 — WHAT I WORK WITH</p>
           <h2 class="mt-[1.5vw] font-black tracking-[-0.04em] leading-[.95] text-[clamp(36px,5vw,84px)]">Tools, tech <span class="text-mute">&amp; tongues.</span></h2>
           <p class="mt-[1vw] max-w-[52ch] text-mute text-[clamp(14px,1.2vw,18px)] leading-[1.5]">A map of what I reach for, from first sketch to shipped code. Click anything to explore it. Solid lines are everyday tools; dashed ones I’m still learning.</p>
         </div>
@@ -313,11 +294,11 @@
       </div>
     </section>
 
-    <!-- 05 Proof of work: live GitHub contributions, isometric + interactive -->
-    <section id="activity" data-ch="05|PROOF OF WORK" class="px-4 md:px-[2.5vw] py-16 md:py-[8vw] border-t border-line">
+    <!-- 04 Proof of work: live GitHub contributions, isometric + interactive -->
+    <section id="activity" data-ch="04|PROOF OF WORK" class="px-4 md:px-[2.5vw] py-16 md:py-[8vw] border-t border-line">
       <div class="flex flex-wrap justify-between items-end gap-6">
         <div>
-          <p class="label">05 — PROOF OF WORK</p>
+          <p class="label">04 — PROOF OF WORK</p>
           <h2 class="mt-[1.5vw] font-black tracking-[-0.04em] leading-[.95] text-[clamp(36px,5vw,84px)]"><span id="ghHead">Contributions</span><span class="text-mute">.</span></h2>
           <p class="mt-[1vw] max-w-[52ch] text-mute text-[clamp(14px,1.2vw,18px)] leading-[1.5]">Every block is a day on GitHub — taller means more contributions. Click a day, hover a stat.</p>
         </div>
@@ -364,45 +345,11 @@
       </div>
     </section>
 
-    <!-- 06 Off the clock: "Listening to…" Spotify deck -->
-    <section id="listening" data-ch="06|OFF THE CLOCK" class="px-4 md:px-[2.5vw] py-16 md:py-[8vw] border-t border-line">
+    <!-- 05 Hobbies & interests: four hand-drawn tiles -->
+    <section id="hobbies" data-ch="05|HOBBIES" class="px-4 md:px-[2.5vw] py-16 md:py-[8vw] border-t border-line">
       <div class="flex flex-wrap justify-between items-end gap-6">
         <div>
-          <p class="label">06 — OFF THE CLOCK</p>
-          <h2 class="mt-[1.5vw] font-black tracking-[-0.04em] leading-[.95] text-[clamp(36px,5vw,84px)]">Listening to<span class="text-mute">…</span></h2>
-          <p class="mt-[1vw] max-w-[48ch] text-mute text-[clamp(14px,1.2vw,18px)] leading-[1.5]">Songs I can’t stop replaying while I design. Hover a cover, click to play.</p>
-        </div>
-        <button id="shuffleBtn" type="button" class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-[15px] text-mute transition-colors duration-300 hover:border-ink hover:text-ink">
-          <span id="shuffleIco" class="inline-block text-[18px] leading-none transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)]">↻</span>Refresh
-        </button>
-      </div>
-
-      <div id="deck" role="list" aria-label="Songs I'm listening to" class="reveal relative mt-[3vw]">
-        <div id="songTip" class="pointer-events-none absolute left-0 top-0 z-[60] px-3 py-2 rounded-[10px] bg-white/95 backdrop-blur shadow-[0_12px_30px_-12px_rgba(0,0,0,.35)] opacity-0 transition-opacity duration-200">
-          <p id="tipArtist" class="text-[12px] text-mute leading-tight"></p>
-          <p id="tipTitle" class="text-[15px] font-medium leading-tight"></p>
-        </div>
-      </div>
-
-      <div id="player" hidden class="mt-[2.5vw]">
-        <div class="mb-2 flex justify-between items-center gap-4">
-          <p class="label">NOW PLAYING</p>
-          <p class="label flex gap-4">
-            <a id="playerOpen" href="#" target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-ink">OPEN IN SPOTIFY ↗</a>
-            <button id="playerClose" type="button" class="underline underline-offset-4 hover:text-ink">CLOSE</button>
-          </p>
-        </div>
-        <iframe id="playerFrame" title="Spotify player" class="block w-full rounded-[12px]" height="152" loading="lazy"
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-      </div>
-      <p id="songHint" class="mt-3 label"></p>
-    </section>
-
-    <!-- 07 Hobbies & interests: four hand-drawn tiles -->
-    <section id="hobbies" data-ch="07|HOBBIES" class="px-4 md:px-[2.5vw] py-16 md:py-[8vw] border-t border-line">
-      <div class="flex flex-wrap justify-between items-end gap-6">
-        <div>
-          <p class="label">07 — WHEN I’M NOT DESIGNING</p>
+          <p class="label">05 — WHEN I’M NOT DESIGNING</p>
           <h2 class="mt-[1.5vw] font-black tracking-[-0.04em] leading-[.95] text-[clamp(36px,5vw,84px)]">Hobbies <span class="text-mute">&amp; interests.</span></h2>
           <p class="mt-[1vw] max-w-[48ch] text-mute text-[clamp(14px,1.2vw,18px)] leading-[1.5]">What fills the hours away from the screen, and quietly feeds the work.</p>
         </div>
@@ -451,6 +398,78 @@
           <p class="hb-line">Paper craft: folding, cutting and building things by hand, away from a screen. No undo, just another sheet.</p>
         </article>
       </div>
+    </section>
+
+    <!-- 06 Shiro: my little sidekick -->
+    <section id="shiro" data-ch="06|SHIRO" class="px-4 md:px-[2.5vw] py-16 md:py-[8vw] border-t border-line">
+      <div class="grid md:grid-cols-12 gap-8 md:gap-[3vw] items-end">
+        <div class="md:col-span-7">
+          <p class="label">06 — THE SIDEKICK</p>
+          <h2 class="mt-[1.5vw] font-black tracking-[-0.04em] leading-[.95] text-[clamp(36px,5vw,84px)]">Meet Shiro <img id="shiroIcon" src="assets/images/shiro/shiro-icon.webp" alt="" aria-hidden="true" width="193" height="240" class="inline-block" style="height:1.1em; width:auto; vertical-align:-0.18em; margin-left:.08em" /></h2>
+          <p class="mt-3 md:mt-[1vw] max-w-[40ch] text-[clamp(18px,1.7vw,26px)] leading-[1.35]">Tiny, fluffy, and fully in charge of my mood.</p>
+          <p class="mt-3 md:mt-[1vw] max-w-[46ch] text-mute text-[clamp(14px,1.2vw,18px)] leading-[1.55]">My company on late design nights, and the best reason to step away from the screen.</p>
+        </div>
+        <div class="md:col-span-4 md:col-start-9">
+          <p class="label">SPEC SHEET</p>
+          <dl class="mt-2 border-t border-ink text-[clamp(15px,1.2vw,18px)]">
+            <div class="flex items-baseline justify-between gap-4 py-2 border-b border-line"><dt class="font-mono text-[11px] uppercase text-mute">Role</dt><dd class="text-right">Chief mood officer</dd></div>
+            <div class="flex items-baseline justify-between gap-4 py-2 border-b border-line"><dt class="font-mono text-[11px] uppercase text-mute">Fuel</dt><dd class="text-right">Carrots, always</dd></div>
+            <div class="flex items-baseline justify-between gap-4 py-2 border-b border-line"><dt class="font-mono text-[11px] uppercase text-mute">Skills</dt><dd class="text-right">Napping, exploring</dd></div>
+            <div class="flex items-baseline justify-between gap-4 py-2 border-b border-line"><dt class="font-mono text-[11px] uppercase text-mute">Known for</dt><dd class="text-right">Stealing hearts</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="reveal mt-10 md:mt-[4vw]">
+        <div class="flex justify-between gap-4 label"><span>(PHOTOS) — SHIRO &amp; ME</span><span class="sh-hint">DRAG THEM AROUND</span></div>
+        <!-- Scattered photo board. To add a photo, copy one <figure> line and change src, width, height and alt:
+             it takes the next free spot and gets the next number automatically. The first photo is the big one. -->
+        <div id="shScatter" class="sh-scatter mt-6 md:mt-[2vw] select-none" aria-label="Photos of Shiro">
+          <figure class="sh-ph" data-cursor="DRAG"><img src="assets/images/shiro/shiro-01.jpg" width="740" height="987" alt="Gopi in profile, nose to nose with Shiro, who is perched on his hand" /><figcaption><time datetime="2026-12-17">17 Dec 2026</time></figcaption></figure>
+          <figure class="sh-ph" data-cursor="DRAG"><img src="assets/images/shiro/shiro-02.webp" width="900" height="900" alt="Shiro sitting on a blanket, looking at the camera" /><figcaption><time datetime="2026-09-02">02 Sep 2026</time></figcaption></figure>
+          <figure class="sh-ph" data-cursor="DRAG"><img src="assets/images/shiro/shiro-03.webp" width="1000" height="562" alt="Shiro standing on a stone floor" /><figcaption><time datetime="2026-10-20">20 Oct 2026</time></figcaption></figure>
+          <figure class="sh-ph" data-cursor="DRAG"><img src="assets/images/shiro/shiro-04.jpg" width="809" height="1280" alt="Shiro standing on a desk in front of an office cubicle wall, mouth open mid-squeak" /><figcaption><time datetime="2026-10-01">01 Oct 2026</time></figcaption></figure>
+          <figure class="sh-ph" data-cursor="DRAG"><img src="assets/images/shiro/shiro-05.jpg" width="1280" height="720" alt="Shiro peeking out between two knees, looking straight at the camera" /><figcaption><time datetime="2026-10-28">28 Oct 2026</time></figcaption></figure>
+          <figure class="sh-ph" data-cursor="DRAG"><img src="assets/images/shiro/shiro-06.jpg" width="960" height="1280" alt="Gopi looking into the camera with Shiro held up against his cheek" /><figcaption><time datetime="2026-12-17">17 Dec 2026</time></figcaption></figure>
+          <figure class="sh-ph" data-cursor="DRAG"><img src="assets/images/shiro/shiro-07.jpg" width="720" height="1280" alt="Shiro tucked into the folds of a striped blanket against a wall" /><figcaption><time datetime="2026-12-12">12 Dec 2026</time></figcaption></figure>
+        </div>
+      </div>
+
+      <p class="reveal mt-12 md:mt-[5vw] text-center font-black tracking-[-0.03em] leading-[1.05] text-[clamp(26px,3.4vw,56px)]">Small paws. <span class="text-mute">Big personality.</span></p>
+    </section>
+
+    <!-- 07 Off the clock: "Listening to…" Spotify deck -->
+    <section id="listening" data-ch="07|OFF THE CLOCK" class="px-4 md:px-[2.5vw] py-16 md:py-[8vw] border-t border-line">
+      <div class="flex flex-wrap justify-between items-end gap-6">
+        <div>
+          <p class="label">07 — OFF THE CLOCK</p>
+          <h2 class="mt-[1.5vw] font-black tracking-[-0.04em] leading-[.95] text-[clamp(36px,5vw,84px)]">Listening to<span class="text-mute">…</span></h2>
+          <p class="mt-[1vw] max-w-[48ch] text-mute text-[clamp(14px,1.2vw,18px)] leading-[1.5]">Songs I can’t stop replaying while I design. Hover a cover, click to play.</p>
+        </div>
+        <button id="shuffleBtn" type="button" class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-[15px] text-mute transition-colors duration-300 hover:border-ink hover:text-ink">
+          <span id="shuffleIco" class="inline-block text-[18px] leading-none transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)]">↻</span>Refresh
+        </button>
+      </div>
+
+      <div id="deck" role="list" aria-label="Songs I'm listening to" class="reveal relative mt-[3vw]">
+        <div id="songTip" class="pointer-events-none absolute left-0 top-0 z-[60] px-3 py-2 rounded-[10px] bg-white/95 backdrop-blur shadow-[0_12px_30px_-12px_rgba(0,0,0,.35)] opacity-0 transition-opacity duration-200">
+          <p id="tipArtist" class="text-[12px] text-mute leading-tight"></p>
+          <p id="tipTitle" class="text-[15px] font-medium leading-tight"></p>
+        </div>
+      </div>
+
+      <div id="player" hidden class="mt-[2.5vw]">
+        <div class="mb-2 flex justify-between items-center gap-4">
+          <p class="label">NOW PLAYING</p>
+          <p class="label flex gap-4">
+            <a id="playerOpen" href="#" target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-ink">OPEN IN SPOTIFY ↗</a>
+            <button id="playerClose" type="button" class="underline underline-offset-4 hover:text-ink">CLOSE</button>
+          </p>
+        </div>
+        <iframe id="playerFrame" title="Spotify player" class="block w-full rounded-[12px]" height="152" loading="lazy"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      </div>
+      <p id="songHint" class="mt-3 label"></p>
     </section>
 
     <!-- 08 Contact -->
@@ -523,7 +542,7 @@
     </section>
   </main>
 
-  <script src="assets/js/site.js?v=dk2"></script>
-  <script src="assets/js/pages/about.js?v=wd6"></script>
+  <script src="assets/js/site.js?v=dk3"></script>
+  <script src="assets/js/pages/about.js?v=wd9"></script>
 </body>
 </html>

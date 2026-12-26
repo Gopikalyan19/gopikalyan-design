@@ -12,19 +12,19 @@ $$('img').forEach(img => img.addEventListener('error', () => img.remove()));
 
 // ---------- Light / dark theme ----------
 // The <head> script already set data-theme before paint (saved choice, else the system setting).
-// This adds the toggle to the nav and keeps following the system until the visitor picks a theme.
+// This adds the toggle to the footer, under "Back to top", and keeps following the system until the visitor picks a theme.
 (() => {
-  const nav = $('#nav'); if (!nav) return;
+  const spot = $('.ft-end'); if (!spot) return;
   const get = () => root.dataset.theme === 'dark' ? 'dark' : 'light';
-  const li = document.createElement('li');
-  li.className = 'th-li hu'; li.style.setProperty('--dl', '.56s');
-  li.innerHTML = '<button type="button" class="th-btn"><span class="th-dial" aria-hidden="true"></span><span class="th-word"></span></button>';
-  nav.append(li);
-  const btn = li.firstElementChild, word = btn.querySelector('.th-word');
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'th-btn ft-mono';
+  btn.innerHTML = '<span class="th-dial" aria-hidden="true"></span><span class="th-word"></span>';
+  spot.append(btn);
+  const word = btn.querySelector('.th-word');
   const meta = document.querySelector('meta[name="theme-color"]') || document.head.appendChild(Object.assign(document.createElement('meta'), { name: 'theme-color' }));
   const paint = () => {
     const t = get();
-    word.textContent = t === 'dark' ? 'Light' : 'Dark';
+    word.textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
     btn.setAttribute('aria-label', `Switch to ${t === 'dark' ? 'light' : 'dark'} mode`);
     btn.setAttribute('aria-pressed', String(t === 'dark'));
     meta.content = t === 'dark' ? '#0e0e0e' : '#f4f4f4';
